@@ -120,6 +120,8 @@ test('JVM presets: memory-aware flags, validated custom flags, applied to JAVA_A
   assert.ok(v.presets.every((p) => p.line.length > 20 && !/-Xm[sx]/.test(p.flags)));
   assert.match(v.presets.find((p) => p.id === 'zgc').flags, /-XX:\+UseZGC -XX:\+ZGenerational -XX:SoftMaxHeapSize=6963M/);
   assert.match(v.presets.find((p) => p.id === 'graal').flags, /UseJVMCICompiler/);
+  // The container limit equals -Xmx, so pre-touching the whole heap gets the JVM killed at boot.
+  for (const p of v.presets) assert.doesNotMatch(p.flags, /AlwaysPreTouch/, p.id);
   jvm.apply(manager, server, { preset: 'lowmem' }, 'admin');
   assert.match(updates[0].vars.JAVA_ARGS, /UseSerialGC/);
   assert.strictEqual(jvm.view(manager, server).preset, 'lowmem');

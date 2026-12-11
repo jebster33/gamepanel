@@ -6,6 +6,10 @@
  * server's memory setting, so the presets never repeat them; the ones that
  * depend on the heap size (Aikar's regions, ZGC's soft limit) are computed
  * from it.
+ *
+ * None of them pre-touch the heap (-XX:+AlwaysPreTouch): in Docker the
+ * container's memory limit equals -Xmx, and committing the whole heap at boot
+ * leaves no room for the JVM's own memory, so the server is killed on start.
  */
 
 const { fail } = require('../core/util');
@@ -28,14 +32,14 @@ const PRESETS = [
     name: 'Java 21+ generational ZGC',
     line: 'Near-zero garbage collection pauses on Java 21 to 23; uses a little more memory and CPU, best for big heaps and many cores.',
     minMb: 4096,
-    flags: (m) => `-XX:+UseZGC -XX:+ZGenerational -XX:SoftMaxHeapSize=${Math.floor(mb(m) * 0.85)}M -XX:+AlwaysPreTouch -XX:+DisableExplicitGC`,
+    flags: (m) => `-XX:+UseZGC -XX:+ZGenerational -XX:SoftMaxHeapSize=${Math.floor(mb(m) * 0.85)}M -XX:+DisableExplicitGC`,
   },
   {
     id: 'zgc24',
     name: 'ZGC for Java 24+',
     line: 'The same idea for Java 24 and newer, where ZGC is always generational and the old flag is gone.',
     minMb: 4096,
-    flags: (m) => `-XX:+UseZGC -XX:SoftMaxHeapSize=${Math.floor(mb(m) * 0.85)}M -XX:+AlwaysPreTouch -XX:+DisableExplicitGC`,
+    flags: (m) => `-XX:+UseZGC -XX:SoftMaxHeapSize=${Math.floor(mb(m) * 0.85)}M -XX:+DisableExplicitGC`,
   },
   {
     id: 'lowmem',
