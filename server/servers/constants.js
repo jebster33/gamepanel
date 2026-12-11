@@ -20,4 +20,16 @@ const STOP_GRACE_MS = 45_000;
 /** Crashes inside this window count towards the auto-restart limit. */
 const CRASH_WINDOW_MS = 10 * 60_000;
 
-module.exports = { STATUS, CONTAINER_DIR, STOP_GRACE_MS, CRASH_WINDOW_MS };
+/**
+ * The Java release to install for a server that asks for `version`. Minecraft
+ * 1.17 declares Java 16, but Adoptium never built a Java 16 JRE and there is
+ * no eclipse-temurin:16-jre image, so it gets Java 17, which runs anything
+ * built for 16.
+ */
+const JAVA_SUBSTITUTES = { 16: '17' };
+function runtimeJava(version) {
+  const want = String(version);
+  return JAVA_SUBSTITUTES[want] || want;
+}
+
+module.exports = { STATUS, CONTAINER_DIR, STOP_GRACE_MS, CRASH_WINDOW_MS, runtimeJava };

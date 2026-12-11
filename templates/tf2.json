@@ -234,7 +234,7 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "srcds.exe -console -nocrashdialog -condebug -game tf -port {{PORT}} +tv_port {{PORT_TV}} +maxplayers {{MAX_PLAYERS}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
+    "startCommand": "srcds.exe -console -nocrashdialog -condebug -game tf -port {{PORT}} +ip {{IP}} +tv_port {{PORT_TV}} +maxplayers {{MAX_PLAYERS}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
     "tailFiles": [
       "tf/console.log"
     ],

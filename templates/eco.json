@@ -16,6 +16,13 @@
       "label": "Join password",
       "default": "",
       "description": "Leave empty for an open server."
+    },
+    {
+      "name": "ECO_TOKEN",
+      "label": "Strange Loop server token",
+      "default": "",
+      "secret": true,
+      "description": "Current Eco servers sign in to Strange Loop's servers before they start. Make a token at play.eco under Server Authentication. Leave empty to start in offline mode instead."
     }
   ],
   "ports": [
@@ -57,7 +64,7 @@
       "seedFrom": "Configs/Network.eco.template"
     }
   ],
-  "startCommand": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 ./EcoServer",
+  "startCommand": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 ./EcoServer {{ECO_AUTH_ARGS}}",
   "stopCommand": "exit",
   "stopTimeout": 120,
   "readyOnPort": "web",
@@ -80,6 +87,6 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "EcoServer.exe -nogui"
+    "startCommand": "EcoServer.exe -nogui {{ECO_AUTH_ARGS}}"
   }
 }

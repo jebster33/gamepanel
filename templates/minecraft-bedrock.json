@@ -116,7 +116,7 @@
     "join": "Player connected: ([^,]+)",
     "leave": "Player disconnected: ([^,]+)"
   },
-  "image": "debian:bookworm-slim",
+  "image": "debian:trixie-slim",
   "packages": [
     "libcurl4",
     "ca-certificates",

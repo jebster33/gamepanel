@@ -128,7 +128,7 @@
       "content": "ServerConfig:\n    Srv_Port: {{PORT}}\n    Srv_Name: \"{{SERVER_NAME}}\"\n    Srv_Password: \"{{SERVER_PASSWORD}}\"\n    Srv_MaxPlayers: {{MAX_PLAYERS}}\n    Srv_ReservePlayfields: 1\n    Srv_Description: \"Hosted with GamePanel\"\n    Srv_Public: true\n    Tel_Enabled: true\n    Tel_Port: {{PORT_TELNET}}\n    Tel_Pwd: \"{{ADMIN_PASSWORD}}\"\n    EACActive: true\n    SaveDirectory: Saves\n    MaxAllowedSizeClass: 10\n    AllowedBlueprints: All\n    HeartbeatServer: 15\n    HeartbeatClient: 30\n    LogFlags: Error\n    TimeoutBootingPfServer: 120\n    PlayerLoginParallelCount: 10\n    EnableDLC: false\n\nGameConfig:\n    GameName: {{GAME_NAME}}\n    Mode: {{GAME_MODE}}\n    Seed: {{SEED}}\n    CustomScenario: \"{{SCENARIO}}\"\n"
     }
   ],
-  "startCommand": "WINEDEBUG=-all WINEPREFIX={{SERVER_DIR}}/.wine xvfb-run -a wine64 DedicatedServer/EmpyrionDedicated.exe -batchmode -nographics -logFile Logs/current.log -dedicated gamepanel.yaml",
+  "startCommand": "cd DedicatedServer && WINEDEBUG=-all WINEPREFIX={{SERVER_DIR}}/.wine xvfb-run -a wine64 EmpyrionDedicated.exe -batchmode -nographics -logFile ../Logs/current.log -dedicated gamepanel.yaml",
   "tailFiles": [
     "Logs/current.log"
   ],
@@ -161,7 +161,7 @@
         "path": "Logs"
       }
     ],
-    "startCommand": "DedicatedServer\\EmpyrionDedicated.exe -batchmode -nographics -logFile Logs\\current.log -dedicated gamepanel.yaml",
+    "startCommand": "cd DedicatedServer && EmpyrionDedicated.exe -batchmode -nographics -logFile ..\\Logs\\current.log -dedicated gamepanel.yaml",
     "consoleInput": false
   }
 }

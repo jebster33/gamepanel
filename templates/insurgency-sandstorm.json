@@ -81,19 +81,7 @@
       "mode": "+x"
     }
   ],
-  "configFiles": [
-    {
-      "path": "Insurgency/Saved/Config/LinuxServer/Game.ini",
-      "mode": "create",
-      "content": "[/Script/Insurgency.INSGameMode]\nGameSessionName={{SERVER_NAME}}\n"
-    },
-    {
-      "path": "Insurgency/Saved/Config/LinuxServer/Engine.ini",
-      "mode": "create",
-      "content": "[Rcon]\nbEnabled=True\nPassword={{RCON_PASSWORD}}\nListenPort={{PORT_RCON}}\n"
-    }
-  ],
-  "startCommand": "./Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping {{MAP}}?Scenario={{SCENARIO}}?MaxPlayers={{MAX_PLAYERS}} -Port={{PORT}} -QueryPort={{PORT_QUERY}} -GameStats -GSLTToken={{GSLT}} -log",
+  "startCommand": "./Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping {{MAP}}?Scenario={{SCENARIO}}?MaxPlayers={{MAX_PLAYERS}} -Port={{PORT}} -QueryPort={{PORT_QUERY}} -GameStats -GSLTToken={{GSLT}} -hostname=\"{{SERVER_NAME}}\" -Rcon -RconPassword={{RCON_PASSWORD}} -RconListenPort={{PORT_RCON}} -log",
   "stopTimeout": 60,
   "query": {
     "type": "a2s",
@@ -123,21 +111,9 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "Insurgency\\Binaries\\Win64\\InsurgencyServer-Win64-Shipping.exe {{MAP}}?Scenario={{SCENARIO}}?MaxPlayers={{MAX_PLAYERS}} -Port={{PORT}} -QueryPort={{PORT_QUERY}} -GameStats -GSLTToken={{GSLT}} -log",
+    "startCommand": "Insurgency\\Binaries\\Win64\\InsurgencyServer-Win64-Shipping.exe {{MAP}}?Scenario={{SCENARIO}}?MaxPlayers={{MAX_PLAYERS}} -Port={{PORT}} -QueryPort={{PORT_QUERY}} -GameStats -GSLTToken={{GSLT}} -hostname=\"{{SERVER_NAME}}\" -Rcon -RconPassword={{RCON_PASSWORD}} -RconListenPort={{PORT_RCON}} -log",
     "tailFiles": [
       "Insurgency/Saved/Logs/Insurgency.log"
-    ],
-    "configFiles": [
-      {
-        "path": "Insurgency/Saved/Config/WindowsServer/Game.ini",
-        "mode": "create",
-        "content": "[/Script/Insurgency.INSGameMode]\nGameSessionName={{SERVER_NAME}}\n"
-      },
-      {
-        "path": "Insurgency/Saved/Config/WindowsServer/Engine.ini",
-        "mode": "create",
-        "content": "[Rcon]\nbEnabled=True\nPassword={{RCON_PASSWORD}}\nListenPort={{PORT_RCON}}\n"
-      }
     ]
   }
 }

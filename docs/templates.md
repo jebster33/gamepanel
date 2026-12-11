@@ -126,7 +126,7 @@ start, so changes take effect on restart) or a `configFiles` entry with `"mode":
 | `chmod` | ✓ | ✓ | Make a file executable (no-op on Windows) |
 | `script` | ✓ | | Raw bash, with helpers: `gp_fetch`, `gp_extract`, `gp_apt`, `gp_ensure_java`, `gp_steam_app`, `gp_log`, `gp_die` |
 | `powershell` | | ✓ | Raw PowerShell, with `GP-Log` |
-| `vcredist`, `directx` | | ✓ | Install the Visual C++ or DirectX runtime if missing |
+| `vcredist`, `directx` | | ✓ | Install the Visual C++ or DirectX runtime if missing. `vcredist` installs the 2015-2022 x64 runtime; give `runtimes` (any of `2010-x86`, `2010-x64`, `2013-x86`, `2013-x64`, `14-x86`, `14-x64`) for programs built against others |
 
 ## Placeholders
 

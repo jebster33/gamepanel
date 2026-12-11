@@ -70,6 +70,7 @@ test("Aikar's flags for big Java heaps, never with an expired option", () => {
   assert.match(a.action.value, /G1NewSizePercent=30/);
   assert.doesNotMatch(a.action.value, /G1RSetUpdatingPauseTimeTarget/);
   assert.match(advice.aikar(16384), /G1HeapRegionSize=16M/);
+  assert.doesNotMatch(advice.aikar(8192), /AlwaysPreTouch/);
   const done = setup({ memory: 8192, vars: { JAVA_ARGS: advice.aikar(8192) } });
   assert.ok(!ids(advice.advise(done.manager, done.server)).includes('java-aikar'));
 });

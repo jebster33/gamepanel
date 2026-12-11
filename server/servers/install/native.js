@@ -24,6 +24,7 @@ const { config } = require('../../core/config');
 const { interpolate, safeJoin } = require('../../core/util');
 const { isWindows, run, powershell, spawnShell } = require('../../core/platform');
 const { parseList } = require('./bash');
+const { runtimeJava } = require('../constants');
 
 const UA = 'GamePanel/2 (+https://github.com/jebster33/gamepanel)';
 
@@ -148,10 +149,17 @@ async function steamApp({ appid, login = 'anonymous', branch = '', betaPassword 
   ];
   for (let attempt = 1; attempt <= 4; attempt++) {
     log(`SteamCMD: installing app ${appid}${branch ? ` (branch ${branch})` : ''}${attempt > 1 ? ` — attempt ${attempt}` : ''}`);
-    const code = await streamProcess(binary, args, { cwd: path.dirname(binary), log, track });
+    let outOfSpace = false;
+    const watch = (line, stream) => {
+      // "Error! App 'X' state is 0x202 after update job." means the disk is full; trying again cannot help.
+      if (/state is 0x202 after update job|Not enough disk space/i.test(line)) outOfSpace = true;
+      log(line, stream);
+    };
+    const code = await streamProcess(binary, args, { cwd: path.dirname(binary), log: watch, track });
     // 0 = done. 7 is "restart after self-update"; anything else is worth one more go.
     if (code === 0) return copySteamClient(path.dirname(binary), dir);
     log(`SteamCMD exited with code ${code}`);
+    if (outOfSpace) die(`SteamCMD ran out of disk space installing app ${appid}. Free up space on the drive that holds ${dir} and install again.`);
   }
   die(`SteamCMD could not install app ${appid}. Check the disk space and that the app can be downloaded anonymously.`);
 }
@@ -195,8 +203,10 @@ async function workshopItem({ appid, item, dest, login = 'anonymous', dir, log, 
 
 /** A shared Temurin JRE per major version, downloaded on first use. */
 async function ensureJava(version, log) {
-  const want = String(version || '21');
-  if (!/^\d{1,3}$/.test(want)) throw new Error(`"${want}" is not a Java version`);
+  const asked = String(version || '21');
+  if (!/^\d{1,3}$/.test(asked)) throw new Error(`"${asked}" is not a Java version`);
+  const want = runtimeJava(asked);
+  if (want !== asked) log(`Java ${asked} has no runtime download; using Java ${want}, which runs the same programs`);
   const home = path.join(config.toolsDir, `java-${want}`);
   const binary = path.join(home, 'bin', isWindows ? 'java.exe' : 'java');
   if (fs.existsSync(binary)) {
@@ -218,19 +228,60 @@ async function ensureJava(version, log) {
 
 /* -------------------------------------------------- Windows prerequisites -- */
 
-async function ensureVcRedist(log) {
-  if (!isWindows) return;
-  const check = await run('reg', ['query', 'HKLM\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64', '/v', 'Installed']);
-  if (check.code === 0 && /0x1/.test(check.stdout)) {
-    log('Visual C++ runtime already installed');
-    return;
+/**
+ * Visual C++ runtimes a "vcredist" step can ask for with "runtimes".
+ * The default is the current one (2015-2022) for 64-bit programs. Older
+ * Source servers (Insurgency, Day of Infamy) are 32-bit and built against the
+ * 2010 and 2013 runtimes, which a fresh Windows install does not have: their
+ * srcds.exe then exits at once with no output. The links are the ones
+ * Microsoft lists under "Latest supported Visual C++ Redistributable downloads".
+ */
+const VC_RUNTIMES = {
+  '2010-x86': { dll: 'msvcr100.dll', url: 'https://download.microsoft.com/download/1/6/5/165255E7-1014-4D0A-B094-B6A430A6BFFC/vcredist_x86.exe', args: ['/q', '/norestart'] },
+  '2010-x64': { dll: 'msvcr100.dll', url: 'https://download.microsoft.com/download/1/6/5/165255E7-1014-4D0A-B094-B6A430A6BFFC/vcredist_x64.exe', args: ['/q', '/norestart'] },
+  '2013-x86': { dll: 'msvcr120.dll', url: 'https://aka.ms/highdpimfc2013x86enu', args: ['/install', '/quiet', '/norestart'] },
+  '2013-x64': { dll: 'msvcr120.dll', url: 'https://aka.ms/highdpimfc2013x64enu', args: ['/install', '/quiet', '/norestart'] },
+  '14-x86': { dll: 'vcruntime140.dll', url: 'https://aka.ms/vc14/vc_redist.x86.exe', args: ['/install', '/quiet', '/norestart'] },
+  '14-x64': { dll: 'vcruntime140.dll', url: 'https://aka.ms/vs/17/release/vc_redist.x64.exe', args: ['/install', '/quiet', '/norestart'] },
+};
+
+/** Where Windows keeps the DLLs of one architecture, as this (64-bit) Node sees it. */
+function systemDllDir(arch) {
+  const root = process.env.SystemRoot || 'C:\\Windows';
+  const os64 = process.arch === 'x64' || process.arch === 'arm64' || Boolean(process.env.PROCESSOR_ARCHITEW6432);
+  if (arch === 'x86') return path.join(root, os64 ? 'SysWOW64' : 'System32');
+  // A 32-bit Node sees SysWOW64 under the name System32; Sysnative is the real one.
+  return path.join(root, process.arch === 'ia32' ? 'Sysnative' : 'System32');
+}
+
+async function vcRuntimeInstalled(name) {
+  const rt = VC_RUNTIMES[name];
+  if (name === '14-x64') {
+    const check = await run('reg', ['query', 'HKLM\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64', '/v', 'Installed']);
+    if (check.code === 0 && /0x1/.test(check.stdout)) return true;
   }
-  const installer = path.join(config.cacheDir, 'vc_redist.x64.exe');
-  await download('https://aka.ms/vs/17/release/vc_redist.x64.exe', installer, log);
-  log('Installing the Visual C++ runtime');
-  const result = await run(installer, ['/install', '/quiet', '/norestart'], { timeout: 15 * 60_000 });
-  // 3010 = installed, reboot recommended; 1638 = a newer version is present.
-  if (![0, 3010, 1638].includes(result.code)) die(`The Visual C++ runtime failed to install (code ${result.code})`);
+  return fs.existsSync(path.join(systemDllDir(name.split('-')[1]), rt.dll));
+}
+
+async function ensureVcRedist(log, runtimes) {
+  if (!isWindows) return;
+  const wanted = Array.isArray(runtimes) && runtimes.length ? runtimes.map(String) : ['14-x64'];
+  for (const name of wanted) {
+    const rt = VC_RUNTIMES[name];
+    if (!rt) die(`Unknown Visual C++ runtime "${name}" (known: ${Object.keys(VC_RUNTIMES).join(', ')})`);
+    const label = wanted.length > 1 || name !== '14-x64' ? `Visual C++ ${name.replace('14-', '2015-2022 ')} runtime` : 'Visual C++ runtime';
+    if (await vcRuntimeInstalled(name)) {
+      log(`${label} already installed`);
+      continue;
+    }
+    const installer = path.join(config.cacheDir, `vcredist-${name}.exe`);
+    await download(rt.url, installer, log);
+    log(`Installing the ${label}`);
+    const result = await run(installer, rt.args, { timeout: 15 * 60_000 });
+    // 3010 = installed, reboot recommended; 1638 and 5100 = a newer version is present.
+    if (![0, 3010, 1638, 5100].includes(result.code)) die(`The ${label} failed to install (code ${result.code})`);
+    await fsp.rm(installer, { force: true }).catch(() => {});
+  }
 }
 
 async function ensureDirectX(log) {
@@ -369,7 +420,7 @@ async function runStep(step, ctx) {
     }
 
     case 'vcredist':
-      return ensureVcRedist(log);
+      return ensureVcRedist(log, step.runtimes);
 
     case 'directx':
       return ensureDirectX(log);

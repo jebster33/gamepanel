@@ -28,7 +28,7 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Build Setup.exe and the portable zip
         shell: pwsh
@@ -67,7 +67,7 @@ jobs:
           if (Get-Service GamePanel -ErrorAction SilentlyContinue) { throw 'uninstall.ps1 left the service behind' }
           if (Test-Path "$env:ProgramData\GamePanel\panel.json") { throw 'uninstall.ps1 left the panel data behind' }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: gamepanel-windows
           path: |
@@ -84,7 +84,7 @@ jobs:
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v') || inputs.release != ''
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.release || github.ref_name }}
           target_commitish: ${{ github.sha }}

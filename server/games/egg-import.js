@@ -105,7 +105,7 @@ function convert(egg) {
     for (const [k, to] of aliases) text = `export ${k}="$${to}"\n${text}`;
     for (const [from, to] of rename) text = text.replace(new RegExp(`\\$\\{${from}\\}|\\$${from}\\b`, 'g'), `\${${to}}`);
     install.push({ type: 'script', label: `Run the egg's install script (${script.container || 'its own image'})`, run: `cd "$GP_SERVER_DIR"\n${text}` });
-    if (script.container && !/debian|ubuntu|bookworm|bullseye/i.test(script.container)) notes.push(`The install script was written for ${script.container}; the panel runs it in the game's image with bash. Commands such as apk may need changing`);
+    if (script.container && !/debian|ubuntu|trixie|bookworm|bullseye/i.test(script.container)) notes.push(`The install script was written for ${script.container}; the panel runs it in the game's image with bash. Commands such as apk may need changing`);
     if (/\bapk\b/.test(script.script)) unsupported.push('The install script uses apk (Alpine); change it to apt-get');
     if (script.entrypoint && !/^(ba)?sh$|^ash$/.test(script.entrypoint)) notes.push(`The install entrypoint is ${script.entrypoint}; the script runs with bash`);
   }

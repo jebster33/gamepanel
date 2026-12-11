@@ -12,15 +12,16 @@ const path = require('path');
 const crypto = require('crypto');
 
 const { logger, interpolate } = require('../../core/util');
-const { STATUS, CONTAINER_DIR } = require('../constants');
+const { STATUS, CONTAINER_DIR, runtimeJava } = require('../constants');
 const { docker } = require('./docker-api');
+const seccomp = require('./seccomp');
 
 // Newer Docker hands containers an "infinite" open-file limit (about a
 // billion). 32-bit programs such as SteamCMD fail on it, with errors like
 // "Disk write failure", so containers get a large but ordinary limit.
 const FILE_LIMITS = [{ Name: 'nofile', Soft: 65536, Hard: 65536 }];
 
-const DEFAULT_IMAGE = 'debian:bookworm-slim';
+const DEFAULT_IMAGE = 'debian:trixie-slim';
 
 const hostUid = () => (typeof process.getuid === 'function' ? process.getuid() : 0);
 const hostGid = () => (typeof process.getgid === 'function' ? process.getgid() : 0);
@@ -40,11 +41,12 @@ module.exports = {
   /**
    * The image a server runs in. Java games use
    * `eclipse-temurin:{{JAVA_VERSION}}-jre`, where JAVA_VERSION is whatever the
-   * resolver said that Minecraft release needs.
+   * resolver said that Minecraft release needs (16 becomes 17, see runtimeJava).
    */
   imageFor(template, server) {
     const raw = template?.image || DEFAULT_IMAGE;
     const vars = { JAVA_VERSION: '21', ...(server?.vars || {}) };
+    vars.JAVA_VERSION = runtimeJava(vars.JAVA_VERSION);
     return interpolate(raw, vars) || DEFAULT_IMAGE;
   },
 
@@ -93,6 +95,34 @@ module.exports = {
   /** uid:gid the game runs as, so files on the bind mount stay ours. */
   containerUser() {
     return `${hostUid()}:${hostGid()}`;
+  },
+
+  /**
+   * The game runs as the panel's uid, which the image usually does not know.
+   * Programs that look up their home with getpwuid() (Avorion: "Could not find
+   * a suitable directory for saving files") then fail, so give that uid an
+   * entry in the container's /etc/passwd and /etc/group before it starts.
+   */
+  async addUserEntry(containerId, uid = hostUid(), gid = hostGid()) {
+    if (!uid) return;
+    try {
+      const passwd = await docker.readFile(containerId, '/etc/passwd');
+      if (passwd === null) return;
+      const rows = (text) => text.split('\n').filter(Boolean).map((line) => line.split(':'));
+      const users = rows(passwd);
+      if (!users.some((f) => f[2] === String(uid))) {
+        const name = users.some((f) => f[0] === 'gamepanel') ? `gp${uid}` : 'gamepanel';
+        const text = `${passwd.replace(/\n?$/, '\n')}${name}:x:${uid}:${gid}:GamePanel:${CONTAINER_DIR}:/bin/sh\n`;
+        await docker.writeFile(containerId, '/etc', 'passwd', text);
+      }
+      const group = await docker.readFile(containerId, '/etc/group');
+      if (group !== null && !rows(group).some((f) => f[2] === String(gid))) {
+        const name = rows(group).some((f) => f[0] === 'gamepanel') ? `gp${gid}` : 'gamepanel';
+        await docker.writeFile(containerId, '/etc', 'group', `${group.replace(/\n?$/, '\n')}${name}:x:${gid}:\n`);
+      }
+    } catch (err) {
+      logger.debug(`Could not add uid ${uid} to the container's /etc/passwd: ${err.message}`);
+    }
   },
 
   /** The shared folder of the ARK cluster this server is in, mounted into its container. */
@@ -165,6 +195,7 @@ module.exports = {
           NetworkMode: 'bridge',
           AutoRemove: false,
           Ulimits: FILE_LIMITS,
+          SecurityOpt: seccomp.securityOpts(this.dockerInfo?.version),
           LogConfig: { Type: 'json-file', Config: { 'max-size': '10m', 'max-file': '1' } },
         },
       });
@@ -264,12 +295,13 @@ module.exports = {
         RestartPolicy: { Name: 'no' }, // the panel handles restarts and crash counting
         LogConfig: { Type: 'json-file', Config: { 'max-size': '20m', 'max-file': '2' } },
         Ulimits: FILE_LIMITS,
-        SecurityOpt: ['no-new-privileges'],
+        SecurityOpt: ['no-new-privileges', ...seccomp.securityOpts(this.dockerInfo?.version)],
         CapDrop: ['SYS_ADMIN', 'SYS_MODULE', 'NET_ADMIN'],
         // No PidsLimit: JVM and Unreal servers run hundreds of threads.
       },
     });
 
+    await this.addUserEntry(created.Id);
     rt.docker = { ...(rt.docker || {}), id: created.Id, network };
     this.writePid(server.id, created.Id);
 

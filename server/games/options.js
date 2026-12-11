@@ -137,11 +137,16 @@ const PROVIDERS = {
   /** Minecraft versions NeoForge supports, read from its version numbers. */
   'neoforge-game-version': async () => {
     const data = await getJson('https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge');
-    const games = [...new Set((data.versions || []).filter((v) => /^\d+\.\d+\./.test(v)).map((v) => {
-      const [major, minor] = v.split('.');
-      return minor === '0' ? `1.${major}` : `1.${major}.${minor}`;
-    }))].sort(compareVersions);
-    return { options: games.slice(0, 40).map((v, i) => ({ value: v, label: v, recommended: i === 0 })), recommended: games[0] };
+    const { neoforgeGameVersion } = require('./resolvers');
+    const versions = (data.versions || []).filter((v) => /^\d+\.\d+\./.test(v));
+    const games = [...new Set(versions.map(neoforgeGameVersion))].sort(compareVersions);
+    // Recommend the newest game that has a stable build, not one that only has betas.
+    const stableGames = new Set(versions.filter((v) => !/beta|alpha/i.test(v)).map(neoforgeGameVersion));
+    const recommended = games.find((g) => stableGames.has(g)) || games[0];
+    return {
+      options: games.slice(0, 40).map((v) => ({ value: v, label: v, recommended: v === recommended, note: stableGames.has(v) ? undefined : 'Beta builds only' })),
+      recommended,
+    };
   },
 
   'quilt-game-version': async () => {

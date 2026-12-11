@@ -18,7 +18,11 @@ const MB = 1024 * 1024;
 const roundUp = (mb, step = 512) => Math.ceil(mb / step) * step;
 const gb = (mb) => (mb >= 1024 ? `${+(mb / 1024).toFixed(1)} GB` : `${Math.round(mb)} MB`);
 
-// Aikar's flags (mcflags.emc.gs), without the options newer Java versions no longer accept.
+// Aikar's flags (mcflags.emc.gs), without the options newer Java versions no
+// longer accept, and without -XX:+AlwaysPreTouch: that touches the whole heap
+// at boot, and the panel's container limit equals -Xmx, so the JVM's own
+// memory on top of the heap puts it over the limit and it is killed. Aikar's
+// set assumes -Xmx sits 1000-1500 MB below the memory available.
 function aikar(memoryMb) {
   const big = memoryMb >= 12288;
   return [
@@ -27,7 +31,6 @@ function aikar(memoryMb) {
     '-XX:MaxGCPauseMillis=200',
     '-XX:+UnlockExperimentalVMOptions',
     '-XX:+DisableExplicitGC',
-    '-XX:+AlwaysPreTouch',
     `-XX:G1NewSizePercent=${big ? 40 : 30}`,
     `-XX:G1MaxNewSizePercent=${big ? 50 : 40}`,
     `-XX:G1HeapRegionSize=${big ? 16 : 8}M`,

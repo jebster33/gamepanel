@@ -119,6 +119,9 @@ gp_pin_java() {
 
 gp_ensure_java() {
   local want="\${1:-21}"
+  # Adoptium never built a Java 16 JRE, and Java 17 runs anything built for
+  # 16 (Minecraft 1.17 declares 16).
+  [ "$want" = 16 ] && want=17
   # Anything already on PATH, including a runtime a previous install fetched.
   [ -x "$GP_SERVER_DIR/.java/bin/java" ] && export PATH="$GP_SERVER_DIR/.java/bin:$PATH"
   if gp_have java; then
@@ -211,7 +214,8 @@ gp_steamcmd() {
 # vague errors like "Disk write failure".
 gp_steam_logs() {
   local f
-  for f in "$GP_STEAMCMD/home/Steam/logs/content_log.txt" "$GP_STEAMCMD/logs/content_log.txt" "$GP_STEAMCMD/home/Steam/logs/stderr.txt"; do
+  # bootstrap_log.txt says why SteamCMD's own self-update failed ("needs to be online to update").
+  for f in "$GP_STEAMCMD/home/Steam/logs/content_log.txt" "$GP_STEAMCMD/logs/content_log.txt" "$GP_STEAMCMD/logs/bootstrap_log.txt" "$GP_STEAMCMD/home/Steam/logs/bootstrap_log.txt" "$GP_STEAMCMD/home/Steam/logs/connection_log.txt" "$GP_STEAMCMD/home/Steam/logs/stderr.txt"; do
     [ -s "$f" ] || continue
     gp_warn "Last lines of $(basename "$f"):"
     tail -n 25 "$f"
@@ -224,6 +228,19 @@ gp_steam_probe() {
   gp_warn "Checking where SteamCMD can install (user $(id -u):$(id -g), open-file limit $(ulimit -n), SteamCMD in $GP_STEAMCMD)"
   stat -c '  inode %i  %n' "$GP_STEAMCMD" "$GP_STEAMCMD/home" "$GP_SERVER_DIR" /tmp 2>/dev/null
   df -h "$GP_SERVER_DIR" /tmp 2>/dev/null | sed 's/^/  /'
+  # "needs to be online to update" means SteamCMD could not reach its update server: show whether this machine can.
+  local host=client-update.steamstatic.com
+  gp_warn "Checking the connection to Steam's update server ($host)"
+  getent ahosts "$host" 2>/dev/null | awk '{print "  resolves to " $1}' | sort -u | head -4
+  if gp_have curl; then
+    curl -sS -o /dev/null -m 20 -w '  HTTPS over IPv4: HTTP %{http_code}\\n' -4 "https://$host/steam_cmd_linux" 2>&1 | sed 's/^curl/  curl/'
+    curl -sS -o /dev/null -m 20 -w '  HTTPS over IPv6: HTTP %{http_code}\\n' -6 "https://$host/steam_cmd_linux" 2>&1 | sed 's/^curl/  curl/'
+    # The machine gets through but SteamCMD does not: its 32-bit sockets are being refused.
+    if grep -qs "needs to be online" "$GP_STEAMCMD/logs/bootstrap_log.txt" "$GP_STEAMCMD/home/Steam/logs/bootstrap_log.txt" \
+      && curl -fsS -o /dev/null -m 20 "https://$host/steam_cmd_linux" 2>/dev/null; then
+      gp_warn "This machine reaches Steam, but SteamCMD (a 32-bit program) cannot. In Docker, Engine 29.4.2 blocks the socketcall system call that 32-bit programs use for the network: update Docker to 29.4.3 or later."
+    fi
+  fi
   local dir
   for dir in /tmp/gp-steam-probe "$GP_SERVER_DIR/.gp-steam-probe"; do
     mkdir -p "$dir"

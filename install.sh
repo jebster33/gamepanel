@@ -14,7 +14,7 @@ INSTALL_DIR="${GP_INSTALL_DIR:-/opt/gamepanel}"
 DATA_DIR="${GP_DATA_DIR:-/var/lib/gamepanel}"
 SERVICE_USER="${GP_USER:-gamepanel}"
 PANEL_PORT="${GP_PORT:-8420}"
-NODE_MAJOR=20
+NODE_MAJOR=22
 
 BOLD=$'\033[1m'; GREEN=$'\033[32m'; YELLOW=$'\033[33m'; RED=$'\033[31m'; CYAN=$'\033[36m'; RESET=$'\033[0m'
 
@@ -43,18 +43,18 @@ ok "Base packages ready"
 need_node=1
 if command -v node >/dev/null 2>&1; then
   current="$(node -v | sed 's/^v//' | cut -d. -f1)"
-  if [ "$current" -ge 18 ] 2>/dev/null; then
+  if [ "$current" -ge 20 ] 2>/dev/null; then
     need_node=0
     ok "Node.js $(node -v) already installed"
   else
-    warn "Node.js $(node -v) is too old (need >= 18), installing $NODE_MAJOR.x"
+    warn "Node.js $(node -v) is too old (need >= 20), installing $NODE_MAJOR.x"
   fi
 fi
 
 if [ "$need_node" = "1" ]; then
   info "Installing Node.js ${NODE_MAJOR}.x from NodeSource"
   curl -fsSL "https://deb.nodesource.com/setup_${NODE_MAJOR}.x" | bash - >/dev/null 2>&1 || \
-    die "NodeSource setup failed. Install Node.js 18+ manually and re-run."
+    die "NodeSource setup failed. Install Node.js 20+ manually and re-run."
   apt-get install -y -qq nodejs >/dev/null
   ok "Node.js $(node -v) installed"
 fi

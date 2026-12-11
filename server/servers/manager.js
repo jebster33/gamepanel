@@ -44,6 +44,7 @@ const { playerCommands, playerDetails } = require('../games/players');
 const { listsFor } = require('../games/player-lists');
 const { Ring } = require('../features/metrics');
 const { docker } = require('./runtimes/docker-api');
+const seccomp = require('./runtimes/seccomp');
 const { checkPatch } = require('./untrusted');
 
 const { STATUS, CONTAINER_DIR } = require('./constants');
@@ -134,6 +135,7 @@ class ServerManager extends EventEmitter {
           this.dockerAvailable = false;
         } else {
           logger.info(`Docker ${info.ServerVersion} detected`);
+          if (seccomp.blocksSocketcall(info.ServerVersion)) logger.warn(seccomp.WARNING);
         }
       } catch {
         /* reachable but no info — treat as available */
@@ -265,6 +267,11 @@ class ServerManager extends EventEmitter {
     // Arma 3 and DayZ load mods through -mod=: the Workshop ones installed here, then any listed by hand.
     if (this.template(server)?.mods?.workshop?.strategy === 'bohemia') {
       out.WORKSHOP_MODS = [require('../features/mods/workshop').modArgument(server), out.EXTRA_MODS].filter(Boolean).join(';');
+    }
+    // Eco signs in to Strange Cloud before it starts: with a token when one is set, otherwise offline mode.
+    if (server.templateId === 'eco') {
+      const token = String(out.ECO_TOKEN || '').trim();
+      out.ECO_AUTH_ARGS = /^[A-Za-z0-9._~+/=-]{8,512}$/.test(token) ? `-userToken=${token}` : '-offline';
     }
     // Rust's map choice (official, hosted or uploaded) becomes launch arguments.
     if (server.templateId === 'rust') {

@@ -143,7 +143,7 @@
     "join": "\\[JOIN\\] ([^ ]+) joined",
     "leave": "\\[LEAVE\\] ([^ ]+) left"
   },
-  "image": "debian:bookworm-slim",
+  "image": "debian:trixie-slim",
   "packages": [
     "xz-utils",
     "curl",
