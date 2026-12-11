@@ -211,7 +211,8 @@ gp_steamcmd() {
 # vague errors like "Disk write failure".
 gp_steam_logs() {
   local f
-  for f in "$GP_STEAMCMD/home/Steam/logs/content_log.txt" "$GP_STEAMCMD/logs/content_log.txt" "$GP_STEAMCMD/home/Steam/logs/stderr.txt"; do
+  # bootstrap_log.txt says why SteamCMD's own self-update failed ("needs to be online to update").
+  for f in "$GP_STEAMCMD/home/Steam/logs/content_log.txt" "$GP_STEAMCMD/logs/content_log.txt" "$GP_STEAMCMD/logs/bootstrap_log.txt" "$GP_STEAMCMD/home/Steam/logs/bootstrap_log.txt" "$GP_STEAMCMD/home/Steam/logs/connection_log.txt" "$GP_STEAMCMD/home/Steam/logs/stderr.txt"; do
     [ -s "$f" ] || continue
     gp_warn "Last lines of $(basename "$f"):"
     tail -n 25 "$f"
