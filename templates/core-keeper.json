@@ -61,7 +61,7 @@
     "port": "game"
   },
   "logPatterns": {
-    "ready": "Game ID:|Server started"
+    "ready": "Game ID:|Server started|Started session with info"
   },
   "image": "cm2network/steamcmd:root",
   "packages": [
