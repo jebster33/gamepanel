@@ -35,6 +35,12 @@
       "name": "game",
       "default": 7777,
       "protocol": "both"
+    },
+    {
+      "name": "reliable",
+      "default": 8888,
+      "protocol": "tcp",
+      "offset": 1111
     }
   ],
   "install": [
@@ -50,7 +56,7 @@
       "mode": "+x"
     }
   ],
-  "startCommand": "./FactoryServer.sh -Port={{PORT}} -log -unattended",
+  "startCommand": "./FactoryServer.sh -Port={{PORT}} -ReliablePort={{PORT_RELIABLE}} -log -unattended",
   "stopTimeout": 60,
   "query": {
     "type": "udp",
@@ -76,7 +82,7 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "FactoryServer.exe -Port={{PORT}} -log -unattended",
+    "startCommand": "FactoryServer.exe -Port={{PORT}} -ReliablePort={{PORT_RELIABLE}} -log -unattended",
     "tailFiles": [
       "FactoryGame/Saved/Logs/FactoryGame.log"
     ]
