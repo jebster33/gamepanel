@@ -255,7 +255,7 @@
       "path": "server.cfg",
       "format": "properties",
       "set": {
-        "BattleEye": "{{BATTLEYE}};",
+        "BattlEye": "{{BATTLEYE}};",
         "verifySignatures": "{{VERIFY_SIGNATURES}};",
         "persistent": "{{PERSISTENT}};",
         "disableVoN": "{{DISABLE_VON}};",
