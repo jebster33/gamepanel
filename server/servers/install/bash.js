@@ -232,6 +232,11 @@ gp_steam_probe() {
   if gp_have curl; then
     curl -sS -o /dev/null -m 20 -w '  HTTPS over IPv4: HTTP %{http_code}\\n' -4 "https://$host/steam_cmd_linux" 2>&1 | sed 's/^curl/  curl/'
     curl -sS -o /dev/null -m 20 -w '  HTTPS over IPv6: HTTP %{http_code}\\n' -6 "https://$host/steam_cmd_linux" 2>&1 | sed 's/^curl/  curl/'
+    # The machine gets through but SteamCMD does not: its 32-bit sockets are being refused.
+    if grep -qs "needs to be online" "$GP_STEAMCMD/logs/bootstrap_log.txt" "$GP_STEAMCMD/home/Steam/logs/bootstrap_log.txt" \
+      && curl -fsS -o /dev/null -m 20 "https://$host/steam_cmd_linux" 2>/dev/null; then
+      gp_warn "This machine reaches Steam, but SteamCMD (a 32-bit program) cannot. In Docker, Engine 29.4.2 blocks the socketcall system call that 32-bit programs use for the network: update Docker to 29.4.3 or later."
+    fi
   fi
   local dir
   for dir in /tmp/gp-steam-probe "$GP_SERVER_DIR/.gp-steam-probe"; do

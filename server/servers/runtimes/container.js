@@ -14,6 +14,7 @@ const crypto = require('crypto');
 const { logger, interpolate } = require('../../core/util');
 const { STATUS, CONTAINER_DIR } = require('../constants');
 const { docker } = require('./docker-api');
+const seccomp = require('./seccomp');
 
 // Newer Docker hands containers an "infinite" open-file limit (about a
 // billion). 32-bit programs such as SteamCMD fail on it, with errors like
@@ -95,6 +96,34 @@ module.exports = {
     return `${hostUid()}:${hostGid()}`;
   },
 
+  /**
+   * The game runs as the panel's uid, which the image usually does not know.
+   * Programs that look up their home with getpwuid() (Avorion: "Could not find
+   * a suitable directory for saving files") then fail, so give that uid an
+   * entry in the container's /etc/passwd and /etc/group before it starts.
+   */
+  async addUserEntry(containerId, uid = hostUid(), gid = hostGid()) {
+    if (!uid) return;
+    try {
+      const passwd = await docker.readFile(containerId, '/etc/passwd');
+      if (passwd === null) return;
+      const rows = (text) => text.split('\n').filter(Boolean).map((line) => line.split(':'));
+      const users = rows(passwd);
+      if (!users.some((f) => f[2] === String(uid))) {
+        const name = users.some((f) => f[0] === 'gamepanel') ? `gp${uid}` : 'gamepanel';
+        const text = `${passwd.replace(/\n?$/, '\n')}${name}:x:${uid}:${gid}:GamePanel:${CONTAINER_DIR}:/bin/sh\n`;
+        await docker.writeFile(containerId, '/etc', 'passwd', text);
+      }
+      const group = await docker.readFile(containerId, '/etc/group');
+      if (group !== null && !rows(group).some((f) => f[2] === String(gid))) {
+        const name = rows(group).some((f) => f[0] === 'gamepanel') ? `gp${gid}` : 'gamepanel';
+        await docker.writeFile(containerId, '/etc', 'group', `${group.replace(/\n?$/, '\n')}${name}:x:${gid}:\n`);
+      }
+    } catch (err) {
+      logger.debug(`Could not add uid ${uid} to the container's /etc/passwd: ${err.message}`);
+    }
+  },
+
   /** The shared folder of the ARK cluster this server is in, mounted into its container. */
   clusterBinds(server) {
     if (!this.store.state.arkClusters?.length) return [];
@@ -165,6 +194,7 @@ module.exports = {
           NetworkMode: 'bridge',
           AutoRemove: false,
           Ulimits: FILE_LIMITS,
+          SecurityOpt: seccomp.securityOpts(this.dockerInfo?.version),
           LogConfig: { Type: 'json-file', Config: { 'max-size': '10m', 'max-file': '1' } },
         },
       });
@@ -264,12 +294,13 @@ module.exports = {
         RestartPolicy: { Name: 'no' }, // the panel handles restarts and crash counting
         LogConfig: { Type: 'json-file', Config: { 'max-size': '20m', 'max-file': '2' } },
         Ulimits: FILE_LIMITS,
-        SecurityOpt: ['no-new-privileges'],
+        SecurityOpt: ['no-new-privileges', ...seccomp.securityOpts(this.dockerInfo?.version)],
         CapDrop: ['SYS_ADMIN', 'SYS_MODULE', 'NET_ADMIN'],
         // No PidsLimit: JVM and Unreal servers run hundreds of threads.
       },
     });
 
+    await this.addUserEntry(created.Id);
     rt.docker = { ...(rt.docker || {}), id: created.Id, network };
     this.writePid(server.id, created.Id);
 

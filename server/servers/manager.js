@@ -44,6 +44,7 @@ const { playerCommands, playerDetails } = require('../games/players');
 const { listsFor } = require('../games/player-lists');
 const { Ring } = require('../features/metrics');
 const { docker } = require('./runtimes/docker-api');
+const seccomp = require('./runtimes/seccomp');
 const { checkPatch } = require('./untrusted');
 
 const { STATUS, CONTAINER_DIR } = require('./constants');
@@ -134,6 +135,7 @@ class ServerManager extends EventEmitter {
           this.dockerAvailable = false;
         } else {
           logger.info(`Docker ${info.ServerVersion} detected`);
+          if (seccomp.blocksSocketcall(info.ServerVersion)) logger.warn(seccomp.WARNING);
         }
       } catch {
         /* reachable but no info — treat as available */
