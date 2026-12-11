@@ -147,8 +147,10 @@ async function main() {
         await sleep(500);
       }
     }
-    await api('POST', '/api/setup', { username: 'smoke', password: 'smoke-test-password' });
-    await api('POST', '/api/auth/login', { username: 'smoke', password: 'smoke-test-password' });
+    // The panel refuses a password that contains the username, so keep the two unrelated.
+    const account = { username: 'smoke', password: 'Ci-Boot-Check-7341' };
+    await api('POST', '/api/setup', account);
+    await api('POST', '/api/auth/login', account);
 
     const created = await api('POST', '/api/servers', {
       templateId: TEMPLATE,
