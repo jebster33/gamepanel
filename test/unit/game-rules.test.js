@@ -77,12 +77,15 @@ test('Source games write the rules they were given and leave blank ones alone', 
 
 test('7 Days to Die puts its rules in the settings file on every start', () => {
   const tpl = template('seven-days-to-die');
-  const h = harness(tpl, { BLOOD_MOON_FREQUENCY: 3 });
+  const h = harness(tpl, { SANDBOX_CODE: 'AAAJABJACJADJARFBNC', PLAYER_KILLING: '0' });
   try {
     files.writeConfigFiles.call(h.ctx, h.server, tpl);
     const out = fs.readFileSync(path.join(h.dir, 'gamepanel.xml'), 'utf8');
-    assert.match(out, /name="BloodMoonFrequency" value="3"/);
-    assert.match(out, /name="DropOnDeath" value="1"/);
+    assert.match(out, /name="SandboxCode" value="AAAJABJACJADJARFBNC"/);
+    assert.match(out, /name="PlayerKillingMode" value="0"/);
+    // V3.0 moved these into SandboxCode; the server ignores them now.
+    assert.doesNotMatch(out, /name="BloodMoonFrequency"/);
+    assert.doesNotMatch(out, /name="GameDifficulty"/);
     assert.ok(out.trim().endsWith('</ServerSettings>'));
   } finally {
     h.cleanup();
