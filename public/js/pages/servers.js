@@ -44,7 +44,7 @@ function serverRow(server, selectable) {
   const memPct = server.memoryLimit ? Math.min(100, (server.memory / server.memoryLimit) * 100) : 0;
   const running = ['running', 'starting'].includes(server.status);
   return `
-  <div class="srv-row spot" data-card="${esc(server.id)}">
+  <div class="srv-row spot" data-card="${esc(server.id)}" data-status="${esc(server.status)}">
     <span class="srv-first">${selectable ? `<input type="checkbox" class="srv-check" data-select="${esc(server.id)}" aria-label="Select ${esc(server.name)}" ${picked.has(server.id) ? 'checked' : ''} />` : ''}
     <a class="srv-identity" href="#/servers/${esc(server.id)}">
       <span class="srv-icon">${gameArt({ icon: server.templateIcon, logo: server.templateLogo, storeAppId: server.templateStoreAppId })}</span>

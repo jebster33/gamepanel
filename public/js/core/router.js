@@ -24,6 +24,7 @@ import { renderPlayerHub } from '../pages/player-hub.js';
 import { renderExtPage } from '../ui/ext.js';
 import { closeSidebar, renderSidebarServers } from '../ui/sidebar.js';
 import { reducedMotion } from '../ui/fx.js';
+import { navSweep } from '../ui/motion.js';
 import { skeleton } from '../ui/skeleton.js';
 
 /* ---------------------------------------------------------------- router */
@@ -91,11 +92,15 @@ export function handleRoute() {
   renderSidebarServers();
   render();
 
-  // A new page fades in; on the same server only the new tab's content does.
+  // A new page rises in under a lime sweep; on the same server only the new tab's content fades.
   if (reducedMotion) return;
   const sameServer = previous.name === 'server' && state.route.name === 'server' && previous.params.id === state.route.params.id;
-  const target = sameServer ? $('#tab-content') : $('#view');
-  target?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+  if (sameServer) {
+    $('#tab-content')?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    return;
+  }
+  navSweep();
+  $('#view')?.animate?.([{ opacity: 0, transform: 'translateY(14px) scale(0.99)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
 }
 
 /* ----------------------------------------------------------------- views */
@@ -103,6 +108,8 @@ export function handleRoute() {
 export function render() {
   const view = $('#view');
   const route = ROUTES.find((r) => r.name === state.route.name);
+  // Scopes the dashboard's motion (tilt, ripples, sparks) to the dashboard.
+  view.classList.toggle('is-dash', state.route.name === 'dashboard');
   // Pages that fetch before drawing show the page's shape meanwhile, not the last page.
   if (route?.page.constructor.name === 'AsyncFunction') view.innerHTML = skeleton('page');
   if (route) route.page(view);
