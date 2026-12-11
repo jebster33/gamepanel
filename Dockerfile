@@ -4,7 +4,7 @@
 # tools it shells out to (git for config sync, tar/unzip for backups and
 # downloads). Game servers are started through the Docker socket you mount, as
 # sibling containers on the host.
-FROM node:22-bookworm-slim
+FROM node:22-trixie-slim
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl git tar gzip unzip xz-utils procps lib32gcc-s1 \
