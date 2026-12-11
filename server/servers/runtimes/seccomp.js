@@ -9,9 +9,12 @@
  * to be online to update", and 32-bit game servers (Source engine) lose their
  * network too. Docker 29.4.3 reverted that deny (moby/moby#52537).
  *
- * On 29.4.2 the panel runs its containers with the profile Docker published as
- * the workaround for that release (moby/profiles seccomp/v0.2.1): the default
- * profile with socketcall allowed and AF_ALG still denied on socket(2).
+ * On 29.4.2 the panel runs its containers with the profile Docker points to as
+ * the workaround for that release: seccomp-socketcall.json is moby/profiles
+ * tag seccomp/v0.2.1, seccomp/default.json, unchanged (sha256 536529b6...).
+ * It is the default profile with socketcall allowed and AF_ALG and AF_VSOCK
+ * still denied on socket(2), which is also what 29.4.3 enforces through
+ * seccomp (29.4.3 adds an AppArmor rule against AF_ALG on top).
  */
 
 const fs = require('fs');

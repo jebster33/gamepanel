@@ -48,22 +48,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: TEMP fetch seccomp profiles
-        run: |
-          mkdir -p smoke-output/seccomp
-          for t in v0.2.1 v0.2.2; do
-            for u in "https://raw.githubusercontent.com/moby/profiles/refs/tags/seccomp/$t/seccomp/default.json" "https://raw.githubusercontent.com/moby/profiles/seccomp/$t/seccomp/default.json"; do
-              curl -fsSL -o "smoke-output/seccomp/$t.json" "$u" && { echo "got $u"; break; }
-            done
-          done
-          ls -la smoke-output/seccomp; sha256sum smoke-output/seccomp/*.json
-          for f in smoke-output/seccomp/*.json; do echo "== $f"; node -e '
-            const p=JSON.parse(require("fs").readFileSync(process.argv[1]));
-            console.log("defaultAction", p.defaultAction, "rules", p.syscalls.length);
-            p.syscalls.forEach((r,i)=>{ if(r.names.some(n=>/^socket/.test(n))) console.log(i, JSON.stringify(r)); });' "$f"; done
-          cp smoke-output/seccomp/v0.2.1.json server/servers/runtimes/seccomp-socketcall.json
-          echo B64START; gzip -9c smoke-output/seccomp/v0.2.1.json | base64 -w0; echo; echo B64END
-          docker version --format '{{.Server.Version}}'; uname -r
       - name: Deploy, boot and stop ${{ matrix.template }}
         env:
           GP_SMOKE_ROOT: ${{ runner.temp }}

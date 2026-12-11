@@ -102,9 +102,7 @@ module.exports = {
    * a suitable directory for saving files") then fail, so give that uid an
    * entry in the container's /etc/passwd and /etc/group before it starts.
    */
-  async addUserEntry(containerId) {
-    const uid = hostUid();
-    const gid = hostGid();
+  async addUserEntry(containerId, uid = hostUid(), gid = hostGid()) {
     if (!uid) return;
     try {
       const passwd = await docker.readFile(containerId, '/etc/passwd');
