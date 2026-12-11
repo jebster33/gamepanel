@@ -48,8 +48,24 @@
       "group": "Rules"
     },
     {
-      "name": "VOICE_CHAT",
+      "name": "VOICE_CHAT_ENABLED",
       "label": "Voice chat",
+      "default": "false",
+      "options": [
+        {
+          "value": "true",
+          "label": "On"
+        },
+        {
+          "value": "false",
+          "label": "Off"
+        }
+      ],
+      "group": "Rules"
+    },
+    {
+      "name": "VOICE_CHAT",
+      "label": "Voice chat range",
       "default": "Proximity",
       "options": [
         {
@@ -57,7 +73,23 @@
           "label": "Nearby players"
         },
         {
-          "value": "Disabled",
+          "value": "Global",
+          "label": "Everyone"
+        }
+      ],
+      "group": "Rules"
+    },
+    {
+      "name": "TEXT_CHAT_ENABLED",
+      "label": "Text chat",
+      "default": "false",
+      "options": [
+        {
+          "value": "true",
+          "label": "On"
+        },
+        {
+          "value": "false",
           "label": "Off"
         }
       ],
@@ -112,7 +144,9 @@
         "queryPort": "{{PORT_QUERY}}",
         "slotCount": "{{MAX_PLAYERS}}",
         "gameSettingsPreset": "{{GAME_PRESET}}",
-        "voiceChatMode": "{{VOICE_CHAT}}"
+        "voiceChatMode": "{{VOICE_CHAT}}",
+        "enableVoiceChat": "{{VOICE_CHAT_ENABLED}}",
+        "enableTextChat": "{{TEXT_CHAT_ENABLED}}"
       }
     }
   ],
