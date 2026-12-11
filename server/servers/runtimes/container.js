@@ -12,7 +12,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const { logger, interpolate } = require('../../core/util');
-const { STATUS, CONTAINER_DIR } = require('../constants');
+const { STATUS, CONTAINER_DIR, runtimeJava } = require('../constants');
 const { docker } = require('./docker-api');
 const seccomp = require('./seccomp');
 
@@ -41,11 +41,12 @@ module.exports = {
   /**
    * The image a server runs in. Java games use
    * `eclipse-temurin:{{JAVA_VERSION}}-jre`, where JAVA_VERSION is whatever the
-   * resolver said that Minecraft release needs.
+   * resolver said that Minecraft release needs (16 becomes 17, see runtimeJava).
    */
   imageFor(template, server) {
     const raw = template?.image || DEFAULT_IMAGE;
     const vars = { JAVA_VERSION: '21', ...(server?.vars || {}) };
+    vars.JAVA_VERSION = runtimeJava(vars.JAVA_VERSION);
     return interpolate(raw, vars) || DEFAULT_IMAGE;
   },
 

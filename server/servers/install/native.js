@@ -24,6 +24,7 @@ const { config } = require('../../core/config');
 const { interpolate, safeJoin } = require('../../core/util');
 const { isWindows, run, powershell, spawnShell } = require('../../core/platform');
 const { parseList } = require('./bash');
+const { runtimeJava } = require('../constants');
 
 const UA = 'GamePanel/2 (+https://github.com/jebster33/gamepanel)';
 
@@ -202,8 +203,10 @@ async function workshopItem({ appid, item, dest, login = 'anonymous', dir, log, 
 
 /** A shared Temurin JRE per major version, downloaded on first use. */
 async function ensureJava(version, log) {
-  const want = String(version || '21');
-  if (!/^\d{1,3}$/.test(want)) throw new Error(`"${want}" is not a Java version`);
+  const asked = String(version || '21');
+  if (!/^\d{1,3}$/.test(asked)) throw new Error(`"${asked}" is not a Java version`);
+  const want = runtimeJava(asked);
+  if (want !== asked) log(`Java ${asked} has no runtime download; using Java ${want}, which runs the same programs`);
   const home = path.join(config.toolsDir, `java-${want}`);
   const binary = path.join(home, 'bin', isWindows ? 'java.exe' : 'java');
   if (fs.existsSync(binary)) {

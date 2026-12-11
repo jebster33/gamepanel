@@ -119,6 +119,9 @@ gp_pin_java() {
 
 gp_ensure_java() {
   local want="\${1:-21}"
+  # Adoptium never built a Java 16 JRE, and Java 17 runs anything built for
+  # 16 (Minecraft 1.17 declares 16).
+  [ "$want" = 16 ] && want=17
   # Anything already on PATH, including a runtime a previous install fetched.
   [ -x "$GP_SERVER_DIR/.java/bin/java" ] && export PATH="$GP_SERVER_DIR/.java/bin:$PATH"
   if gp_have java; then
