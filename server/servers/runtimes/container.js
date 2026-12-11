@@ -96,6 +96,36 @@ module.exports = {
     return `${hostUid()}:${hostGid()}`;
   },
 
+  /**
+   * The game runs as the panel's uid, which the image usually does not know.
+   * Programs that look up their home with getpwuid() (Avorion: "Could not find
+   * a suitable directory for saving files") then fail, so give that uid an
+   * entry in the container's /etc/passwd and /etc/group before it starts.
+   */
+  async addUserEntry(containerId) {
+    const uid = hostUid();
+    const gid = hostGid();
+    if (!uid) return;
+    try {
+      const passwd = await docker.readFile(containerId, '/etc/passwd');
+      if (passwd === null) return;
+      const rows = (text) => text.split('\n').filter(Boolean).map((line) => line.split(':'));
+      const users = rows(passwd);
+      if (!users.some((f) => f[2] === String(uid))) {
+        const name = users.some((f) => f[0] === 'gamepanel') ? `gp${uid}` : 'gamepanel';
+        const text = `${passwd.replace(/\n?$/, '\n')}${name}:x:${uid}:${gid}:GamePanel:${CONTAINER_DIR}:/bin/sh\n`;
+        await docker.writeFile(containerId, '/etc', 'passwd', text);
+      }
+      const group = await docker.readFile(containerId, '/etc/group');
+      if (group !== null && !rows(group).some((f) => f[2] === String(gid))) {
+        const name = rows(group).some((f) => f[0] === 'gamepanel') ? `gp${gid}` : 'gamepanel';
+        await docker.writeFile(containerId, '/etc', 'group', `${group.replace(/\n?$/, '\n')}${name}:x:${gid}:\n`);
+      }
+    } catch (err) {
+      logger.debug(`Could not add uid ${uid} to the container's /etc/passwd: ${err.message}`);
+    }
+  },
+
   /** The shared folder of the ARK cluster this server is in, mounted into its container. */
   clusterBinds(server) {
     if (!this.store.state.arkClusters?.length) return [];
@@ -272,6 +302,7 @@ module.exports = {
       },
     });
 
+    await this.addUserEntry(created.Id);
     rt.docker = { ...(rt.docker || {}), id: created.Id, network };
     this.writePid(server.id, created.Id);
 

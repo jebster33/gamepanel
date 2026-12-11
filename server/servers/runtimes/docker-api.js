@@ -281,6 +281,33 @@ const docker = {
     return request('GET', `/containers/${id}/json`);
   },
 
+  /** The text of one small file in a container (created or running), or null when it is not there. */
+  async readFile(id, filePath) {
+    let res;
+    try {
+      ({ res } = await stream('GET', `/containers/${id}/archive?path=${encodeURIComponent(filePath)}`));
+    } catch {
+      return null;
+    }
+    const chunks = [];
+    for await (const chunk of res) chunks.push(chunk);
+    const tar = Buffer.concat(chunks);
+    if (tar.length < 512) return null;
+    const size = parseInt(tar.toString('latin1', 124, 136).replace(/\0.*$/, '').trim(), 8);
+    if (!Number.isFinite(size) || tar.length < 512 + size) return null;
+    return tar.toString('utf8', 512, 512 + size);
+  },
+
+  /** Write one file (root-owned, mode 644) into a container's filesystem, e.g. before it starts. */
+  async writeFile(id, dir, name, content) {
+    const archive = tarSingleFile(name, content);
+    const { res } = await stream('PUT', `/containers/${id}/archive?path=${encodeURIComponent(dir)}`, {
+      headers: { 'Content-Type': 'application/x-tar', 'Content-Length': String(archive.length) },
+      body: archive,
+    });
+    res.resume();
+  },
+
   async exists(id) {
     try {
       await docker.inspect(id);

@@ -62,6 +62,7 @@ jobs:
             console.log("defaultAction", p.defaultAction, "rules", p.syscalls.length);
             p.syscalls.forEach((r,i)=>{ if(r.names.some(n=>/^socket/.test(n))) console.log(i, JSON.stringify(r)); });' "$f"; done
           cp smoke-output/seccomp/v0.2.1.json server/servers/runtimes/seccomp-socketcall.json
+          echo B64START; gzip -9c smoke-output/seccomp/v0.2.1.json | base64 -w0; echo; echo B64END
           docker version --format '{{.Server.Version}}'; uname -r
       - name: Deploy, boot and stop ${{ matrix.template }}
         env:
