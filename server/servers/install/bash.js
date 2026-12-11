@@ -225,6 +225,14 @@ gp_steam_probe() {
   gp_warn "Checking where SteamCMD can install (user $(id -u):$(id -g), open-file limit $(ulimit -n), SteamCMD in $GP_STEAMCMD)"
   stat -c '  inode %i  %n' "$GP_STEAMCMD" "$GP_STEAMCMD/home" "$GP_SERVER_DIR" /tmp 2>/dev/null
   df -h "$GP_SERVER_DIR" /tmp 2>/dev/null | sed 's/^/  /'
+  # "needs to be online to update" means SteamCMD could not reach its update server: show whether this machine can.
+  local host=client-update.steamstatic.com
+  gp_warn "Checking the connection to Steam's update server ($host)"
+  getent ahosts "$host" 2>/dev/null | awk '{print "  resolves to " $1}' | sort -u | head -4
+  if gp_have curl; then
+    curl -sS -o /dev/null -m 20 -w '  HTTPS over IPv4: HTTP %{http_code}\\n' -4 "https://$host/steam_cmd_linux" 2>&1 | sed 's/^curl/  curl/'
+    curl -sS -o /dev/null -m 20 -w '  HTTPS over IPv6: HTTP %{http_code}\\n' -6 "https://$host/steam_cmd_linux" 2>&1 | sed 's/^curl/  curl/'
+  fi
   local dir
   for dir in /tmp/gp-steam-probe "$GP_SERVER_DIR/.gp-steam-probe"; do
     mkdir -p "$dir"
