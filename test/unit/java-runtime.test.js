@@ -23,7 +23,7 @@ test('the container image for a Minecraft 1.17 server is one that exists', () =>
   assert.strictEqual(container.imageFor(javaTemplate, { vars: { JAVA_VERSION: '16' } }), 'eclipse-temurin:17-jre');
   assert.strictEqual(container.imageFor(javaTemplate, { vars: { JAVA_VERSION: '8' } }), 'eclipse-temurin:8-jre');
   assert.strictEqual(container.imageFor(javaTemplate, { vars: {} }), 'eclipse-temurin:21-jre');
-  assert.strictEqual(container.imageFor({ image: 'debian:bookworm-slim' }, { vars: { JAVA_VERSION: '16' } }), 'debian:bookworm-slim');
+  assert.strictEqual(container.imageFor({ image: 'debian:trixie-slim' }, { vars: { JAVA_VERSION: '16' } }), 'debian:trixie-slim');
 });
 
 test('the Linux install script asks for Java 17 when the server wants 16', { skip: process.platform === 'win32' }, () => {

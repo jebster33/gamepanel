@@ -65,7 +65,7 @@
     "type": "tcp",
     "port": "game"
   },
-  "image": "debian:bookworm-slim",
+  "image": "debian:trixie-slim",
   "packages": [
     "curl",
     "ca-certificates",

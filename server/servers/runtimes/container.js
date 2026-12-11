@@ -21,7 +21,7 @@ const seccomp = require('./seccomp');
 // "Disk write failure", so containers get a large but ordinary limit.
 const FILE_LIMITS = [{ Name: 'nofile', Soft: 65536, Hard: 65536 }];
 
-const DEFAULT_IMAGE = 'debian:bookworm-slim';
+const DEFAULT_IMAGE = 'debian:trixie-slim';
 
 const hostUid = () => (typeof process.getuid === 'function' ? process.getuid() : 0);
 const hostGid = () => (typeof process.getgid === 'function' ? process.getgid() : 0);

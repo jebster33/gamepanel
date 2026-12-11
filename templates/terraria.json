@@ -150,7 +150,7 @@
     "join": "([^ ]+) has joined",
     "leave": "([^ ]+) has left"
   },
-  "image": "debian:bookworm-slim",
+  "image": "debian:trixie-slim",
   "packages": [
     "unzip",
     "curl",
