@@ -148,10 +148,17 @@ async function steamApp({ appid, login = 'anonymous', branch = '', betaPassword 
   ];
   for (let attempt = 1; attempt <= 4; attempt++) {
     log(`SteamCMD: installing app ${appid}${branch ? ` (branch ${branch})` : ''}${attempt > 1 ? ` — attempt ${attempt}` : ''}`);
-    const code = await streamProcess(binary, args, { cwd: path.dirname(binary), log, track });
+    let outOfSpace = false;
+    const watch = (line, stream) => {
+      // "Error! App 'X' state is 0x202 after update job." means the disk is full; trying again cannot help.
+      if (/state is 0x202 after update job|Not enough disk space/i.test(line)) outOfSpace = true;
+      log(line, stream);
+    };
+    const code = await streamProcess(binary, args, { cwd: path.dirname(binary), log: watch, track });
     // 0 = done. 7 is "restart after self-update"; anything else is worth one more go.
     if (code === 0) return copySteamClient(path.dirname(binary), dir);
     log(`SteamCMD exited with code ${code}`);
+    if (outOfSpace) die(`SteamCMD ran out of disk space installing app ${appid}. Free up space on the drive that holds ${dir} and install again.`);
   }
   die(`SteamCMD could not install app ${appid}. Check the disk space and that the app can be downloaded anonymously.`);
 }
