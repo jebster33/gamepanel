@@ -99,6 +99,18 @@ async function javaForMinecraft(id) {
   }
 }
 
+/**
+ * The Minecraft version a NeoForge build is for. Up to 1.21 NeoForge dropped
+ * the leading "1." ("21.1.80" is 1.21.1, "21.0.x" is 1.21). Since Minecraft
+ * moved to year-based numbers it keeps the game's own version and adds a
+ * build: "26.1.2.71" is 26.1.2, "26.4.0.21-beta" is 26.4.
+ */
+function neoforgeGameVersion(version) {
+  const [major, minor = '0', patch = '0'] = String(version || '').split('-')[0].split('.');
+  if (Number(major) >= 26) return patch === '0' ? `${major}.${minor}` : `${major}.${minor}.${patch}`;
+  return minor === '0' ? `1.${major}` : `1.${major}.${minor}`;
+}
+
 const RESOLVERS = {
   /** PaperMC: pick a version, then its newest stable build. */
   async paper(vars) {
@@ -222,14 +234,11 @@ const RESOLVERS = {
     return loaderVars({ name: 'forge', version }, game, `${game} (Forge ${version})`);
   },
 
-  /** NeoForge: versions are numbered after the game ("21.1.x" is Minecraft 1.21.1). */
+  /** NeoForge: versions are numbered after the game ("21.1.x" is Minecraft 1.21.1, "26.1.2.x" is 26.1.2). */
   async neoforge(vars) {
     const data = await getJson('https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge');
     const all = (data.versions || []).filter((v) => /^\d+\.\d+\.\d+/.test(v));
-    const gameOf = (v) => {
-      const [major, minor] = v.split('.');
-      return minor === '0' ? `1.${major}` : `1.${major}.${minor}`;
-    };
+    const gameOf = neoforgeGameVersion;
     const stable = all.filter((v) => !/beta|alpha/i.test(v));
     let game = vars.MC_VERSION;
     if (wantsLatest(game)) game = gameOf((stable.length ? stable : all).sort(newestFirst)[0] || '');
@@ -619,4 +628,4 @@ async function loaderInstallScript(loader, game) {
   });
 }
 
-module.exports = { resolveDownload, RESOLVERS, readMrpackIndex, readZipJson, detectLoader, loaderInstallScript };
+module.exports = { resolveDownload, RESOLVERS, readMrpackIndex, readZipJson, detectLoader, loaderInstallScript, neoforgeGameVersion };
