@@ -14,6 +14,7 @@ const crypto = require('crypto');
 const { logger, interpolate } = require('../../core/util');
 const { STATUS, CONTAINER_DIR } = require('../constants');
 const { docker } = require('./docker-api');
+const seccomp = require('./seccomp');
 
 // Newer Docker hands containers an "infinite" open-file limit (about a
 // billion). 32-bit programs such as SteamCMD fail on it, with errors like
@@ -165,6 +166,7 @@ module.exports = {
           NetworkMode: 'bridge',
           AutoRemove: false,
           Ulimits: FILE_LIMITS,
+          SecurityOpt: seccomp.securityOpts(this.dockerInfo?.version),
           LogConfig: { Type: 'json-file', Config: { 'max-size': '10m', 'max-file': '1' } },
         },
       });
@@ -264,7 +266,7 @@ module.exports = {
         RestartPolicy: { Name: 'no' }, // the panel handles restarts and crash counting
         LogConfig: { Type: 'json-file', Config: { 'max-size': '20m', 'max-file': '2' } },
         Ulimits: FILE_LIMITS,
-        SecurityOpt: ['no-new-privileges'],
+        SecurityOpt: ['no-new-privileges', ...seccomp.securityOpts(this.dockerInfo?.version)],
         CapDrop: ['SYS_ADMIN', 'SYS_MODULE', 'NET_ADMIN'],
         // No PidsLimit: JVM and Unreal servers run hundreds of threads.
       },
