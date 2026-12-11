@@ -121,6 +121,7 @@ function placeholdersIn(value) {
 const BUILTIN_VARS = new Set([
   'CLUSTER_ARGS',
   'ARK_MODS_ARGS',
+  'ECO_AUTH_ARGS',
   'SERVER_ID',
   'SERVER_NAME',
   'SERVER_DIR',

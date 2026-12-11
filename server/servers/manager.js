@@ -266,6 +266,11 @@ class ServerManager extends EventEmitter {
     if (this.template(server)?.mods?.workshop?.strategy === 'bohemia') {
       out.WORKSHOP_MODS = [require('../features/mods/workshop').modArgument(server), out.EXTRA_MODS].filter(Boolean).join(';');
     }
+    // Eco signs in to Strange Cloud before it starts: with a token when one is set, otherwise offline mode.
+    if (server.templateId === 'eco') {
+      const token = String(out.ECO_TOKEN || '').trim();
+      out.ECO_AUTH_ARGS = /^[A-Za-z0-9._~+/=-]{8,512}$/.test(token) ? `-userToken=${token}` : '-offline';
+    }
     // Rust's map choice (official, hosted or uploaded) becomes launch arguments.
     if (server.templateId === 'rust') {
       out.MAP_ARGS = require('../features/rust-maps').args(this, server);
