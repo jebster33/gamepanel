@@ -4004,6 +4004,352 @@ td svg {
   }
 }
 
+/* ------------------------------------------------ dashboard: power-on motion
+
+   ui/motion.js plays the dashboard's power-on sequence and its live
+   reactions; this is how they look. Everything is scoped to the dashboard
+   (.is-dash, set by the router) except the page-change sweep and the
+   reels, and the reduced-motion rule below switches all of it off. */
+
+/* A lime bar runs across the top of the window on every page change. */
+.nav-sweep {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--lime) 35%, var(--lime) 80%, rgba(198, 244, 50, 0.4));
+  box-shadow: 0 0 12px rgba(198, 244, 50, 0.6);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Reels: the real number stays as transparent text (it keeps the width and
+   baseline, and still reads and copies); the rolling digits sit over it. */
+.odo {
+  position: relative;
+  display: inline-block;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.odo-text {
+  color: transparent;
+}
+.odo-reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+.odo-col,
+.odo-sym {
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+}
+.odo-strip {
+  display: block;
+  transition: transform 0.75s cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  will-change: transform;
+}
+.odo-strip i {
+  display: block;
+  height: 1.2em;
+  font-style: normal;
+  text-align: center;
+}
+
+/* The title glows while the dashboard powers on, then cools. */
+.is-dash .page-head h1 {
+  transition: text-shadow 1.4s ease-out;
+}
+.is-dash.booting .page-head h1 {
+  text-shadow: 0 0 22px rgba(198, 244, 50, 0.5);
+}
+
+/* Tiles tilt toward the pointer, lift, and a lit edge runs round them. */
+@property --edge {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.is-dash .tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.6s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+}
+.is-dash .tilt:hover {
+  --lift: -3px;
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--lime-soft);
+  transition-duration: 0.18s, 0.3s, 0.3s;
+}
+.is-dash .tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--edge), transparent 0 60%, var(--lime) 80%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.is-dash .tile:hover::after {
+  opacity: 0.9;
+  animation: edge-run 2.2s linear infinite;
+}
+
+/* A beam crosses each tile as it lands (injected and removed by motion.js). */
+.tile-scan {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  z-index: 2;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(198, 244, 50, 0.12) 40%, rgba(198, 244, 50, 0.32) 50%, rgba(198, 244, 50, 0.12) 60%, transparent);
+}
+
+/* Over the limit: the tile breathes red. Any crash turns its count red. */
+.is-dash .tile.is-hot {
+  border-color: color-mix(in srgb, var(--red) 55%, var(--border));
+  animation: tile-hot 1.8s ease-in-out infinite;
+}
+.is-dash .tile.is-hot .tile-value,
+.is-dash .tile.has-crashes .tile-value {
+  color: var(--red);
+}
+
+/* The newest sample on each sparkline pings (placed by charts.js). */
+.chart-head {
+  position: absolute;
+  left: var(--hx, -40px);
+  bottom: var(--hb, -40px);
+  width: 10px;
+  height: 10px;
+  margin: 0 0 -5px -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--lime);
+  opacity: 0;
+  animation: head-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.is-dash.booting .chart-head {
+  animation-delay: 1.5s;
+}
+
+/* Meters overshoot as they fill, then a glint runs along them now and then. */
+.is-dash.booting .meter > i {
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.is-dash .tile .meter > i {
+  position: relative;
+  overflow: hidden;
+}
+.is-dash .tile .meter > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-100%);
+  animation: meter-glint 3.4s ease-in-out 1.8s infinite;
+}
+
+/* Only a fresh visit draws the sparklines in and fills the meters; live
+   re-renders keep still so a status change does not replay the whole page. */
+.is-dash:not(.booting) .tile canvas,
+.is-dash:not(.booting) .meter > i {
+  animation: none;
+}
+
+/* Status LEDs throw off a ring when they light (motion.js adds .dot-burst). */
+.is-dash .status .dot {
+  position: relative;
+}
+.dot-burst {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: inherit;
+}
+
+/* Server rows: a running server sends a streak along its row every few
+   seconds, a starting one a quick amber one, a crashed one pulses red. */
+.is-dash .srv-row:not(.srv-head) {
+  transition: background 0.15s, box-shadow 0.25s var(--ease);
+}
+.is-dash .srv-row:not(.srv-head):hover {
+  box-shadow: inset 3px 0 0 var(--lime);
+}
+.is-dash .srv-row[data-status]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 30%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--lime), transparent);
+  transform: translateX(-110%);
+  opacity: 0;
+}
+.is-dash .srv-row[data-status="running"]::after {
+  opacity: 0.85;
+  animation: row-streak 7s linear infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+.is-dash .srv-row[data-status="starting"]::after,
+.is-dash .srv-row[data-status="installing"]::after,
+.is-dash .srv-row[data-status="stopping"]::after {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  animation: row-streak 1.6s ease-in-out infinite;
+}
+.is-dash .srv-row[data-status="crashed"]::after,
+.is-dash .srv-row[data-status="install_failed"]::after {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  height: auto;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red);
+  transform: none;
+  opacity: 1;
+  animation: crash-pulse 1.6s ease-in-out infinite;
+}
+.is-dash .srv-icon {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+}
+.is-dash .srv-row:hover .srv-icon {
+  transform: scale(1.12) rotate(-6deg);
+  border-color: var(--lime);
+}
+.is-dash .srv-name {
+  transition: transform 0.3s var(--ease);
+}
+.is-dash .srv-row:hover .srv-name {
+  transform: translateX(3px);
+}
+
+/* A row whose server changed state gets a sweep in its new colour. */
+.row-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--sweep, rgba(148, 163, 184, 0.18)) 50%, transparent);
+}
+.row-sweep[data-tone="good"] {
+  --sweep: rgba(198, 244, 50, 0.24);
+}
+.row-sweep[data-tone="warn"] {
+  --sweep: rgba(255, 179, 64, 0.24);
+}
+.row-sweep[data-tone="bad"] {
+  --sweep: rgba(255, 95, 87, 0.3);
+}
+
+/* Activity rows nudge toward the pointer. */
+.is-dash .feed-row {
+  transition: transform 0.25s var(--ease);
+}
+.is-dash .feed-row:hover {
+  transform: translateX(4px);
+}
+
+/* Buttons spring when pressed and ripple from the press. */
+.is-dash .btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.2s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.is-dash .btn:active:not(:disabled) {
+  transform: scale(0.94);
+  transition-duration: 0.12s, 0.12s, 0.2s, 0.08s;
+}
+.is-dash .btn-primary:hover {
+  box-shadow: 0 0 0 3px var(--lime-soft), 0 6px 22px -8px var(--lime);
+}
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: currentColor;
+  transform: scale(0);
+}
+
+/* Sparks thrown by the power buttons. */
+.spark {
+  position: fixed;
+  z-index: 1001;
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: var(--lime);
+  box-shadow: 0 0 8px var(--lime);
+}
+.spark[data-tone="warn"] {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+.spark[data-tone="bad"] {
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+}
+
+@keyframes edge-run {
+  to {
+    --edge: 360deg;
+  }
+}
+@keyframes tile-hot {
+  50% {
+    box-shadow: 0 0 0 1px var(--red), 0 0 28px -6px var(--red);
+  }
+}
+@keyframes head-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@keyframes meter-glint {
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes row-streak {
+  0% {
+    transform: translateX(-110%);
+  }
+  25%,
+  100% {
+    transform: translateX(350%);
+  }
+}
+@keyframes crash-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
 /* Theme switch crossfades instead of snapping (where the browser can). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
