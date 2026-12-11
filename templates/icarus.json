@@ -116,7 +116,7 @@
       }
     }
   ],
-  "startCommand": "WINEDEBUG=-all WINEPREFIX={{SERVER_DIR}}/.wine xvfb-run -a wine64 IcarusServer.exe -Log -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
+  "startCommand": "WINEDEBUG=-all WINEPREFIX={{SERVER_DIR}}/.wine xvfb-run -a wine64 IcarusServer.exe -Log -UserDir=\"{{SERVER_DIR}}/Icarus\" -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
   "stopTimeout": 60,
   "readyOnPort": "game",
   "tailFiles": [
@@ -141,7 +141,7 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "IcarusServer.exe -Log -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
+    "startCommand": "IcarusServer.exe -Log -UserDir=\"{{SERVER_DIR}}\\Icarus\" -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
     "consoleInput": false
   }
 }
