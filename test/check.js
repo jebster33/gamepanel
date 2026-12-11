@@ -238,6 +238,12 @@ async function checkTemplate(file) {
     for (const step of t.install || []) {
       if (!STEP_TYPES[platform].includes(String(step.type).toLowerCase())) fail(`${tag}: install step type "${step.type}" does not run on ${platform}`);
       if (step.type === 'steamcmd' && !step.appid) fail(`${tag}: a steamcmd step has no appid`);
+      if (step.type === 'vcredist' && step.runtimes !== undefined) {
+        const known = ['2010-x86', '2010-x64', '2013-x86', '2013-x64', '14-x86', '14-x64'];
+        if (!Array.isArray(step.runtimes) || !step.runtimes.length || step.runtimes.some((r) => !known.includes(r))) {
+          fail(`${tag}: a vcredist step's runtimes must be a list of ${known.join(', ')}`);
+        }
+      }
     }
     for (const file of t.tailFiles || []) {
       if (/^[\\/]|^[a-z]:|\.\./i.test(file)) fail(`${tag}: tailFiles entry "${file}" leaves the server folder`);

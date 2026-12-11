@@ -178,7 +178,14 @@
       },
       {
         "type": "vcredist",
-        "label": "Install the Visual C++ runtime"
+        "runtimes": [
+          "2010-x86",
+          "2010-x64",
+          "2013-x86",
+          "2013-x64",
+          "14-x64"
+        ],
+        "label": "Install the Visual C++ 2010, 2013 and 2015-2022 runtimes"
       }
     ],
     "startCommand": "srcds.exe -console -nocrashdialog -condebug -game doi -port {{PORT}} -maxplayers {{MAX_PLAYERS}} +tv_port {{PORT_TV}} +sv_playlist {{PLAYLIST}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
