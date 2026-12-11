@@ -160,7 +160,7 @@
     {
       "type": "script",
       "label": "Download the FiveM server artifacts",
-      "run": "gp_log \"FiveM artifacts build {{RESOLVED_VERSION}}\"\nmkdir -p artifacts\ngp_fetch \"{{DOWNLOAD_URL}}\" fx.tar.xz\ntar -xJf fx.tar.xz -C artifacts || gp_die \"Could not unpack the artifacts\"\nrm -f fx.tar.xz\nchmod +x artifacts/run.sh artifacts/FXServer 2>/dev/null || true"
+      "run": "gp_log \"FiveM artifacts build {{RESOLVED_VERSION}}\"\nmkdir -p artifacts\ngp_fetch \"{{DOWNLOAD_URL}}\" fx.tar.xz\ntar -xJf fx.tar.xz -C artifacts || gp_die \"Could not unpack the artifacts\"\nrm -f fx.tar.xz\nchmod +x artifacts/run.sh artifacts/FXServer 2>/dev/null || true\n[ -f artifacts/run.sh ] || gp_die \"The artifacts archive has no run.sh\""
     },
     {
       "type": "script",
@@ -206,13 +206,18 @@
         "type": "download",
         "label": "Download the FiveM server artifacts (build {{RESOLVED_VERSION}})",
         "url": "{{DOWNLOAD_URL}}",
-        "dest": "fx.7z"
+        "dest": "server.zip"
       },
       {
         "type": "extract",
-        "file": "fx.7z",
+        "file": "server.zip",
         "dest": "artifacts",
         "deleteArchive": true
+      },
+      {
+        "type": "powershell",
+        "label": "Check the FiveM server artifacts",
+        "run": "if (-not (Test-Path 'artifacts/FXServer.exe')) {\n  Get-ChildItem -Name artifacts | Select-Object -First 20 | ForEach-Object { GP-Log \"artifacts/$_\" }\n  throw 'FXServer.exe is missing from the artifacts'\n}"
       },
       {
         "type": "powershell",
