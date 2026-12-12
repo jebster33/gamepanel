@@ -61,7 +61,7 @@ const isPrerelease = (version) => /-(rc|pre|snapshot|exp)/i.test(String(version)
 const PROVIDERS = {
   /** Mojang's own release list, newest first. */
   'minecraft-release': async () => {
-    const data = await getJson('https://launchermeta.mojang.com/mc/game/version_manifest_v2.json');
+    const data = await getJson('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json');
     const latest = data.latest?.release;
     const options = data.versions
       .filter((v) => v.type === 'release')
@@ -121,7 +121,12 @@ const PROVIDERS = {
   'purpur-version': async () => {
     const data = await getJson('https://api.purpurmc.org/v2/purpur');
     const stable = (data.versions || []).filter((v) => !isPrerelease(v)).sort(compareVersions);
-    return { options: stable.slice(0, 60).map((v, i) => ({ value: v, label: v, recommended: i === 0 })), recommended: stable[0] };
+    // Purpur names its current release; anything newer is a bleeding-edge build.
+    const current = stable.includes(data.metadata?.current) ? data.metadata.current : stable[0];
+    return {
+      options: stable.slice(0, 60).map((v) => ({ value: v, label: v, recommended: v === current, note: compareVersions(v, current) < 0 ? 'Bleeding-edge builds' : undefined })),
+      recommended: current,
+    };
   },
 
   /** Minecraft versions Forge has a promoted build for. */
