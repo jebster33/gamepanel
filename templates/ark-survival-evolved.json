@@ -324,6 +324,7 @@
   "pty": true,
   "stopTimeout": 120,
   "readyOnPort": "game",
+  "readyOnQuery": true,
   "query": {
     "type": "a2s",
     "port": "query"

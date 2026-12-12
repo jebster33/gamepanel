@@ -92,7 +92,7 @@ that differ. These keys can be overridden per platform:
 `install`, `update`, `startCommand`, `stopCommand`, `stopSignal`, `stopTimeout`,
 `configFiles`, `patchProperties`, `logPatterns`, `resolve`, `image`, `packages`,
 `env`, `query`, `rcon`, `sidecars`, `notes`, `consoleInput`, `consoleNewline`,
-`stopRconCommand`, `tailFiles`, `readyOnPort`, `joinNote`, `defaultMemory`,
+`stopRconCommand`, `tailFiles`, `readyOnPort`, `readyOnQuery`, `joinNote`, `defaultMemory`,
 `container`, plus `variables` (merged by name) and `mods` (merged).
 
 On Windows the start command runs through `cmd.exe`, so no `./`, `export` or `$(â€¦)`.
@@ -141,6 +141,9 @@ resolver returns (`DOWNLOAD_URL`, `RESOLVED_VERSION`, `GAME_VERSION`, `LOADER`â€
   to stdout (common on Windows). One `*` is allowed in the file name; the newest match wins.
 - `readyOnPort` marks the server running once it has bound its game port
   (`true` for the first port, or a port name).
+- `readyOnQuery: true` marks the server running once it answers the template's
+  `query`. Use it for games that print no ready line at all; unlike
+  `readyOnPort` it also works in Docker.
 
 ## Mods
 

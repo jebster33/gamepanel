@@ -253,6 +253,7 @@ async function checkTemplate(file) {
       fail(`${tag}: start command looks like bash, but Windows runs it with cmd.exe`);
     }
     if (t.readyOnPort && typeof t.readyOnPort === 'string' && !portNames.has(t.readyOnPort)) fail(`${tag}: readyOnPort names an unknown port`);
+    if (t.readyOnQuery && (!t.query || t.query.type === 'none')) fail(`${tag}: readyOnQuery needs a query to wait for`);
     pass(`${tag}: placeholders and install steps`);
   }
 
