@@ -76,6 +76,11 @@
       "path": "steam_appid.txt",
       "mode": "create",
       "content": "1326470"
+    },
+    {
+      "path": "userdata/ownerswhitelist.txt",
+      "mode": "create",
+      "content": ""
     }
   ],
   "startCommand": "SonsOfTheForestDS.exe -userdatapath \"{{SERVER_DIR}}\\userdata\" -batchmode -nographics",
