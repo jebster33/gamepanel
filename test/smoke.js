@@ -177,7 +177,49 @@ async function main() {
 
   const status = async () => (await api('GET', `/api/servers/${serverId}`)).server;
 
-  const waitFor = async (label, done, timeoutSec) => {
+  // Ask the running game what state it is in, without trusting its log: over
+  // RCON when the template has it, and on Windows also read the game's own
+  // console window and any dialog it opened (a hidden server can sit on an
+  // error box and print nothing).
+  const probe = async (why) => {
+    if (!serverId) return;
+    console.log(`──── probe: ${why} ────`);
+    if (tpl.rcon) {
+      try {
+        const res = await api('POST', `/api/servers/${serverId}/command`, { command: 'status' });
+        const lines = String(res.response || '(empty reply)').trim().split(/\r?\n/).slice(0, 30);
+        console.log(`  rcon status (via ${res.via}):`);
+        console.log(lines.map((l) => `    ${l}`).join('\n'));
+      } catch (err) {
+        console.log(`  rcon status failed: ${err.message}`);
+      }
+    }
+    if (process.platform === 'win32') {
+      const dir = path.join(dataDir, 'servers', serverId);
+      const out = await new Promise((resolve) => {
+        let text = '';
+        const ps = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'win-diag.ps1'), '-Dir', dir], {
+          stdio: ['ignore', 'pipe', 'pipe'],
+          windowsHide: true,
+        });
+        const timer = setTimeout(() => ps.kill(), 60_000);
+        ps.stdout.on('data', (d) => (text += d));
+        ps.stderr.on('data', (d) => (text += d));
+        ps.on('error', (err) => {
+          clearTimeout(timer);
+          resolve(`could not run the Windows diagnostics: ${err.message}`);
+        });
+        ps.on('close', () => {
+          clearTimeout(timer);
+          resolve(text);
+        });
+      });
+      console.log(out.trimEnd().split(/\r?\n/).map((l) => `  ${l}`).join('\n'));
+    }
+    console.log('─────────────────────────────────');
+  };
+
+  const waitFor = async (label, done, timeoutSec, tick) => {
     const until = Date.now() + timeoutSec * 1000;
     let last = '';
     while (Date.now() < until) {
@@ -188,6 +230,7 @@ async function main() {
       }
       const verdict = done(server);
       if (verdict) return { server, verdict };
+      if (tick) await tick(server);
       await sleep(3000);
     }
     return { server: await status(), verdict: 'timeout' };
@@ -275,18 +318,26 @@ async function main() {
     // 2. boot until the template's ready marker
     await api('POST', `/api/servers/${serverId}/power`, { action: 'start' });
     const started = Date.now();
+    let probedSlowBoot = false;
     const boot = await waitFor(
       'boot',
       (s) => (s.status === 'running' ? 'ok' : ['crashed', 'offline'].includes(s.status) && Date.now() - started > 4000 ? s.status : null),
-      Number(ci.bootTimeout || 900)
+      Number(ci.bootTimeout || 900),
+      async (s) => {
+        if (probedSlowBoot || s.status !== 'starting' || Date.now() - started < 120_000) return;
+        probedSlowBoot = true;
+        await probe('still not ready after 2 minutes');
+      }
     );
     if (boot.verdict !== 'ok') {
       log(`FAIL boot ${boot.verdict}`);
+      if (boot.verdict === 'timeout') await probe('boot timed out');
       await dumpConsole();
       dumpRecentFiles(started);
       return 1;
     }
     log(`Ready after ${Math.round((Date.now() - started) / 1000)}s`);
+    if (tpl.rcon || process.platform === 'win32') await probe('ready');
 
     // 3. stays up
     await sleep(Number(ci.settle || 20) * 1000);
