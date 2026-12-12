@@ -134,3 +134,26 @@ test('Rust team presets set the team limit and tag the server name', () => {
   assert.ok(tpl.startCommand.includes('{{TEAM_LIMIT}}') && tpl.startCommand.includes('{{HOSTNAME_FULL}}'));
   assert.ok(tpl.readyCommands.includes('gpevents.set heli {{HELI_EVENT}}'));
 });
+
+test('Rust can install the new-engine Steam branch, with the current release as default', () => {
+  const linux = template('rust', 'linux');
+  const branch = linux.variables.find((v) => v.name === 'RUST_BRANCH');
+  assert.strictEqual(branch.default, 'public');
+  assert.deepStrictEqual(branch.options.map((o) => o.value), ['public', 'new-engine']);
+  for (const platform of ['linux', 'windows']) {
+    const tpl = template('rust', platform);
+    for (const steps of [tpl.install, tpl.update]) {
+      const steam = steps.filter((s) => s.type === 'steamcmd');
+      assert.strictEqual(steam.length, 1, platform);
+      assert.strictEqual(steam[0].appid, '258550');
+      assert.strictEqual(steam[0].branch, '{{RUST_BRANCH}}');
+      // Oxide has no build for the new engine, so its step skips it there.
+      const oxide = steps.find((s) => /INSTALL_OXIDE/.test(s.run || ''));
+      assert.ok(/RUST_BRANCH\}\}.{1,10}new-engine/.test(oxide.run.replace(/\s+/g, ' ')), platform);
+    }
+  }
+  const { buildInstallScript } = require('../../server/servers/install/bash');
+  const script = (vars) => buildInstallScript(linux, '/srv', { ...vars, INSTALL_OXIDE: 'true' }).script;
+  assert.match(script({ RUST_BRANCH: 'new-engine' }), /gp_steam_app '258550' \S+ 'new-engine'/);
+  assert.match(script({ RUST_BRANCH: 'public' }), /gp_steam_app '258550' \S+ 'public'/);
+});
