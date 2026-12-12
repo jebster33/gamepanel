@@ -559,11 +559,6 @@
       "branch": "{{RUST_BRANCH}}"
     },
     {
-      "type": "script",
-      "label": "DIAG",
-      "run": "gp_log \"DIAG files:\"; ls -la | sed \"s/^/DIAG /\"; ls -la RustDedicated_Data 2>&1 | head -20 | sed \"s/^/DIAG /\"; grep -i -A3 betakey steamapps/appmanifest_258550.acf | sed \"s/^/DIAG /\" || true; find . -maxdepth 2 -type f -size +1M | head -40 | sed \"s/^/DIAG /\""
-    },
-    {
       "type": "mkdir",
       "path": "server/gamepanel"
     },
@@ -576,6 +571,11 @@
       "type": "writefile",
       "path": "oxide/plugins/GamePanelEvents.cs",
       "content": "using System.Collections.Generic;\nusing Oxide.Core.Plugins;\n\nnamespace Oxide.Plugins\n{\n    [Info(\"GamePanelEvents\", \"GamePanel\", \"1.0.0\")]\n    [Description(\"How often cargo ship, patrol helicopter and Chinook events run, set from the panel\")]\n    class GamePanelEvents : RustPlugin\n    {\n        // Minutes per event: 0 leaves Rust alone, -1 turns it off, anything else spawns it that often (vanilla spawns are blocked).\n        readonly Dictionary<string, int> minutes = new Dictionary<string, int> { { \"heli\", 0 }, { \"cargo\", 0 }, { \"chinook\", 0 } };\n        readonly Dictionary<string, Timer> timers = new Dictionary<string, Timer>();\n        bool spawning;\n\n        string KindOf(BaseNetworkable entity)\n        {\n            var name = entity.ShortPrefabName ?? \"\";\n            if (name == \"patrolhelicopter\") return \"heli\";\n            if (name == \"cargoshiptest\") return \"cargo\";\n            if (name.StartsWith(\"ch47scientists\")) return \"chinook\";\n            return null;\n        }\n\n        void OnEntitySpawned(BaseNetworkable entity)\n        {\n            if (spawning || entity == null) return;\n            var kind = KindOf(entity);\n            if (kind == null || minutes[kind] == 0) return;\n            NextTick(() => { if (entity != null && !entity.IsDestroyed) entity.Kill(); });\n        }\n\n        void Fire(string kind)\n        {\n            spawning = true;\n            try\n            {\n                if (kind == \"heli\") ConsoleSystem.Run(ConsoleSystem.Option.Server, \"heli.call\");\n                else if (kind == \"cargo\")\n                {\n                    var ship = GameManager.server.CreateEntity(\"assets/content/vehicles/boats/cargoship/cargoshiptest.prefab\") as CargoShip;\n                    if (ship != null) { ship.TriggeredEventSpawn(); ship.Spawn(); }\n                }\n                else\n                {\n                    var ch47 = GameManager.server.CreateEntity(\"assets/prefabs/npc/ch47/ch47scientists.entity.prefab\") as CH47HelicopterAIController;\n                    if (ch47 != null) { ch47.TriggeredEventSpawn(); ch47.Spawn(); }\n                }\n            }\n            finally { spawning = false; }\n        }\n\n        [ConsoleCommand(\"gpevents.set\")]\n        void CmdSet(ConsoleSystem.Arg arg)\n        {\n            if (arg.Connection != null) return; // the server console and RCON only\n            var kind = arg.GetString(0);\n            if (!minutes.ContainsKey(kind)) { arg.ReplyWith(\"Usage: gpevents.set heli|cargo|chinook <minutes, 0 = vanilla, -1 = off>\"); return; }\n            var value = arg.GetInt(1, 0);\n            minutes[kind] = value;\n            Timer old;\n            if (timers.TryGetValue(kind, out old)) old.Destroy();\n            timers.Remove(kind);\n            if (value > 0)\n            {\n                var k = kind;\n                timers[kind] = timer.Every(value * 60f, () => Fire(k));\n            }\n            arg.ReplyWith(\"GamePanelEvents: \" + kind + \" = \" + value);\n        }\n    }\n}\n"
+    },
+    {
+      "type": "script",
+      "label": "DIAG",
+      "run": "for x in $(ls -1 | head -30); do gp_log \"DIAG top $x\"; done\ngp_log \"DIAG managed dlls: $(ls RustDedicated_Data/Managed 2>/dev/null | wc -l)\"\ngrep -i -A2 betakey steamapps/appmanifest_258550.acf | while read -r l; do gp_log \"DIAG manifest $l\"; done\ngrep -h 258550 \"$GP_STEAMCMD\"/logs/content_log.txt 2>/dev/null | tail -8 | while read -r l; do gp_log \"DIAG content $l\"; done\ntrue"
     }
   ],
   "startCommand": "./RustDedicated -batchmode -nographics +server.identity gamepanel +server.ip 0.0.0.0 +server.port {{PORT}} +server.queryport {{PORT_QUERY}} +rcon.ip 0.0.0.0 +rcon.port {{PORT_RCON}} +rcon.password \"{{RCON_PASSWORD}}\" +rcon.web 1 +app.port {{PORT_APP}} +server.maxplayers {{MAX_PLAYERS}} +server.hostname \"{{HOSTNAME_FULL}}\" +server.description \"{{SERVER_DESCRIPTION}}\" +server.worldsize {{WORLD_SIZE}} +server.seed {{WORLD_SEED}} +server.saveinterval {{SAVE_INTERVAL}} +server.gamemode {{GAME_MODE}} +server.pve {{SERVER_PVE}} +decay.scale {{DECAY_SCALE}} +craft.instant {{INSTANT_CRAFT}} +server.radiation {{RADIATION}} +relationshipmanager.maxteamsize {{TEAM_LIMIT}} +server.tags \"{{SERVER_TAGS}}\" +server.url \"{{SERVER_URL}}\" +server.headerimage \"{{HEADER_IMAGE}}\" {{MAP_ARGS}}",
@@ -619,11 +619,6 @@
         "label": "Install the Visual C++ runtime"
       },
       {
-        "type": "powershell",
-        "label": "DIAG",
-        "run": "Get-ChildItem | ForEach-Object { GP-Log ('DIAG ' + $_.Name + ' ' + $_.Length) }\nGet-ChildItem -Recurse -Depth 1 -File | Where-Object { $_.Length -gt 1MB } | Select-Object -First 40 | ForEach-Object { GP-Log ('DIAG ' + $_.FullName + ' ' + $_.Length) }\nif (Test-Path steamapps/appmanifest_258550.acf) { Select-String -Path steamapps/appmanifest_258550.acf -Pattern 'beta' -Context 0,3 | ForEach-Object { GP-Log ('DIAG ' + $_.ToString()) } }"
-      },
-      {
         "type": "mkdir",
         "path": "server/gamepanel"
       },
@@ -636,6 +631,11 @@
         "type": "writefile",
         "path": "oxide/plugins/GamePanelEvents.cs",
         "content": "using System.Collections.Generic;\nusing Oxide.Core.Plugins;\n\nnamespace Oxide.Plugins\n{\n    [Info(\"GamePanelEvents\", \"GamePanel\", \"1.0.0\")]\n    [Description(\"How often cargo ship, patrol helicopter and Chinook events run, set from the panel\")]\n    class GamePanelEvents : RustPlugin\n    {\n        // Minutes per event: 0 leaves Rust alone, -1 turns it off, anything else spawns it that often (vanilla spawns are blocked).\n        readonly Dictionary<string, int> minutes = new Dictionary<string, int> { { \"heli\", 0 }, { \"cargo\", 0 }, { \"chinook\", 0 } };\n        readonly Dictionary<string, Timer> timers = new Dictionary<string, Timer>();\n        bool spawning;\n\n        string KindOf(BaseNetworkable entity)\n        {\n            var name = entity.ShortPrefabName ?? \"\";\n            if (name == \"patrolhelicopter\") return \"heli\";\n            if (name == \"cargoshiptest\") return \"cargo\";\n            if (name.StartsWith(\"ch47scientists\")) return \"chinook\";\n            return null;\n        }\n\n        void OnEntitySpawned(BaseNetworkable entity)\n        {\n            if (spawning || entity == null) return;\n            var kind = KindOf(entity);\n            if (kind == null || minutes[kind] == 0) return;\n            NextTick(() => { if (entity != null && !entity.IsDestroyed) entity.Kill(); });\n        }\n\n        void Fire(string kind)\n        {\n            spawning = true;\n            try\n            {\n                if (kind == \"heli\") ConsoleSystem.Run(ConsoleSystem.Option.Server, \"heli.call\");\n                else if (kind == \"cargo\")\n                {\n                    var ship = GameManager.server.CreateEntity(\"assets/content/vehicles/boats/cargoship/cargoshiptest.prefab\") as CargoShip;\n                    if (ship != null) { ship.TriggeredEventSpawn(); ship.Spawn(); }\n                }\n                else\n                {\n                    var ch47 = GameManager.server.CreateEntity(\"assets/prefabs/npc/ch47/ch47scientists.entity.prefab\") as CH47HelicopterAIController;\n                    if (ch47 != null) { ch47.TriggeredEventSpawn(); ch47.Spawn(); }\n                }\n            }\n            finally { spawning = false; }\n        }\n\n        [ConsoleCommand(\"gpevents.set\")]\n        void CmdSet(ConsoleSystem.Arg arg)\n        {\n            if (arg.Connection != null) return; // the server console and RCON only\n            var kind = arg.GetString(0);\n            if (!minutes.ContainsKey(kind)) { arg.ReplyWith(\"Usage: gpevents.set heli|cargo|chinook <minutes, 0 = vanilla, -1 = off>\"); return; }\n            var value = arg.GetInt(1, 0);\n            minutes[kind] = value;\n            Timer old;\n            if (timers.TryGetValue(kind, out old)) old.Destroy();\n            timers.Remove(kind);\n            if (value > 0)\n            {\n                var k = kind;\n                timers[kind] = timer.Every(value * 60f, () => Fire(k));\n            }\n            arg.ReplyWith(\"GamePanelEvents: \" + kind + \" = \" + value);\n        }\n    }\n}\n"
+      },
+      {
+        "type": "powershell",
+        "label": "DIAG",
+        "run": "Get-ChildItem | Select-Object -First 30 | ForEach-Object { GP-Log ('DIAG top ' + $_.Name) }\nGP-Log ('DIAG managed dlls: ' + (@(Get-ChildItem RustDedicated_Data/Managed -ErrorAction SilentlyContinue).Count))\nif (Test-Path steamapps/appmanifest_258550.acf) { Select-String -Path steamapps/appmanifest_258550.acf -Pattern 'betakey' -Context 0,2 | ForEach-Object { GP-Log ('DIAG manifest ' + ($_.ToString() -replace '\\s+',' ')) } }"
       }
     ],
     "startCommand": "RustDedicated.exe -batchmode -nographics +server.identity gamepanel +server.ip 0.0.0.0 +server.port {{PORT}} +server.queryport {{PORT_QUERY}} +rcon.ip 0.0.0.0 +rcon.port {{PORT_RCON}} +rcon.password \"{{RCON_PASSWORD}}\" +rcon.web 1 +app.port {{PORT_APP}} +server.maxplayers {{MAX_PLAYERS}} +server.hostname \"{{HOSTNAME_FULL}}\" +server.description \"{{SERVER_DESCRIPTION}}\" +server.worldsize {{WORLD_SIZE}} +server.seed {{WORLD_SEED}} +server.saveinterval {{SAVE_INTERVAL}} +server.gamemode {{GAME_MODE}} +server.pve {{SERVER_PVE}} +decay.scale {{DECAY_SCALE}} +craft.instant {{INSTANT_CRAFT}} +server.radiation {{RADIATION}} +relationshipmanager.maxteamsize {{TEAM_LIMIT}} +server.tags \"{{SERVER_TAGS}}\" +server.url \"{{SERVER_URL}}\" +server.headerimage \"{{HEADER_IMAGE}}\" {{MAP_ARGS}} -logfile \"logs/rust.log\"",
@@ -795,6 +795,7 @@
     "vars": {
       "RUST_BRANCH": "new-engine",
       "INSTALL_OXIDE": "false"
-    }
+    },
+    "installOnly": "diagnostic"
   }
 }
