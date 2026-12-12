@@ -150,7 +150,7 @@
       }
     }
   ],
-  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=\" WINEPREFIX={{SERVER_DIR}}/.wine wine64 enshrouded_server.exe",
+  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=\" WINEPREFIX={{SERVER_DIR}}/.wine wine enshrouded_server.exe",
   "tailFiles": [
     "logs/enshrouded_server.log"
   ],

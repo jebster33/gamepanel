@@ -116,7 +116,7 @@
       }
     }
   ],
-  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=\" WINEPREFIX={{SERVER_DIR}}/.wine wine64 IcarusServer.exe -Log -UserDir=\"{{SERVER_DIR}}/Icarus\" -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
+  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=\" WINEPREFIX={{SERVER_DIR}}/.wine wine IcarusServer.exe -Log -UserDir=\"{{SERVER_DIR}}/Icarus\" -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
   "stopTimeout": 60,
   "readyOnPort": "game",
   "tailFiles": [
