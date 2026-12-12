@@ -108,6 +108,13 @@
         "label": "Install the DirectX runtime"
       }
     ],
+    "configFiles": [
+      {
+        "path": "WS/Binaries/Win64/steam_appid.txt",
+        "mode": "create",
+        "content": "2646460"
+      }
+    ],
     "startCommand": "WS\\Binaries\\Win64\\WSServer-Win64-Shipping.exe Level01_Main -server -log -UTF8Output -MULTIHOME=0.0.0.0 -Port={{PORT}} -QueryPort={{PORT_QUERY}} -EchoPort={{PORT_ECHO}} -forcepassthrough -SteamServerName=\"{{SERVER_NAME}}\" -MaxPlayers={{MAX_PLAYERS}} -PSW=\"{{SERVER_PASSWORD}}\" -adminpsw=\"{{ADMIN_PASSWORD}}\" {{MODE}} -saving={{SAVE_INTERVAL}} -backup={{BACKUP_INTERVAL}}",
     "tailFiles": [
       "WS/Saved/Logs/WS.log"
