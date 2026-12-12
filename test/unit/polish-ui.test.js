@@ -62,7 +62,7 @@ test('dropdowns: started once, skip multi-selects, keep the real select in step'
 test('de-bloat: no Live pill, the connection note only shows when it drops', () => {
   const css = read('public/css/style.css');
   assert.doesNotMatch(css, /content: "Live"/);
-  assert.match(css, /\.conn-dot\.offline \{\n  display: inline-flex;/);
+  assert.match(css, /\.conn-dot\.offline \{\s*display: inline-flex;/);
   const live = read('public/js/core/live.js');
   assert.match(live, /classList\.add\('offline'\)/);
   assert.doesNotMatch(read('public/index.html'), /Panel online/);
