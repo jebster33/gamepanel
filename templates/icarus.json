@@ -127,7 +127,7 @@
     "port": "query"
   },
   "logPatterns": {
-    "ready": "Session 'GameSession' is being set as 'listening'|LogIcarusDedicatedServer"
+    "ready": "Dedicated server begin processing commands|Session 'GameSession' is being set as 'listening'"
   },
   "windows": {
     "install": [
