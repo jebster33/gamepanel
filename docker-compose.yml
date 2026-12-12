@@ -1,15 +1,20 @@
 # GamePanel with Docker Compose. See docs/guide/install-docker.md.
 #
-#   docker compose up -d --build
+#   docker compose up -d
 #   then open http://<this machine>:8420
+#
+# Update with: docker compose pull && docker compose up -d
 #
 # Read the notes in the guide before exposing this: mounting the Docker socket
 # gives the panel (and anyone who becomes a panel administrator) control of
 # Docker on the host, which is how it starts game servers.
 services:
   gamepanel:
-    build: .
-    image: gamepanel:local
+    # Ready-made image, built from main. Pin a release instead with a version,
+    # for example ghcr.io/jebster33/gamepanel:2.5. To build from this folder
+    # yourself, replace the image line with "build: ." and run
+    # "docker compose up -d --build".
+    image: ghcr.io/jebster33/gamepanel:latest
     container_name: gamepanel
     restart: unless-stopped
     # Host networking lets every game server's ports work without listing them
