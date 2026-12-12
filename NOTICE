@@ -8,3 +8,8 @@ modified versions and anything derived from it), you must keep this NOTICE file 
 give credit to the original author, jebster33, with a link to
 https://github.com/jebster33/gamepanel in your documentation or in a place visible
 to users, such as an About page or the README.
+
+Third-party fonts
+-----------------
+public/fonts/ contains Barlow and Barlow Semi Condensed by Jeremy Tribby,
+licensed under the SIL Open Font License 1.1 (see public/fonts/OFL.txt).
