@@ -64,6 +64,10 @@
       {
         "type": "vcredist",
         "label": "Install the Visual C++ runtime"
+      },
+      {
+        "type": "directx",
+        "label": "Install the DirectX runtime"
       }
     ],
     "startCommand": "PostScriptumServer.exe Port={{PORT}} QueryPort={{PORT_QUERY}} FIXEDMAXPLAYERS={{MAX_PLAYERS}} RANDOM=ALWAYS -log",

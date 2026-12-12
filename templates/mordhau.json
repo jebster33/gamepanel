@@ -80,7 +80,7 @@
       }
     }
   ],
-  "startCommand": "./MordhauServer.sh -log -Port={{PORT}} -QueryPort={{PORT_QUERY}} -BeaconPort={{PORT_BEACON}}",
+  "startCommand": "stdbuf -oL ./MordhauServer.sh -log -Port={{PORT}} -QueryPort={{PORT_QUERY}} -BeaconPort={{PORT_BEACON}}",
   "stopTimeout": 45,
   "query": {
     "type": "a2s",
@@ -88,7 +88,7 @@
   },
   "readyOnPort": "game",
   "logPatterns": {
-    "ready": "Session GameSession successfully created|Session 'GameSession' is being set as 'listening'|LogMordhauGameSession"
+    "ready": "Session GameSession successfully created"
   },
   "windows": {
     "install": [
