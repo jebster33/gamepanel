@@ -54,7 +54,10 @@
       "mode": "+x"
     }
   ],
-  "startCommand": "xvfb-run -a ./CoreKeeperServer -batchmode -logfile /dev/stdout -world {{WORLD_INDEX}} -worldseed {{WORLD_SEED}} -maxplayers {{MAX_PLAYERS}} -servername \"{{SERVER_NAME}}\"",
+  "startCommand": "xvfb-run -a ./CoreKeeperServer -batchmode -logfile CoreKeeperServerLog.txt -world {{WORLD_INDEX}} -worldseed {{WORLD_SEED}} -maxplayers {{MAX_PLAYERS}} -servername \"{{SERVER_NAME}}\"",
+  "tailFiles": [
+    "CoreKeeperServerLog.txt"
+  ],
   "stopTimeout": 45,
   "query": {
     "type": "udp",
