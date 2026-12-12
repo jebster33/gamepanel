@@ -86,7 +86,7 @@ async function javaForMinecraft(id) {
   if (!id) return null;
   if (javaCache.has(id)) return javaCache.get(id);
   try {
-    const manifest = await getJson('https://launchermeta.mojang.com/mc/game/version_manifest_v2.json');
+    const manifest = await getJson('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json');
     const entry = manifest.versions.find((v) => v.id === id);
     if (!entry) return null;
     const detail = await getJson(entry.url);
@@ -111,25 +111,66 @@ function neoforgeGameVersion(version) {
   return minor === '0' ? `1.${major}` : `1.${major}.${minor}`;
 }
 
+const BEDROCK_LINKS = 'https://net-secondary.web.minecraft-services.net/api/v1.0/download/links';
+// Community index of every Bedrock server build (Mojang publishes only the current ones).
+const BEDROCK_INDEX = 'https://raw.githubusercontent.com/Bedrock-OSS/BDS-Versions/main/versions.json';
+
+const FILL = 'https://fill.papermc.io/v3/projects';
+
+/**
+ * A PaperMC project's build from Fill v3 (https://docs.papermc.io/misc/downloads-service/):
+ * the chosen version, or the newest release that has a build on one of the
+ * given channels, and that version's newest build, preferring those channels.
+ * Builds come newest first.
+ */
+async function fillBuild(project, picked, channels) {
+  const buildsOf = async (version) => {
+    const data = await getJson(`${FILL}/${project}/versions/${encodeURIComponent(version)}/builds`);
+    const builds = (Array.isArray(data) ? data : data.builds || []).filter((b) => b?.downloads?.['server:default']?.url);
+    const preferred = builds.filter((b) => channels.includes(b.channel));
+    return { preferred: preferred[0], any: builds[0] };
+  };
+  if (picked) {
+    const { preferred, any } = await buildsOf(picked);
+    if (!preferred && !any) throw new Error(`no ${project} build published for ${picked}`);
+    return { version: picked, build: preferred || any };
+  }
+  const info = await getJson(`${FILL}/${project}`);
+  const versions = Object.values(info.versions || {})
+    .flat()
+    .filter((v) => !isPrerelease(v))
+    .sort(newestFirst);
+  if (!versions.length) throw new Error(`could not work out which ${project} version to install`);
+  // A brand-new version can have only experimental builds for a while; PaperMC asks for stable ones.
+  let fallback = null;
+  for (const version of versions.slice(0, 3)) {
+    const { preferred, any } = await buildsOf(version);
+    if (preferred) return { version, build: preferred };
+    if (any && !fallback) fallback = { version, build: any };
+  }
+  if (fallback) return fallback;
+  throw new Error(`no ${project} build published for ${versions[0]}`);
+}
+
+/** The minimum Java Fill states for a PaperMC project's version, or null. */
+async function fillJava(project, version) {
+  try {
+    const data = await getJson(`${FILL}/${project}/versions/${encodeURIComponent(version)}`);
+    const min = Number((data.version || data)?.java?.version?.minimum);
+    return Number.isInteger(min) && min >= 8 ? min : null;
+  } catch (err) {
+    logger.debug(`could not read the Java requirement for ${project} ${version}: ${err.message}`);
+    return null;
+  }
+}
+
 const RESOLVERS = {
   /** PaperMC: pick a version, then its newest stable build. */
   async paper(vars) {
-    let version = vars.MC_VERSION;
-    if (wantsLatest(version)) {
-      const project = await getJson('https://fill.papermc.io/v3/projects/paper');
-      const all = Object.values(project.versions || {}).flat();
-      version = all.find((v) => !isPrerelease(v));
-    }
-    if (!version) throw new Error('could not work out which Minecraft version to install');
-
-    const data = await getJson(`https://fill.papermc.io/v3/projects/paper/versions/${encodeURIComponent(version)}/builds`);
-    const builds = Array.isArray(data) ? data : data.builds || [];
-    const stable = builds.filter((b) => b.channel === 'STABLE');
-    const build = (stable.length ? stable : builds)[0];
-    const url = build?.downloads?.['server:default']?.url;
-    if (!url) throw new Error(`no Paper build published for ${version}`);
+    const picked = wantsLatest(vars.MC_VERSION) ? null : vars.MC_VERSION;
+    const { version, build } = await fillBuild('paper', picked, ['STABLE']);
     return {
-      DOWNLOAD_URL: url,
+      DOWNLOAD_URL: build.downloads['server:default'].url,
       RESOLVED_VERSION: version,
       RESOLVED_BUILD: String(build.id ?? ''),
       GAME_VERSION: version,
@@ -140,28 +181,23 @@ const RESOLVERS = {
 
   /** Velocity, PaperMC's proxy for Minecraft networks: newest release (or a chosen one) and its newest build. */
   async velocity(vars) {
-    let version = vars.VELOCITY_VERSION;
-    if (wantsLatest(version)) {
-      const project = await getJson('https://fill.papermc.io/v3/projects/velocity');
-      version = Object.values(project.versions || {})
-        .flat()
-        .filter((v) => !isPrerelease(v))
-        .sort(newestFirst)[0];
-    }
-    if (!version) throw new Error('could not work out which Velocity version to install');
-    const data = await getJson(`https://fill.papermc.io/v3/projects/velocity/versions/${encodeURIComponent(version)}/builds`);
-    const builds = Array.isArray(data) ? data : data.builds || [];
-    const stable = builds.filter((b) => b.channel === 'STABLE');
-    const build = (stable.length ? stable : builds)[0];
-    const url = build?.downloads?.['server:default']?.url;
-    if (!url) throw new Error(`no Velocity build published for ${version}`);
-    // Velocity 4 is built for Java 25; 3.x runs on 21.
-    return { DOWNLOAD_URL: url, RESOLVED_VERSION: version, RESOLVED_BUILD: String(build.id ?? ''), LOADER: 'velocity', JAVA_VERSION: Number(String(version).split('.')[0]) >= 4 ? '25' : '21' };
+    const picked = wantsLatest(vars.VELOCITY_VERSION) ? null : vars.VELOCITY_VERSION;
+    // Velocity marks its vetted builds RECOMMENDED (v2's "promoted").
+    const { version, build } = await fillBuild('velocity', picked, ['RECOMMENDED', 'STABLE']);
+    // Fill states each version's minimum Java; if it cannot be read, Velocity 4 is built for Java 25 and 3.x runs on 21.
+    const java = await fillJava('velocity', version);
+    return {
+      DOWNLOAD_URL: build.downloads['server:default'].url,
+      RESOLVED_VERSION: version,
+      RESOLVED_BUILD: String(build.id ?? ''),
+      LOADER: 'velocity',
+      JAVA_VERSION: String(java || (Number(String(version).split('.')[0]) >= 4 ? 25 : 21)),
+    };
   },
 
   /** Mojang's own server jar for a release. */
   async vanilla(vars) {
-    const manifest = await getJson('https://launchermeta.mojang.com/mc/game/version_manifest_v2.json');
+    const manifest = await getJson('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json');
     const id = wantsLatest(vars.MC_VERSION) ? manifest.latest.release : vars.MC_VERSION;
     const entry = manifest.versions.find((v) => v.id === id);
     if (!entry) throw new Error(`unknown Minecraft version "${id}"`);
@@ -173,7 +209,7 @@ const RESOLVERS = {
       RESOLVED_VERSION: id,
       GAME_VERSION: id,
       LOADER: 'vanilla',
-      JAVA_VERSION: String(detail.javaVersion?.majorVersion || 21),
+      JAVA_VERSION: String(detail.javaVersion?.majorVersion || guessJava(id)),
     };
   },
 
@@ -209,7 +245,8 @@ const RESOLVERS = {
     let version = vars.MC_VERSION;
     if (wantsLatest(version)) {
       const project = await getJson('https://api.purpurmc.org/v2/purpur');
-      version = [...(project.versions || [])].filter((v) => !isPrerelease(v)).sort(newestFirst)[0];
+      // Purpur names its current release; newer versions in the list are bleeding-edge builds.
+      version = project.metadata?.current || [...(project.versions || [])].filter((v) => !isPrerelease(v)).sort(newestFirst)[0];
     }
     if (!version) throw new Error('could not work out which Minecraft version to install');
     const build = await getJson(`https://api.purpurmc.org/v2/purpur/${encodeURIComponent(version)}/latest`);
@@ -267,14 +304,31 @@ const RESOLVERS = {
   /** Bedrock dedicated server zip from Mojang's CDN. */
   async bedrock(vars, platform) {
     const os = platform === 'windows' ? 'windows' : 'linux';
+    const dir = os === 'windows' ? 'win' : 'linux';
     let version = vars.BEDROCK_VERSION;
     if (wantsLatest(version)) {
-      const index = await getJson('https://raw.githubusercontent.com/Bedrock-OSS/BDS-Versions/main/versions.json');
-      version = index[os]?.stable;
+      // Mojang's own download links, the ones minecraft.net's download page uses.
+      try {
+        const links = (await getJson(BEDROCK_LINKS)).result?.links || [];
+        const url = links.find((l) => l.downloadType === (os === 'windows' ? 'serverBedrockWindows' : 'serverBedrockLinux'))?.downloadUrl;
+        const found = String(url || '').match(new RegExp(`^https://www\\.minecraft\\.net/bedrockdedicatedserver/bin-${dir}/bedrock-server-(\\d+(?:\\.\\d+)+)\\.zip$`));
+        if (found) return { DOWNLOAD_URL: url, GAME_VERSION: found[1], RESOLVED_VERSION: found[1] };
+      } catch (err) {
+        logger.debug(`Mojang's Bedrock download links could not be read: ${err.message}`);
+      }
+      version = (await getJson(BEDROCK_INDEX))[os]?.stable;
     }
     if (!version) throw new Error('could not work out the current Bedrock version');
+    // Preview builds live in their own folder on the CDN.
+    let preview = false;
+    try {
+      const list = (await getJson(BEDROCK_INDEX))[os] || {};
+      preview = (list.preview_versions || []).includes(version) && !(list.versions || []).includes(version);
+    } catch (err) {
+      logger.debug(`could not tell whether Bedrock ${version} is a preview: ${err.message}`);
+    }
     return {
-      DOWNLOAD_URL: `https://www.minecraft.net/bedrockdedicatedserver/bin-${os === 'windows' ? 'win' : 'linux'}/bedrock-server-${version}.zip`,
+      DOWNLOAD_URL: `https://www.minecraft.net/bedrockdedicatedserver/bin-${dir}${preview ? '-preview' : ''}/bedrock-server-${version}.zip`,
       GAME_VERSION: version,
       RESOLVED_VERSION: version,
     };
