@@ -95,9 +95,10 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "svends.exe -console -condebug -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +hostname \"{{SERVER_NAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +map {{MAP}}",
+    "startCommand": "dir /b 2>nul & svends.exe -console -condebug -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +hostname \"{{SERVER_NAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +map {{MAP}}",
     "tailFiles": [
-      "svencoop/qconsole.log"
+      "svencoop/qconsole.log",
+      "qconsole.log"
     ],
     "consoleInput": false,
     "stopCommand": null
