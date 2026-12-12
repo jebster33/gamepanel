@@ -191,7 +191,12 @@
       },
       {
         "type": "vcredist",
-        "label": "Install the Visual C++ runtime"
+        "runtimes": [
+          "2010-x64",
+          "2012-x64",
+          "14-x64"
+        ],
+        "label": "Install the Visual C++ 2010, 2012 and 2015-2022 runtimes"
       },
       {
         "type": "directx",

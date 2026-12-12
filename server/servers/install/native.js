@@ -233,12 +233,15 @@ async function ensureJava(version, log) {
  * The default is the current one (2015-2022) for 64-bit programs. Older
  * Source servers (Insurgency, Day of Infamy) are 32-bit and built against the
  * 2010 and 2013 runtimes, which a fresh Windows install does not have: their
- * srcds.exe then exits at once with no output. The links are the ones
+ * srcds.exe then exits at once with no output. Killing Floor 2 (Unreal 3)
+ * needs the 2010 and 2012 ones. The links are the ones
  * Microsoft lists under "Latest supported Visual C++ Redistributable downloads".
  */
 const VC_RUNTIMES = {
   '2010-x86': { dll: 'msvcr100.dll', url: 'https://download.microsoft.com/download/1/6/5/165255E7-1014-4D0A-B094-B6A430A6BFFC/vcredist_x86.exe', args: ['/q', '/norestart'] },
   '2010-x64': { dll: 'msvcr100.dll', url: 'https://download.microsoft.com/download/1/6/5/165255E7-1014-4D0A-B094-B6A430A6BFFC/vcredist_x64.exe', args: ['/q', '/norestart'] },
+  '2012-x86': { dll: 'msvcr110.dll', url: 'https://download.microsoft.com/download/1/6/B/16B06F60-3B20-4FF2-B699-5E9B7962F9AE/VSU_4/vcredist_x86.exe', args: ['/install', '/quiet', '/norestart'] },
+  '2012-x64': { dll: 'msvcr110.dll', url: 'https://download.microsoft.com/download/1/6/B/16B06F60-3B20-4FF2-B699-5E9B7962F9AE/VSU_4/vcredist_x64.exe', args: ['/install', '/quiet', '/norestart'] },
   '2013-x86': { dll: 'msvcr120.dll', url: 'https://aka.ms/highdpimfc2013x86enu', args: ['/install', '/quiet', '/norestart'] },
   '2013-x64': { dll: 'msvcr120.dll', url: 'https://aka.ms/highdpimfc2013x64enu', args: ['/install', '/quiet', '/norestart'] },
   '14-x86': { dll: 'vcruntime140.dll', url: 'https://aka.ms/vc14/vc_redist.x86.exe', args: ['/install', '/quiet', '/norestart'] },
