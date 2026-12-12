@@ -4,6 +4,9 @@
  * Rust team-size presets and the name tag that goes with them. The launch line
  * gets {{TEAM_LIMIT}} (relationshipmanager.maxteamsize) and {{HOSTNAME_FULL}}
  * (the server name, with a tag like "[2x | Duo]" in front when asked for).
+ * {{GAMEMODE_ARGS}} is "+server.gamemode <mode>" for a named mode and nothing
+ * for the normal game: Facepunch's wiki says to leave server.gamemode empty for
+ * default play and not to set "vanilla", which causes issues.
  * Event timers are separate: the panel sends them to the GamePanelEvents plugin
  * and to Rust's own bradley.* console variables once the server is up.
  */
@@ -22,4 +25,13 @@ function hostname(vars) {
   return `${tag} ${base}`.replace(/"/g, '');
 }
 
-module.exports = { TEAMS, teamLimit, hostname };
+/** Modes the wiki lists as working (https://wiki.facepunch.com/rust/server-gamemodes). */
+const GAMEMODES = new Set(['survival', 'softcore', 'hardcore', 'weapontest', 'primitive']);
+
+/** Launch arguments for the game mode. Vanilla, empty or anything unknown runs the default game. */
+function gamemodeArgs(vars) {
+  const mode = String(vars.GAME_MODE ?? '').trim().toLowerCase();
+  return GAMEMODES.has(mode) ? `+server.gamemode ${mode}` : '';
+}
+
+module.exports = { TEAMS, GAMEMODES, teamLimit, hostname, gamemodeArgs };

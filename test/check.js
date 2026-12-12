@@ -136,6 +136,7 @@ const BUILTIN_VARS = new Set([
   'MAP_ARGS',
   'TEAM_LIMIT',
   'HOSTNAME_FULL',
+  'GAMEMODE_ARGS',
   // Supplied by resolvers
   'DOWNLOAD_URL',
   'RESOLVED_VERSION',
