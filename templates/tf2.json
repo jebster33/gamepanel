@@ -218,6 +218,10 @@
     "leave": "\"([^<]+)<[0-9]+><[^>]*><[^>]*>\" disconnected"
   },
   "image": "cm2network/steamcmd:root",
+  "packages": [
+    "libcurl3-gnutls",
+    "libcurl3t64-gnutls"
+  ],
   "platforms": [
     "linux",
     "windows"
@@ -234,7 +238,7 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "srcds.exe -console -nocrashdialog -condebug -game tf -port {{PORT}} +ip {{IP}} +tv_port {{PORT_TV}} +maxplayers {{MAX_PLAYERS}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
+    "startCommand": "dir /b steam*.dll tier0*.dll vstdlib*.dll bin\\steam*.dll bin\\tier0*.dll bin\\vstdlib*.dll bin\\x64\\steam*.dll 2>nul & srcds.exe -console -nocrashdialog -condebug -game tf -port {{PORT}} +ip {{IP}} +tv_port {{PORT_TV}} +maxplayers {{MAX_PLAYERS}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
     "tailFiles": [
       "tf/console.log"
     ],
