@@ -18,12 +18,12 @@ export function connectWebSocket() {
   state.ws = ws;
 
   ws.onopen = () => {
-    $('#ws-status').classList.add('online');
+    $('#ws-status')?.classList.remove('offline');
     for (const topic of state.wsSubs) ws.send(JSON.stringify({ type: 'subscribe', topics: [topic] }));
   };
 
   ws.onclose = () => {
-    $('#ws-status').classList.remove('online');
+    $('#ws-status')?.classList.add('offline');
     setTimeout(connectWebSocket, 2500);
   };
 

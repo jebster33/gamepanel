@@ -639,6 +639,64 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prefill);
   else prefill();
 
+  // Some settings stay locked in the demo: ports, keys, sign-in and anything
+  // that would change how the machine is reached. They show what is there but
+  // cannot be changed, so the tour gives a feel for the panel, not all of it.
+  var LOCKED_CARDS = ['https', 'sftp', 'bridge', 'integrations', 'oauth', 'security2', 'backups', 'cloud', 'node-copies', 'password', 'updates', 'hosting', 'vpn', 'config-sync', 'servers-file', 'discord-bot', 'notifications', 'limits', 'runtime'];
+  var LOCKED_HEADINGS = /^(Change your password|API keys|Two-factor sign-in|Passkeys|Ports|Sign in with another account)$/;
+  var LOCKED_FIELDS = '#s-port-start, #s-port-end, [data-port], #tls-port, #sftp-port, #f-port, [data-port-row] input, [data-port-row] button, #cm-add-port, #s-panel-backup, #s-reload-templates';
+  var LOCK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var LOCK_TEXT = 'Locked in the demo. Install GamePanel to change this.';
+
+  function lockControl(el) {
+    // A styled dropdown follows its hidden <select>, which is locked instead.
+    if (el.matches('.gp-select')) return;
+    if (!el.disabled) el.disabled = true;
+    if (!el.classList.contains('demo-locked')) {
+      el.classList.add('demo-locked');
+      el.title = LOCK_TEXT;
+    }
+  }
+  function lockCard(card) {
+    if (!card.classList.contains('demo-locked-card')) {
+      card.classList.add('demo-locked-card');
+      var note = document.createElement('div');
+      note.className = 'demo-lock';
+      note.innerHTML = LOCK_SVG + '<span>' + LOCK_TEXT + '</span>';
+      var head = card.querySelector(':scope > .card-head, :scope > h4');
+      if (head) head.after(note);
+      else card.prepend(note);
+    }
+    card.querySelectorAll('input, select, textarea, button').forEach(lockControl);
+  }
+  var lockQueued = false;
+  function applyLocks() {
+    lockQueued = false;
+    var app = document.getElementById('app');
+    if (!app) return;
+    LOCKED_CARDS.forEach(function (id) {
+      var card = document.getElementById(id);
+      if (card && app.contains(card)) lockCard(card);
+    });
+    app.querySelectorAll('.card h4').forEach(function (h) {
+      if (LOCKED_HEADINGS.test(h.textContent.trim())) lockCard(h.closest('.card'));
+    });
+    app.querySelectorAll(LOCKED_FIELDS).forEach(lockControl);
+    document.querySelectorAll('#modal-root ' + LOCKED_FIELDS.split(', ').join(', #modal-root ')).forEach(lockControl);
+  }
+  function queueLocks() {
+    if (lockQueued) return;
+    lockQueued = true;
+    requestAnimationFrame(applyLocks);
+  }
+  function watchLocks() {
+    if (typeof MutationObserver === 'undefined' || !document.body) return;
+    new MutationObserver(queueLocks).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+    queueLocks();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchLocks);
+  else watchLocks();
+
   // No service worker or push in the demo: there is nothing behind it to push from.
   if (navigator.serviceWorker) {
     try {
