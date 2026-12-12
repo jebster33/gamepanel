@@ -363,7 +363,11 @@
       },
       {
         "type": "vcredist",
-        "label": "Install the Visual C++ runtime"
+        "label": "Install the Visual C++ 2013 and 2015-2022 runtimes",
+        "runtimes": [
+          "2013-x64",
+          "14-x64"
+        ]
       },
       {
         "type": "directx",
