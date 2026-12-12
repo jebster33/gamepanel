@@ -34,9 +34,11 @@ module.exports = {
       const rt = this.rt(server.id);
       rt.alerts = rt.alerts || {};
       const running = rt.status === STATUS.RUNNING;
-      const memPct = server.memory ? (rt.memory / (server.memory * 1024 * 1024)) * 100 : 0;
+      // Against what the server is actually capped at: a Java container has headroom over its heap setting.
+      const capMb = this.memoryCapMb ? this.memoryCapMb(server) : Number(server.memory) || 0;
+      const memPct = capMb ? (rt.memory / (capMb * 1024 * 1024)) * 100 : 0;
       this.alertWhen(server, rt, 'cpu', running && limits.cpu > 0 && rt.cpu >= limits.cpu, now, () => `CPU has been at ${Math.round(rt.cpu)}% for over 2 minutes (alert at ${limits.cpu}%)`);
-      this.alertWhen(server, rt, 'memory', running && limits.memory > 0 && memPct >= limits.memory, now, () => `Memory has been at ${Math.round(memPct)}% of its ${server.memory} MB limit for over 2 minutes`);
+      this.alertWhen(server, rt, 'memory', running && limits.memory > 0 && memPct >= limits.memory, now, () => `Memory has been at ${Math.round(memPct)}% of its ${capMb} MB limit for over 2 minutes`);
       this.alertWhen(server, rt, 'tps', running && limits.tps > 0 && rt.tps != null && rt.tps < limits.tps, now, () => `TPS has been ${rt.tps.toFixed(1)} for over 2 minutes (alert below ${limits.tps}). Players will feel lag.`);
       const diskGb = (rt.diskBytes || 0) / 1024 ** 3;
       this.alertWhen(server, rt, 'disk', limits.disk > 0 && diskGb >= limits.disk, now, () => `The server folder is ${diskGb.toFixed(1)} GB (alert at ${limits.disk} GB)`, 0);

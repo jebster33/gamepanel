@@ -13,6 +13,7 @@ const crypto = require('crypto');
 
 const { logger, interpolate } = require('../../core/util');
 const { STATUS, CONTAINER_DIR, runtimeJava } = require('../constants');
+const { containerMemoryMb } = require('../memory');
 const { docker } = require('./docker-api');
 const seccomp = require('./seccomp');
 
@@ -263,7 +264,8 @@ module.exports = {
     }
 
     const { exposed, bindings } = this.portBindings(server);
-    const memoryBytes = Math.max(64, Number(server.memory) || 1024) * 1024 * 1024;
+    // Java servers get headroom over -Xmx for the JVM's own memory (memory.js).
+    const memoryBytes = containerMemoryMb(template, server) * 1024 * 1024;
     const cpuLimit = this.effectiveCpuLimit(server);
     const nanoCpus = cpuLimit ? Math.round((cpuLimit / 100) * 1e9) : 0;
 
