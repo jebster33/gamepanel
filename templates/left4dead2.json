@@ -210,7 +210,7 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "(if not exist steam_appid.txt echo 222860>steam_appid.txt) & dir /b *.exe 2>nul & dir /b *.dll 2>nul & dir /b bin\\*steam* 2>nul & dir /b bin\\x64\\*.exe bin\\win64\\*.exe 2>nul & srcds.exe -console -nocrashdialog -condebug -game left4dead2 -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +map {{MAP}} +mp_gamemode {{GAME_MODE}} +exec gamepanel-rules.cfg",
+    "startCommand": "srcds.exe -console -nocrashdialog -condebug -game left4dead2 -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +map {{MAP}} +mp_gamemode {{GAME_MODE}} +exec gamepanel-rules.cfg",
     "tailFiles": [
       "left4dead2/console.log"
     ],

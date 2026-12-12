@@ -156,7 +156,7 @@
       "content": "// Written by GamePanel from the game settings. A blank value leaves the game default alone.\nmp_friendlyfire {{FRIENDLY_FIRE}}\nmp_timelimit {{TIME_LIMIT}}\nsv_alltalk {{ALLTALK}}\n"
     }
   ],
-  "startCommand": "ls -la | head -60; ls bin | grep -i -E 'srcds|steam|engine' ; head -c 40 srcds_run | od -c | head -3; ./srcds_run -console -norestart -game insurgency -port {{PORT}} -maxplayers {{MAX_PLAYERS}} +tv_port {{PORT_TV}} +sv_playlist {{PLAYLIST}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
+  "startCommand": "./srcds_run -console -norestart -game insurgency -port {{PORT}} -maxplayers {{MAX_PLAYERS}} +tv_port {{PORT_TV}} +sv_playlist {{PLAYLIST}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
   "stopCommand": "quit",
   "stopTimeout": 45,
   "query": {

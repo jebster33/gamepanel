@@ -229,7 +229,7 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "dir /b *.exe 2>nul & dir /b *.dll 2>nul & dir /b bin\\*steam* 2>nul & dir /b bin\\x64\\*.exe bin\\win64\\*.exe 2>nul & if exist srcds_win64.exe (srcds_win64.exe -console -nocrashdialog -condebug -game cstrike -port {{PORT}} +ip {{IP}} +maxplayers {{MAX_PLAYERS}} +tv_port {{PORT_TV}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg) else (srcds.exe -console -nocrashdialog -condebug -game cstrike -port {{PORT}} +ip {{IP}} +maxplayers {{MAX_PLAYERS}} +tv_port {{PORT_TV}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg)",
+    "startCommand": "srcds.exe -console -nocrashdialog -condebug -game cstrike -port {{PORT}} +ip {{IP}} +maxplayers {{MAX_PLAYERS}} +tv_port {{PORT_TV}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
     "tailFiles": [
       "cstrike/console.log"
     ],

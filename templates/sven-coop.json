@@ -92,18 +92,12 @@
       },
       {
         "type": "vcredist",
-        "label": "Install the Visual C++ runtime",
-        "runtimes": [
-          "2010-x86",
-          "2013-x86",
-          "14-x86"
-        ]
+        "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "dir /b 2>nul & svends.exe -console -condebug -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +hostname \"{{SERVER_NAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +map {{MAP}}",
+    "startCommand": "svends.exe -console -condebug -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +hostname \"{{SERVER_NAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +map {{MAP}}",
     "tailFiles": [
-      "svencoop/qconsole.log",
-      "qconsole.log"
+      "svencoop/qconsole.log"
     ],
     "consoleInput": false,
     "stopCommand": null
