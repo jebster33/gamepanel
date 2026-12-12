@@ -39,6 +39,10 @@
     }
   ],
   "image": "cm2network/steamcmd:root",
+  "packages": [
+    "libicu-dev",
+    "libgdiplus"
+  ],
   "install": [
     {
       "type": "steamcmd",
@@ -64,7 +68,7 @@
       "seedFrom": "Configs/Network.eco.template"
     }
   ],
-  "startCommand": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 ./EcoServer {{ECO_AUTH_ARGS}}",
+  "startCommand": "./EcoServer {{ECO_AUTH_ARGS}}",
   "stopCommand": "exit",
   "stopTimeout": 120,
   "readyOnPort": "web",

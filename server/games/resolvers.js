@@ -164,6 +164,27 @@ async function fillJava(project, version) {
   }
 }
 
+/**
+ * Terraria names its server zips after the version with the dots taken out:
+ * 1.4.6.2 is build 1462, 1.4.6 is build 146 and 1.4.4.8.1 is build 14481.
+ * Accept either spelling and hand back the build, or '' if it is neither.
+ */
+function terrariaBuild(value) {
+  const text = String(value ?? '').trim();
+  if (/^\d+$/.test(text)) return text;
+  if (/^\d+(\.\d+)+$/.test(text)) return text.replace(/\./g, '');
+  return '';
+}
+
+/** "1462" -> "1.4.6.2". Every part of a Terraria version is a single digit. */
+const terrariaVersion = (build) => String(build).split('').join('.');
+
+/** Builds named in terraria.org's zip list, newest first and without repeats. */
+function terrariaBuildsFromNames(names) {
+  const builds = (Array.isArray(names) ? names : []).map((n) => String(n).match(/(\d+)\.zip$/)?.[1]).filter(Boolean);
+  return [...new Set(builds)].sort((a, b) => newestFirst(terrariaVersion(a), terrariaVersion(b)));
+}
+
 const RESOLVERS = {
   /** PaperMC: pick a version, then its newest stable build. */
   async paper(vars) {
@@ -336,12 +357,15 @@ const RESOLVERS = {
 
   /** Terraria's dedicated server zip. */
   async terraria(vars) {
-    let build = vars.TERRARIA_BUILD;
-    if (wantsLatest(build)) {
+    let build;
+    if (wantsLatest(vars.TERRARIA_BUILD)) {
       const names = await getJson('https://terraria.org/api/get/dedicated-servers-names');
-      build = String(names?.[0] || '').match(/(\d+)\.zip$/)?.[1];
+      build = terrariaBuildsFromNames(names)[0];
+      if (!build) throw new Error('could not work out the current Terraria build');
+    } else {
+      build = terrariaBuild(vars.TERRARIA_BUILD);
+      if (!build) throw new Error(`"${vars.TERRARIA_BUILD}" is not a Terraria build (use a version like 1.4.6.2 or a build like 1462)`);
     }
-    if (!build) throw new Error('could not work out the current Terraria build');
     return {
       DOWNLOAD_URL: `https://terraria.org/api/download/pc-dedicated-server/terraria-server-${build}.zip`,
       RESOLVED_VERSION: build,
@@ -682,4 +706,15 @@ async function loaderInstallScript(loader, game) {
   });
 }
 
-module.exports = { resolveDownload, RESOLVERS, readMrpackIndex, readZipJson, detectLoader, loaderInstallScript, neoforgeGameVersion };
+module.exports = {
+  resolveDownload,
+  RESOLVERS,
+  readMrpackIndex,
+  readZipJson,
+  detectLoader,
+  loaderInstallScript,
+  neoforgeGameVersion,
+  terrariaBuild,
+  terrariaVersion,
+  terrariaBuildsFromNames,
+};
