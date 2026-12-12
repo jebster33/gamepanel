@@ -321,7 +321,9 @@
     }
   ],
   "startCommand": "./ShooterGame/Binaries/Linux/ShooterGameServer \"{{MAP}}?listen?SessionName={{SERVER_NAME}}?MaxPlayers={{MAX_PLAYERS}}?ServerPassword={{SERVER_PASSWORD}}?ServerAdminPassword={{ADMIN_PASSWORD}}?Port={{PORT}}?QueryPort={{PORT_QUERY}}?RCONEnabled=True?RCONPort={{PORT_RCON}}\" -server -log -NoBattlEye -automanagedmods {{CLUSTER_ARGS}}",
+  "pty": true,
   "stopTimeout": 120,
+  "readyOnPort": "game",
   "query": {
     "type": "a2s",
     "port": "query"
@@ -363,7 +365,11 @@
       },
       {
         "type": "vcredist",
-        "label": "Install the Visual C++ runtime"
+        "label": "Install the Visual C++ 2013 and 2015-2022 runtimes",
+        "runtimes": [
+          "2013-x64",
+          "14-x64"
+        ]
       },
       {
         "type": "directx",

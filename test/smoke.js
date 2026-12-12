@@ -114,9 +114,65 @@ async function main() {
       console.log('──── console (last 60 lines) ────');
       console.log(tail.map((l) => `  ${l.line}`).join('\n'));
       console.log('─────────────────────────────────');
+      // The reason a game quit is often far above its shutdown report: show
+      // the error-looking lines from the rest of the console too.
+      const notable = lines
+        .slice(0, -60)
+        .filter((l) => /error|exception|fatal|fail|could not|cannot|unable|exiting|missing|not found/i.test(l.line) && !/Update state/.test(l.line))
+        .slice(-40);
+      if (notable.length) {
+        console.log('──── earlier error-looking lines ────');
+        console.log(notable.map((l) => `  ${l.line}`).join('\n'));
+        console.log('─────────────────────────────────');
+      }
     } catch (err) {
       log(`could not read the console: ${err.message}`);
     }
+  };
+
+  // Files the game wrote since it was started, newest first: shows where its
+  // logs really went when the ones the template follows stay empty.
+  const dumpRecentFiles = (sinceMs) => {
+    if (!serverId) return;
+    const root = path.join(dataDir, 'servers', serverId);
+    const found = [];
+    const walk = (dir, depth) => {
+      if (depth > 10 || found.length > 5000) return;
+      let entries;
+      try {
+        entries = fs.readdirSync(dir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const e of entries) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) {
+          if (['steamapps', '.steamcmd', '.wine'].includes(e.name)) continue; // huge, and not where game logs go
+          walk(full, depth + 1);
+        } else if (e.isFile()) {
+          try {
+            const st = fs.statSync(full);
+            if (st.mtimeMs >= sinceMs - 2000) found.push({ file: path.relative(root, full), size: st.size, mtimeMs: st.mtimeMs });
+          } catch {
+            /* gone already */
+          }
+        }
+      }
+    };
+    walk(root, 0);
+    found.sort((a, b) => b.mtimeMs - a.mtimeMs);
+    console.log(`──── files written since the start (${found.length}, newest 20) ────`);
+    console.log(found.slice(0, 20).map((f) => `  ${String(f.size).padStart(10)}  ${f.file}`).join('\n') || '  (none)');
+    for (const f of found.filter((x) => /\.(log|txt)$/i.test(x.file) && x.size > 0).slice(0, 3)) {
+      try {
+        const tail = fs.readFileSync(path.join(root, f.file), 'utf8').trim().split(/\r?\n/).slice(-15);
+        console.log(`──── ${f.file} (last 15 lines) ────`);
+        console.log(tail.map((l) => `  ${l}`).join('\n'));
+      } catch {
+        /* unreadable */
+      }
+    }
+    console.log('─────────────────────────────────');
   };
   const dumpPanelLog = () => {
     try {
@@ -236,6 +292,7 @@ async function main() {
     if (boot.verdict !== 'ok') {
       log(`FAIL boot ${boot.verdict}`);
       await dumpConsole();
+      dumpRecentFiles(started);
       return 1;
     }
     log(`Ready after ${Math.round((Date.now() - started) / 1000)}s`);

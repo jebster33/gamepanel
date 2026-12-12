@@ -116,7 +116,7 @@
       }
     }
   ],
-  "startCommand": "WINEDEBUG=-all WINEPREFIX={{SERVER_DIR}}/.wine xvfb-run -a wine64 IcarusServer.exe -Log -UserDir=\"{{SERVER_DIR}}/Icarus\" -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
+  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=;winedbg.exe=d\" WINEPREFIX={{SERVER_DIR}}/.wine wine Icarus/Binaries/Win64/IcarusServer-Win64-Shipping.exe -Log -UserDir=\"{{SERVER_DIR}}/Icarus\" -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
   "stopTimeout": 60,
   "readyOnPort": "game",
   "tailFiles": [
@@ -127,7 +127,7 @@
     "port": "query"
   },
   "logPatterns": {
-    "ready": "Session 'GameSession' is being set as 'listening'|LogIcarusDedicatedServer"
+    "ready": "Dedicated server begin processing commands|Session 'GameSession' is being set as 'listening'"
   },
   "windows": {
     "install": [
@@ -139,6 +139,10 @@
       {
         "type": "vcredist",
         "label": "Install the Visual C++ runtime"
+      },
+      {
+        "type": "directx",
+        "label": "Install the DirectX runtime"
       }
     ],
     "startCommand": "IcarusServer.exe -Log -UserDir=\"{{SERVER_DIR}}\\Icarus\" -SteamServerName=\"{{SERVER_NAME}}\" -PORT={{PORT}} -QueryPort={{PORT_QUERY}}",
