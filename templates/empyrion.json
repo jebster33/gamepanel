@@ -125,10 +125,10 @@
     {
       "path": "gamepanel.yaml",
       "mode": "create",
-      "content": "ServerConfig:\n    Srv_Port: {{PORT}}\n    Srv_Name: \"{{SERVER_NAME}}\"\n    Srv_Password: \"{{SERVER_PASSWORD}}\"\n    Srv_MaxPlayers: {{MAX_PLAYERS}}\n    Srv_ReservePlayfields: 1\n    Srv_Description: \"Hosted with GamePanel\"\n    Srv_Public: true\n    Tel_Enabled: true\n    Tel_Port: {{PORT_TELNET}}\n    Tel_Pwd: \"{{ADMIN_PASSWORD}}\"\n    EACActive: true\n    SaveDirectory: Saves\n    MaxAllowedSizeClass: 10\n    AllowedBlueprints: All\n    HeartbeatServer: 15\n    HeartbeatClient: 30\n    LogFlags: Error\n    TimeoutBootingPfServer: 120\n    PlayerLoginParallelCount: 10\n    EnableDLC: false\n\nGameConfig:\n    GameName: {{GAME_NAME}}\n    Mode: {{GAME_MODE}}\n    Seed: {{SEED}}\n    CustomScenario: \"{{SCENARIO}}\"\n"
+      "content": "ServerConfig:\n    Srv_Port: {{PORT}}\n    Srv_Name: \"{{SERVER_NAME}}\"\n    Srv_Password: \"{{SERVER_PASSWORD}}\"\n    Srv_MaxPlayers: {{MAX_PLAYERS}}\n    Srv_ReservePlayfields: 1\n    Srv_Description: \"Hosted with GamePanel\"\n    Srv_Public: true\n    Tel_Enabled: true\n    Tel_Port: {{PORT_TELNET}}\n    Tel_Pwd: \"{{ADMIN_PASSWORD}}\"\n    EACActive: true\n    SaveDirectory: Saves\n    MaxAllowedSizeClass: 10\n    AllowedBlueprints: All\n    HeartbeatServer: 15\n    HeartbeatClient: 30\n    TimeoutBootingPfServer: 120\n    PlayerLoginParallelCount: 10\n    EnableDLC: false\n\nGameConfig:\n    GameName: {{GAME_NAME}}\n    Mode: {{GAME_MODE}}\n    Seed: {{SEED}}\n    CustomScenario: \"{{SCENARIO}}\"\n"
     }
   ],
-  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & cd DedicatedServer && DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=\" WINEPREFIX={{SERVER_DIR}}/.wine wine64 EmpyrionDedicated.exe -batchmode -nographics -logFile ../Logs/current.log -dedicated gamepanel.yaml",
+  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & cd DedicatedServer && DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=\" WINEPREFIX={{SERVER_DIR}}/.wine wine EmpyrionDedicated.exe -batchmode -nographics -logFile ../Logs/current.log -dedicated gamepanel.yaml",
   "tailFiles": [
     "Logs/current.log"
   ],
