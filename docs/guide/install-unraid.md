@@ -2,7 +2,7 @@
 
 GamePanel ships a Community Applications style template: [`docker/unraid/gamepanel.xml`](../../docker/unraid/gamepanel.xml). Not tested on a live Unraid system.
 
-1. Make the image available. The template points at `ghcr.io/jebster33/gamepanel:latest`. If that image is not published yet, build your own on the Unraid terminal and change **Repository** in the template to `gamepanel:local`:
+1. The template uses the published image `ghcr.io/jebster33/gamepanel:latest`, so there is nothing to build. To build your own instead, run this on the Unraid terminal and change **Repository** in the template to `gamepanel:local`:
 
    ```bash
    git clone https://github.com/jebster33/gamepanel.git /tmp/gamepanel && docker build -t gamepanel:local /tmp/gamepanel

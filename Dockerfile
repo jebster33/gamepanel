@@ -1,4 +1,6 @@
 # GamePanel in a container. See docs/guide/install-docker.md.
+# A ready-made build is published as ghcr.io/jebster33/gamepanel (see
+# .github/workflows/docker.yml); this file is for building your own.
 #
 # The panel has no npm dependencies, so this image is just Node plus the few
 # tools it shells out to (git for config sync, tar/unzip for backups and
@@ -6,8 +8,10 @@
 # sibling containers on the host.
 FROM node:22-trixie-slim
 
+# lib32gcc-s1 is for SteamCMD, which only exists for x86, so ARM images skip it.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git tar gzip unzip xz-utils procps lib32gcc-s1 \
+ && apt-get install -y --no-install-recommends ca-certificates curl git tar gzip unzip xz-utils procps \
+ && if [ "$(dpkg --print-architecture)" = "amd64" ]; then apt-get install -y --no-install-recommends lib32gcc-s1; fi \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/gamepanel
