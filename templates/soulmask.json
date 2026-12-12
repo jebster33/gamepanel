@@ -100,6 +100,11 @@
         "label": "Install the Soulmask dedicated server"
       },
       {
+        "type": "powershell",
+        "label": "Put the Steam client libraries next to the server binary",
+        "run": "# The Windows depot ships the Steam client DLLs in the root folder, but the\n# server binary in WS\\Binaries\\Win64 only finds them beside itself.\nforeach ($name in 'steamclient64.dll', 'tier0_s64.dll', 'vstdlib_s64.dll') {\n  if ((Test-Path $name) -and -not (Test-Path \"WS\\Binaries\\Win64\\$name\")) { Copy-Item $name \"WS\\Binaries\\Win64\\$name\" }\n}"
+      },
+      {
         "type": "vcredist",
         "label": "Install the Visual C++ runtime"
       },
