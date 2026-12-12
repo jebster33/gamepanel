@@ -159,6 +159,12 @@
         "label": "Install the Day of Defeat: Source dedicated server"
       },
       {
+        "type": "writefile",
+        "path": "steam_appid.txt",
+        "content": "232290",
+        "label": "Tell the Steam library which app this server is"
+      },
+      {
         "type": "vcredist",
         "label": "Install the Visual C++ runtime"
       }
