@@ -1,0 +1,40 @@
+/* The note that says this is the demo. Sits bottom left, out of the way of the console and buttons. */
+.demo-note {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong, #3c444e);
+  border-radius: 999px;
+  background: var(--raised, #22272d);
+  color: var(--muted, #9aa3ad);
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.demo-note b {
+  color: var(--lime-text, #c6f432);
+  font-weight: 600;
+}
+.demo-note:hover {
+  color: var(--text, #e6e9ed);
+}
+.demo-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lime, #c6f432);
+  box-shadow: 0 0 8px var(--lime, #c6f432);
+}
+@media (max-width: 720px) {
+  .demo-note {
+    bottom: 72px;
+  }
+}

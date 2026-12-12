@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://jebster33.github.io/gamepanel/"><b>Try the demo</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#games">Games</a> ·
   <a href="#one-click-mods">Mods</a> ·
@@ -17,7 +18,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="The GamePanel dashboard" width="900" />
+  <a href="https://jebster33.github.io/gamepanel/"><img src="docs/screenshots/dashboard.png" alt="The GamePanel dashboard" width="900" /></a><br />
+  <sub><a href="https://jebster33.github.io/gamepanel/">Click around the demo</a> in your browser first: made-up servers, working Start and Stop, a live console. Nothing to install.</sub>
 </p>
 
 ---
@@ -268,7 +270,9 @@ exposing the panel to the internet · [Troubleshooting](docs/troubleshooting.md)
 
 **Developing:** `node server/index.js` runs the panel from a checkout. `npm test` checks every template and
 the UI modules; `node test/smoke.js --template=valheim` installs and boots a real server. The UI is plain
-ES modules in `public/js` (`core/`, `ui/`, `pages/`), with no build step.
+ES modules in `public/js` (`core/`, `ui/`, `pages/`), with no build step. `node demo/build.js` builds the browser demo
+into `dist/demo` (the dashboard with a pretend server in `demo/mock.js`); `node demo/capture.js` re-records the
+answers it starts from after the API changes.
 
 ## Screenshots
 
