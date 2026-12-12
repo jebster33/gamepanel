@@ -1,31 +1,71 @@
 /* ---------------------------------------------------------------------------
-   GamePanel — "Control room"
+   GamePanel — "Rack room"
 
-   Dark, calm surfaces with one lime signal colour. Status is shown the way a
-   rack shows it: small lit LEDs and tabular numbers. Everything is driven by
-   the tokens below, so the light theme only redefines tokens.
+   Brushed-steel surfaces and one lime signal colour, the panel's power light.
+   Status is shown the way a rack shows it: small lit LEDs and tabular
+   numbers. Barlow, a typeface drawn from road signs and industrial labels,
+   sets the text; its semi-condensed cut sets headings, labels and figures.
+   The sidebar is perforated like a rack door. Everything is driven by the
+   tokens below, so the light theme only redefines tokens.
 
    Sections: tokens · base · forms · buttons · shell · page parts · data ·
    server · files · cards & chips · modal · feedback · utilities
 --------------------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------- fonts */
+
+/* Barlow (SIL Open Font License, see /fonts/OFL.txt), latin subset, served by the panel itself. */
+@font-face {
+  font-family: "Barlow";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2");
+}
 
 /* ---------------------------------------------------------------- tokens */
 
 :root {
   color-scheme: dark;
 
-  --bg: #111210;
-  --sidebar: #141513;
-  --surface: #191a17;
-  --raised: #20211e;
-  --hover: #262723;
-  --border: #2c2d29;
-  --border-strong: #3a3b36;
-  --inset: #0c0d0b;
+  /* Anodised steel: cool graphite with a little blue in it. */
+  --bg: #14171b;
+  --sidebar: #101317;
+  --surface: #1a1e23;
+  --raised: #22272d;
+  --hover: #2a3037;
+  --border: #2c323a;
+  --border-strong: #3c444e;
+  --inset: #0b0d10;
+  --bevel: rgba(255, 255, 255, 0.045);
+  --perf: rgba(255, 255, 255, 0.05);
 
-  --text: #ecebe6;
-  --muted: #a19f96;
-  --faint: #6f6d66;
+  --text: #e6e9ed;
+  --muted: #9aa3ad;
+  --faint: #69727c;
 
   --lime: #c6f432;
   --lime-ink: #111210;
@@ -38,11 +78,13 @@
   --red-soft: rgba(255, 95, 87, 0.12);
   --blue: #6cb6ff;
 
-  --radius-sm: 6px;
-  --radius: 8px;
-  --radius-lg: 12px;
+  /* Machined, not pillowy: controls 4px, panels 6px. Pills stay round. */
+  --radius-sm: 4px;
+  --radius: 5px;
+  --radius-lg: 6px;
 
-  --font: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font: "Barlow", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Barlow Semi Condensed", "Barlow", ui-sans-serif, "Arial Narrow", sans-serif;
   --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --sidebar-width: 232px;
@@ -64,18 +106,21 @@
   color-scheme: light;
   --skel-shine: rgba(255, 255, 255, 0.75);
 
-  --bg: #f3f2ed;
-  --sidebar: #ebeae4;
+  /* Powder-coated steel, cool and light. */
+  --bg: #e8ebee;
+  --sidebar: #dde1e6;
   --surface: #ffffff;
-  --raised: #f5f4ef;
-  --hover: #ecebe5;
-  --border: #dcdbd3;
-  --border-strong: #c9c8bf;
-  --inset: #1a1b18;
+  --raised: #f1f3f5;
+  --hover: #e4e8ec;
+  --border: #d0d6dc;
+  --border-strong: #b9c1c9;
+  --inset: #161a1e;
+  --bevel: rgba(255, 255, 255, 0.9);
+  --perf: rgba(20, 30, 40, 0.07);
 
-  --text: #1b1c18;
-  --muted: #5d5b53;
-  --faint: #8c8a81;
+  --text: #161a1e;
+  --muted: #535c66;
+  --faint: #838c96;
 
   --lime: #c6f432;
   --lime-ink: #1b1c18;
@@ -120,8 +165,9 @@ h2,
 h3,
 h4 {
   margin: 0;
+  font-family: var(--display);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 svg {
@@ -389,7 +435,10 @@ textarea {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  background: var(--sidebar);
+  /* Perforated like a rack door: a fine hole pattern that fades out toward the page. */
+  background:
+    radial-gradient(circle, var(--perf) 1px, transparent 1.5px) 0 0 / 7px 7px,
+    var(--sidebar);
   border-right: 1px solid var(--border);
   z-index: 30;
 }
@@ -469,11 +518,9 @@ textarea {
 }
 .sidebar-heading,
 .label-caps {
-  font-family: var(--mono);
-  font-size: 10.5px;
+  font-family: var(--display);
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--faint);
 }
 .sidebar-heading {
@@ -530,11 +577,9 @@ textarea {
   font-size: 11.5px;
 }
 .host-mini-row .label {
-  font-family: var(--mono);
-  font-size: 10.5px;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 .host-mini-row .value {
   font-family: var(--mono);
@@ -558,7 +603,6 @@ textarea {
   color: var(--lime-ink);
   font-weight: 700;
   font-size: 12.5px;
-  text-transform: uppercase;
 }
 .user-meta {
   flex: 1;
@@ -746,10 +790,8 @@ a.bell-item[href]:hover {
   gap: 7px;
   padding: 0 10px;
   height: 26px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
   border: 1px solid var(--border);
   border-radius: 99px;
@@ -808,8 +850,9 @@ a.bell-item[href]:hover {
   margin-bottom: 24px;
 }
 .page-head h1 {
-  font-size: 24px;
-  letter-spacing: -0.025em;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
 }
 .page-head .lede {
   color: var(--muted);
@@ -822,7 +865,7 @@ a.bell-item[href]:hover {
 }
 
 .section-title {
-  font-size: 15px;
+  font-size: 18px;
   margin: 28px 0 12px;
 }
 
@@ -831,16 +874,15 @@ a.bell-item[href]:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 18px 20px;
+  box-shadow: inset 0 1px 0 var(--bevel);
 }
 .card h4 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--display);
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 12px;
 }
@@ -902,19 +944,18 @@ a.bell-item[href]:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--bevel);
 }
 .tile-label {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
 }
 .tile-value {
-  font-family: var(--mono);
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
   margin-top: 4px;
@@ -1064,11 +1105,9 @@ td {
   vertical-align: middle;
 }
 th {
-  font-family: var(--mono);
-  font-size: 10.5px;
+  font-family: var(--display);
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--faint);
 }
 tr:last-child td,
@@ -1106,6 +1145,7 @@ tbody tr:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--bevel);
 }
 .srv-row {
   display: grid;
@@ -1124,10 +1164,8 @@ tbody tr:hover {
 .srv-head {
   padding-top: 9px;
   padding-bottom: 9px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
 }
 .srv-head:hover {
@@ -1349,11 +1387,9 @@ tbody tr:hover {
   border-radius: var(--radius-lg);
 }
 .chart-card h4 {
-  font-family: var(--mono);
-  font-size: 10.5px;
+  font-family: var(--display);
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--faint);
 }
 .chart-card .chart-value {
@@ -1846,10 +1882,8 @@ tbody tr:hover {
   gap: 14px;
 }
 .perm-group-title {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
   margin-bottom: 6px;
 }
@@ -1942,10 +1976,8 @@ tbody tr:hover {
   margin-bottom: 16px;
 }
 .wizard-count {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--lime-text);
 }
 .wizard-head h3 {
@@ -2129,10 +2161,8 @@ tbody tr:hover {
   align-items: center;
   gap: 7px;
   margin-bottom: 6px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: #6f6d66;
 }
 .auth-brand p {
@@ -2521,10 +2551,8 @@ tbody tr:hover {
 }
 .cfg-group-name {
   margin: 10px 0 4px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
 }
 .cfg-group .cfg-group-name {
@@ -2965,10 +2993,8 @@ tbody tr:hover {
   border-radius: var(--radius, 12px);
 }
 .kpi-label {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
 }
 .kpi-value {
@@ -3050,10 +3076,8 @@ tbody tr:hover {
   top: 0;
   z-index: 1;
   padding: 8px 18px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: var(--faint);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -3224,10 +3248,8 @@ tbody tr:hover {
 }
 .doctor-badge {
   padding: 3px 9px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 12.5px;
   color: #111210;
   background: var(--amber, #ffb340);
   border-radius: 99px;
@@ -4559,8 +4581,7 @@ td svg {
   line-height: 1.55;
 }
 .tour-count {
-  font: 11px var(--mono);
-  letter-spacing: 0.06em;
+  font: 600 12.5px var(--display);
   color: var(--lime-text);
 }
 .tour-actions {
@@ -5025,7 +5046,7 @@ pre.code-block {
 
 /* Rust tab */
 .rt-header { display: block; width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 14px; }
-.rt-facts th { text-align: left; font: 11px var(--mono, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 3px 16px 3px 0; white-space: nowrap; }
+.rt-facts th { text-align: left; font: 12.5px var(--display); color: var(--muted); padding: 3px 16px 3px 0; white-space: nowrap; }
 .rt-facts td { padding: 3px 0; }
 .rt-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .rt-cats label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
@@ -5039,9 +5060,9 @@ pre.code-block {
 .palette-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 6px; cursor: pointer; }
 .palette-item.active { background: var(--lime-soft); outline: 1px solid var(--lime); }
 .palette-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
-.palette-sub { flex: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.palette-sub { flex: none; font-family: var(--display); font-size: 12.5px; color: var(--muted); }
 .palette-empty { padding: 18px; text-align: center; color: var(--muted); }
-.palette-foot { display: flex; gap: 16px; padding: 8px 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--border); }
+.palette-foot { display: flex; gap: 16px; padding: 8px 14px; font-family: var(--display); font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); }
 .palette kbd { padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4px; font: inherit; }
 
 .ux-star.on { color: var(--lime-text); }
@@ -5060,7 +5081,7 @@ pre.code-block {
 #ux-widgets > .ux-editing { border: 1px dashed var(--border-strong); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
 #ux-widgets > .ux-off { opacity: 0.55; }
 #ux-widgets > .ux-dragging { opacity: 0.4; }
-.ux-wctl { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.ux-wctl { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-family: var(--display); font-size: 12.5px; }
 .ux-grip { cursor: grab; color: var(--muted); font-size: 16px; }
 /* staff */
 .staff-bars { display: flex; align-items: flex-end; gap: 2px; height: 60px; }
@@ -5114,8 +5135,6 @@ pre.code-block {
 .kb-sheet h4 {
   margin: 12px 0 6px;
   font: 11px var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--faint);
 }
 .kb-sheet dl {
@@ -5362,8 +5381,6 @@ kbd {
 .cmp-side legend {
   padding: 0 6px;
   font: 11px var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--faint);
 }
 .sbs {
@@ -5434,7 +5451,7 @@ kbd {
 }
 /* ARK tab: mod order, levels, crates, give item. */
 .ark-sub { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-.ark-subtab { font: inherit; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 12px; color: var(--muted); background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.ark-subtab { font: inherit; font-family: var(--display); font-size: 12.5px; padding: 7px 12px; color: var(--muted); background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
 .ark-subtab.active { color: var(--lime); border-color: var(--lime); }
 .ark-subtab:focus-visible, .ark-item:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .ark-list { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
@@ -5481,7 +5498,7 @@ kbd {
 @media (prefers-reduced-motion: reduce) { .mc-item.mc-ench::after { animation: none; opacity: 0.6; } }
 .mce-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 16px; }
 @media (max-width: 720px) { .mce-layout { grid-template-columns: 1fr; } }
-.mce-label { margin: 10px 0 4px; font: 600 11px/1 var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.mce-label { margin: 10px 0 4px; font: 600 12.5px/1 var(--display); color: var(--faint); }
 .mce-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 44px)); gap: 3px; }
 .mce-hotbar { margin-top: 2px; }
 .mce-armor { display: flex; gap: 3px; align-items: center; max-width: 330px; }
@@ -5498,7 +5515,7 @@ kbd {
 .mclp-item { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 10px; margin-bottom: 3px; color: var(--text); background: var(--raised); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; text-align: left; }
 .mclp-item.sel { border-color: var(--lime); }
 .mclp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.mclp-sec { margin: 14px 0 6px; font: 600 11px/1 var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.mclp-sec { margin: 14px 0 6px; font: 600 12.5px/1 var(--display); color: var(--faint); }
 .mclp-line { gap: 6px; margin-top: 6px; align-items: center; }
 .mclp-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
 .mclp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -5570,7 +5587,7 @@ kbd {
 .pv-error { padding: 12px 14px; margin-bottom: 12px; background: var(--red-soft); border: 1px solid var(--red); border-radius: var(--radius); color: var(--text); line-height: 1.5; }
 .pv-loading { padding: 40px; text-align: center; }
 .pv-table { border-collapse: collapse; margin-bottom: 8px; }
-.pv-table th { text-align: left; padding: 4px 16px 4px 0; font: 11px var(--mono, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); white-space: nowrap; vertical-align: top; }
+.pv-table th { text-align: left; padding: 4px 16px 4px 0; font: 12.5px var(--display); color: var(--faint); white-space: nowrap; vertical-align: top; }
 .pv-table td { padding: 4px 0; word-break: break-word; }
 .pv-hex { margin: 6px 0 0; padding: 10px; background: var(--inset); border-radius: var(--radius-sm); font-size: 11.5px; overflow: auto; }
 
