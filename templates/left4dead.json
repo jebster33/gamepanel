@@ -164,7 +164,7 @@
         "label": "Install the Visual C++ runtime"
       }
     ],
-    "startCommand": "dir /b steam*.dll tier0*.dll vstdlib*.dll bin\\steam*.dll bin\\tier0*.dll bin\\vstdlib*.dll bin\\x64\\steam*.dll 2>nul & srcds.exe -console -nocrashdialog -condebug -game left4dead -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +mp_gamemode {{GAME_MODE}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
+    "startCommand": "dir /b *.exe 2>nul & dir /b *.dll 2>nul & dir /b bin\\*steam* 2>nul & dir /b bin\\x64\\*.exe bin\\win64\\*.exe 2>nul & srcds.exe -console -nocrashdialog -condebug -game left4dead -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +mp_gamemode {{GAME_MODE}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
     "tailFiles": [
       "left4dead/console.log"
     ],

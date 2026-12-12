@@ -103,7 +103,7 @@ async function main() {
       const text = lines.map((l) => `[${l.stream}] ${l.line}`).join('\n');
       fs.writeFileSync(path.join(OUT_DIR, `${TEMPLATE}-console.log`), text);
       console.log('──── TEMP DIAG key lines ────');
-      console.log(lines.filter((l) => /steam|lan mode|network: ip|vac|unable|fail|error|not found|\.dll|\.so\b|hibernat|connect|srcds|svends|qconsole|^[a-z0-9_.-]+$/i.test(l.line)).slice(0, 150).map((l) => `  [${l.stream}] ${l.line.slice(0, 220)}`).join('\n'));
+      console.log(lines.filter((l) => !/bones per strip|Couldn't find any entities/.test(l.line) && /initializ|account|token|logon|steam|lan mode|network: ip|vac|unable|fail|error|not found|\.dll|\.so\b|hibernat|connect|srcds|svends|qconsole|^[a-z0-9_.-]+$/i.test(l.line)).slice(0, 220).map((l) => `  [${l.stream}] ${l.line.slice(0, 220)}`).join('\n'));
       console.log('──── console (last 60 lines) ────');
       console.log(lines.slice(-60).map((l) => `  ${l.line}`).join('\n'));
       console.log('─────────────────────────────────');
