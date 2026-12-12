@@ -52,7 +52,7 @@
   },
   "readyOnPort": "game",
   "logPatterns": {
-    "ready": "Session 'GameSession' is being set as 'listening'|Server started"
+    "ready": "Session 'GameSession' is being set as 'listening'|Server started|FOnlineAsyncTaskSteam(Create|Update)Server bWasSuccessful: 1"
   },
   "windows": {
     "install": [

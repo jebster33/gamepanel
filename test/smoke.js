@@ -35,6 +35,8 @@ const flag = (name) => process.argv.includes(`--${name}`);
 
 const TEMPLATE = arg('template');
 const KEEP = flag('keep');
+// Lines worth showing even when they scrolled out of the console tail.
+const ERROR_LINE = /ERROR!|error while loading|Fatal error|Failed to|Disk write failure|No subscription|Missing (configuration|file permissions)/i;
 const OUT_DIR = arg('out', path.join(ROOT, 'smoke-output'));
 const PLATFORM = process.platform === 'win32' ? 'windows' : 'linux';
 
@@ -102,8 +104,15 @@ async function main() {
       const { lines } = await api('GET', `/api/servers/${serverId}/console`);
       const text = lines.map((l) => `[${l.stream}] ${l.line}`).join('\n');
       fs.writeFileSync(path.join(OUT_DIR, `${TEMPLATE}-console.log`), text);
+      // The cause often scrolls out of the last 60 lines (SteamCMD retries, then its diagnostics).
+      const tail = lines.slice(-60);
+      const errors = [...new Set(lines.slice(0, -60).map((l) => l.line).filter((l) => ERROR_LINE.test(l)))].slice(-20);
+      if (errors.length) {
+        console.log('──── error lines further up ────');
+        console.log(errors.map((l) => `  ${l}`).join('\n'));
+      }
       console.log('──── console (last 60 lines) ────');
-      console.log(lines.slice(-60).map((l) => `  ${l.line}`).join('\n'));
+      console.log(tail.map((l) => `  ${l.line}`).join('\n'));
       console.log('─────────────────────────────────');
     } catch (err) {
       log(`could not read the console: ${err.message}`);
