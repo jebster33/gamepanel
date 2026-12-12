@@ -54,7 +54,7 @@
       "mode": "+x"
     }
   ],
-  "startCommand": "xvfb-run -a ./CoreKeeperServer -batchmode -logfile CoreKeeperServerLog.txt -world {{WORLD_INDEX}} -worldseed {{WORLD_SEED}} -maxplayers {{MAX_PLAYERS}} -servername \"{{SERVER_NAME}}\"",
+  "startCommand": "Xvfb :99 -screen 0 1024x768x24 -nolisten tcp & export DISPLAY=:99; sleep 2; exec ./CoreKeeperServer -batchmode -logfile CoreKeeperServerLog.txt -world {{WORLD_INDEX}} -worldseed {{WORLD_SEED}} -maxplayers {{MAX_PLAYERS}} -servername \"{{SERVER_NAME}}\"",
   "tailFiles": [
     "CoreKeeperServerLog.txt"
   ],
