@@ -35,8 +35,6 @@ const flag = (name) => process.argv.includes(`--${name}`);
 
 const TEMPLATE = arg('template');
 const KEEP = flag('keep');
-// Lines worth showing even when they scrolled out of the console tail.
-const ERROR_LINE = /ERROR!|error while loading|Fatal error|Failed to|Disk write failure|No subscription|Missing (configuration|file permissions)/i;
 const OUT_DIR = arg('out', path.join(ROOT, 'smoke-output'));
 const PLATFORM = process.platform === 'win32' ? 'windows' : 'linux';
 
@@ -104,21 +102,14 @@ async function main() {
       const { lines } = await api('GET', `/api/servers/${serverId}/console`);
       const text = lines.map((l) => `[${l.stream}] ${l.line}`).join('\n');
       fs.writeFileSync(path.join(OUT_DIR, `${TEMPLATE}-console.log`), text);
-      // The cause often scrolls out of the last 60 lines (SteamCMD retries, then its diagnostics).
-      const tail = lines.slice(-60);
-      const errors = [...new Set(lines.slice(0, -60).map((l) => l.line).filter((l) => ERROR_LINE.test(l)))].slice(-20);
-      if (errors.length) {
-        console.log('──── error lines further up ────');
-        console.log(errors.map((l) => `  ${l}`).join('\n'));
-      }
       console.log('──── console (last 60 lines) ────');
-      console.log(tail.map((l) => `  ${l.line}`).join('\n'));
+      console.log(lines.slice(-60).map((l) => `  ${l.line}`).join('\n'));
       console.log('─────────────────────────────────');
       // The reason a game quit is often far above its shutdown report: show
       // the error-looking lines from the rest of the console too.
       const notable = lines
         .slice(0, -60)
-        .filter((l) => /error|exception|fatal|fail|could not|cannot|unable|exiting|missing|not found/i.test(l.line) && !/Update state/.test(l.line))
+        .filter((l) => /error|exception|fatal|fail|could not|cannot|unable|exiting|missing|not found|disk write|no subscription/i.test(l.line) && !/Update state/.test(l.line))
         .slice(-40);
       if (notable.length) {
         console.log('──── earlier error-looking lines ────');
