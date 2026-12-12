@@ -19,6 +19,7 @@ import { drawServerCharts } from './pages/server/metrics.js';
 import { copyToClipboard } from './ui/clipboard.js';
 import { wireOtp } from './ui/otp.js';
 import { initKeyboard } from './ui/keyboard.js';
+import { enhanceSelects } from './ui/select.js';
 import { closeSidebar } from './ui/sidebar.js';
 import { fadeAway, shake } from './ui/fx.js';
 import { applyTheme, switchTheme } from './ui/theme.js';
@@ -246,6 +247,7 @@ initDashWidgets();
 
 startTranslating();
 initKeyboard();
+enhanceSelects();
 
 // Back from Google/Discord/GitHub: an error to show, a code step, or a freshly linked account.
 const returned = new URLSearchParams(location.search);

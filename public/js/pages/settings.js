@@ -11,6 +11,7 @@ import { renderSettingsInfra2 } from './infra2.js';
 import { renderExtSettings } from './ext-settings.js';
 import { renderSecuritySettings } from './security-settings.js';
 import { mountInfraCards } from './infra-hosting.js';
+import { mountSettingsTabs } from './settings-tabs.js';
 
 /* -------------------------------------------------------------- settings */
 
@@ -66,7 +67,9 @@ export async function renderSettings(view) {
   const limits = s.limits || {};
   view.innerHTML = `
     <div class="page-head"><h1>Settings</h1></div>
+    <div class="tabs settings-tabs" id="settings-tabs" role="tablist" aria-label="Settings categories"></div>
 
+    <div id="settings-body" role="tabpanel">
     <div id="ext-cards"></div>
 
     <div class="card mb-16" id="notifications">
@@ -118,7 +121,7 @@ export async function renderSettings(view) {
       <div id="update-detail" class="mt-16"></div>
     </div>
 
-    <div class="card mb-16">
+    <div class="card mb-16" id="runtime">
       <h4>Runtime</h4>
       <div id="runtime-info" class="faint" style="margin-bottom:12px">Checking Docker…</div>
       <div class="checkbox-row"><input type="checkbox" id="s-containerize" ${
@@ -138,8 +141,8 @@ export async function renderSettings(view) {
     </div>
 
     <div class="card mb-16" id="hosting"><h4>playit.gg tunnel</h4><div id="ih-playit-body">${skeleton('lines')}</div></div>
-    <div class="card mb-16"><h4>Tailscale and ZeroTier</h4><div id="ih-vpn-body">${skeleton('lines')}</div></div>
-    <div class="card mb-16"><h4>Connection wizard</h4><div id="ih-wizard-body"></div></div>
+    <div class="card mb-16" id="vpn"><h4>Tailscale and ZeroTier</h4><div id="ih-vpn-body">${skeleton('lines')}</div></div>
+    <div class="card mb-16" id="wizard"><h4>Connection wizard</h4><div id="ih-wizard-body"></div></div>
     <div class="card mb-16" id="config-sync"><h4>Config sync (git)</h4><div id="ih-sync-body">${skeleton('lines')}</div></div>
     <div class="card mb-16" id="servers-file"><h4>Servers as a file</h4><div id="ih-iac-body"></div></div>
 
@@ -247,7 +250,7 @@ export async function renderSettings(view) {
       <div id="sp-form" class="faint">${skeleton('lines')}</div>
     </div>
 
-    <div class="card mb-16">
+    <div class="card mb-16" id="general">
       <h4>General</h4>
       <div class="form-grid">
         <label><span>Panel name</span><input id="s-name" value="${esc(s.panelName || 'GamePanel')}" /></label>
@@ -264,7 +267,7 @@ export async function renderSettings(view) {
       <button class="btn btn-primary mt-16" id="s-save">Save settings</button>
     </div>
 
-    <div class="card mb-16">
+    <div class="card mb-16" id="password">
       <h4>Change your password</h4>
       <div class="form-grid">
         <label><span>Current password</span><input id="p-current" type="password" autocomplete="current-password" /></label>
@@ -272,8 +275,10 @@ export async function renderSettings(view) {
       </div>
       <button class="btn mt-16" id="p-save">Update password</button>
     </div>
+    </div>
 
-    <div class="card">
+    <!-- Stays at the bottom of every tab. -->
+    <div class="card settings-system" id="system">
       <h4>System</h4>
       <div class="table-wrap"><table>
         <tr><th>Panel version</th><td>v${esc(state.version || '')}</td></tr>
@@ -329,7 +334,7 @@ export async function renderSettings(view) {
       toast(err.message, 'error');
     }
   });
-  if (state.route.params.section) $(`#${CSS.escape(state.route.params.section)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  mountSettingsTabs($('#settings-tabs'), $('#settings-body'), state.route.params.section);
 
   // Runtime status
   api('/api/system/runtime')
