@@ -121,6 +121,7 @@
     {
       "type": "steamcmd",
       "appid": "1829350",
+      "platform": "windows",
       "label": "Install V Rising dedicated server"
     },
     {
