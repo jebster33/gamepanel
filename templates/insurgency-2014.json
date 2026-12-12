@@ -134,6 +134,11 @@
       "label": "Install the Insurgency (2014) dedicated server"
     },
     {
+      "type": "script",
+      "label": "Give the launcher scripts Unix line endings",
+      "run": "for f in srcds_run srcds_linux; do if head -c 2 \"$f\" 2>/dev/null | grep -q '#!'; then sed -i 's/\\r$//' \"$f\"; fi; done"
+    },
+    {
       "type": "chmod",
       "path": "srcds_run",
       "mode": "+x"
