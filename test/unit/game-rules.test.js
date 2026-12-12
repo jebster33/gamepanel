@@ -135,6 +135,21 @@ test('Rust team presets set the team limit and tag the server name', () => {
   assert.ok(tpl.readyCommands.includes('gpevents.set heli {{HELI_EVENT}}'));
 });
 
+test('Rust leaves server.gamemode unset for vanilla and passes named modes', () => {
+  const { gamemodeArgs } = require('../../server/features/rust-events');
+  assert.strictEqual(gamemodeArgs({ GAME_MODE: 'vanilla' }), '');
+  assert.strictEqual(gamemodeArgs({ GAME_MODE: '' }), '');
+  assert.strictEqual(gamemodeArgs({}), '');
+  assert.strictEqual(gamemodeArgs({ GAME_MODE: 'softcore' }), '+server.gamemode softcore');
+  assert.strictEqual(gamemodeArgs({ GAME_MODE: 'Hardcore' }), '+server.gamemode hardcore');
+  assert.strictEqual(gamemodeArgs({ GAME_MODE: 'softcore +rcon.password x' }), '');
+  for (const platform of ['linux', 'windows']) {
+    const tpl = template('rust', platform);
+    assert.ok(tpl.startCommand.includes('{{GAMEMODE_ARGS}}'), platform);
+    assert.ok(!tpl.startCommand.includes('{{GAME_MODE}}'), platform);
+  }
+});
+
 test('Rust can install the new-engine Steam branch, with the current release as default', () => {
   const linux = template('rust', 'linux');
   const branch = linux.variables.find((v) => v.name === 'RUST_BRANCH');

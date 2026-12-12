@@ -279,6 +279,7 @@ class ServerManager extends EventEmitter {
       const rust = require('../features/rust-events');
       out.TEAM_LIMIT = rust.teamLimit(out);
       out.HOSTNAME_FULL = rust.hostname(out);
+      out.GAMEMODE_ARGS = rust.gamemodeArgs(out);
     }
     return out;
   }
