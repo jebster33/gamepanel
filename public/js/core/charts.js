@@ -87,9 +87,16 @@ function paint(ctx, points, width, height, options) {
   ctx.fill(fill);
 
   ctx.save();
+  ctx.lineJoin = 'round';
+  // The glow is a wide faint stroke under the line. A canvas shadow blur looks
+  // the same but costs far more, and these redraw every frame while they move.
   if (options.glow) {
-    ctx.shadowColor = hexAlpha(color, 0.7);
-    ctx.shadowBlur = 8;
+    ctx.strokeStyle = hexAlpha(color, 0.16);
+    ctx.lineWidth = 6;
+    ctx.stroke(path);
+    ctx.strokeStyle = hexAlpha(color, 0.28);
+    ctx.lineWidth = 3;
+    ctx.stroke(path);
   }
   ctx.strokeStyle = color;
   ctx.lineWidth = 1.5;

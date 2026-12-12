@@ -130,6 +130,14 @@ async function main() {
       }
     }
 
+    // Each installed theme as the panel hands it over when picked (with its CSS), so the theme picker works.
+    const themes = {};
+    for (const t of fixtures['/api/extensions/active']?.themes || []) {
+      const res = await call('PUT', '/api/account/theme', { theme: t.id });
+      if (res.status === 200 && res.data?.current) themes[t.id] = res.data.current;
+    }
+    await call('PUT', '/api/account/theme', { theme: '' });
+
     // Throwaway passwords and keys the temp panel made up still read as secrets, so blank them.
     const scrub = (value, key = '') => {
       if (Array.isArray(value)) return value.map((v) => scrub(v));
@@ -140,7 +148,7 @@ async function main() {
     for (const url of Object.keys(fixtures)) fixtures[url] = scrub(fixtures[url]);
 
     // Nothing that names the machine this ran on goes into the repo.
-    let json = JSON.stringify({ capturedWith: require('../package.json').version, capturedAt: Date.now(), serverIds: ids, responses: fixtures });
+    let json = JSON.stringify({ capturedWith: require('../package.json').version, capturedAt: Date.now(), serverIds: ids, themes, responses: fixtures });
     // Folders are swapped wherever they appear; short names (a host called "vm") only as whole values.
     const paths = [
       [homes, '/srv/games'],

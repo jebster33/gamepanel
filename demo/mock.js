@@ -426,10 +426,54 @@
 
   var prefs = clone(FIX['/api/me/prefs']) || { prefs: {} };
 
+  // The getting started checklist, kept for this visit like the panel keeps it per account.
+  var onboarding = clone(FIX['/api/onboarding']) || { items: [] };
+  function updateOnboarding(body) {
+    body = body || {};
+    var mark = function (id, done) {
+      onboarding.items.forEach(function (item) {
+        if (item.id === id && !item.auto) item.done = done;
+      });
+    };
+    if (typeof body.id === 'string') mark(body.id, body.done !== false);
+    if (body.hidden !== undefined) onboarding.hidden = Boolean(body.hidden);
+    if (body.tourDone !== undefined) {
+      onboarding.tourDone = Boolean(body.tourDone);
+      mark('tour', onboarding.tourDone);
+    }
+    if (body.seenNews !== undefined) onboarding.seenNews = body.seenNews;
+    return clone(onboarding);
+  }
+
+  // Themes: the picker works, for this visit.
+  var THEMES = DATA.themes || {};
+  var theme = '';
+
+  // The demo opens on the sign-in page. Any name and password let you in, for this tab.
+  var SIGNED_IN = 'gp-demo-signed-in';
+  function signedIn() {
+    try {
+      return sessionStorage.getItem(SIGNED_IN) === '1';
+    } catch (e) {
+      return window.__gpDemoIn === true;
+    }
+  }
+  function setSignedIn(on) {
+    window.__gpDemoIn = on;
+    try {
+      if (on) sessionStorage.setItem(SIGNED_IN, '1');
+      else sessionStorage.removeItem(SIGNED_IN);
+    } catch (e) {
+      /* private mode: the flag above lasts until the tab reloads */
+    }
+  }
+
   function handleGet(path, query) {
     var m;
     if (path === '/api/status') return Object.assign({}, FIX['/api/status'], { setupRequired: false, setupCodeRequired: false });
-    if (path === '/api/auth/me') return demoUser();
+    if (path === '/api/auth/me') return signedIn() ? demoUser() : { status: 401, body: { error: 'Not signed in' } };
+    if (path === '/api/onboarding') return clone(onboarding);
+    if (path === '/api/extensions/active') return Object.assign({}, FIX[path], { selected: theme, current: theme ? THEMES[theme] || null : null });
     if (path === '/api/me/prefs') return prefs;
     if (path === '/api/servers') return { servers: servers.map(publicServer) };
     if (path === '/api/system') return Object.assign({}, FIX['/api/system'], { host: hostSample(), overview: overview(), nodeName: 'rack-01', os: 'Ubuntu 24.04 LTS', dataDir: '/var/lib/gamepanel' });
@@ -455,9 +499,27 @@
 
   function handleWrite(method, path, body) {
     var m;
-    if (path === '/api/auth/login' || path === '/api/auth/login/2fa' || path === '/api/setup') return demoUser();
-    if (path === '/api/auth/logout') return { ok: true };
-    if (path === '/api/onboarding' || path === '/api/account/theme' || /^\/api\/notifications/.test(path)) return { ok: true };
+    if (path === '/api/auth/login' || path === '/api/auth/login/2fa' || path === '/api/setup') {
+      setSignedIn(true);
+      return demoUser();
+    }
+    if (path === '/api/auth/logout') {
+      setSignedIn(false);
+      return { ok: true };
+    }
+    if (/^\/api\/auth\/passkey/.test(path)) return { status: 400, body: { error: 'Passkeys are not in the demo. Press Sign in instead.' } };
+    if (path === '/api/onboarding') return updateOnboarding(body);
+    if (path === '/api/onboarding/reset') {
+      onboarding = clone(FIX['/api/onboarding']) || { items: [] };
+      return clone(onboarding);
+    }
+    if (path === '/api/account/theme') {
+      var id = String((body && body.theme) || '');
+      if (id && !THEMES[id]) return { status: 400, body: { error: 'That theme is not installed or is turned off' } };
+      theme = id;
+      return { ok: true, theme: id, current: id ? THEMES[id] : null };
+    }
+    if (/^\/api\/notifications/.test(path)) return { ok: true };
     if (path === '/api/me/prefs') {
       prefs = Object.assign({}, prefs, { prefs: Object.assign({}, prefs.prefs, body || {}) });
       return prefs;
@@ -566,6 +628,16 @@
     return new RealSocket(url, protocols);
   };
   Object.assign(window.WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
+
+  // The sign-in form comes filled in, so one press of Sign in gets you in.
+  function prefill() {
+    var user = document.getElementById('auth-username');
+    var pass = document.getElementById('auth-password');
+    if (user && !user.value) user.value = 'demo';
+    if (pass && !pass.value) pass.value = 'anything-works';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prefill);
+  else prefill();
 
   // No service worker or push in the demo: there is nothing behind it to push from.
   if (navigator.serviceWorker) {

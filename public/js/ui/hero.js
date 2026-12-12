@@ -12,7 +12,7 @@
 
 const CELL = 28;
 const HEIGHT = 240;
-const IDLE_MS = 50;
+const IDLE_MS = 80;
 const ACTIVE_MS = 16;
 const GLOW_RADIUS = 130;
 const WAVE_SPEED = 0.55; // px per ms
@@ -139,12 +139,19 @@ export function mountHero(canvas, { boot = false } = {}) {
     };
   };
 
+  // Scrolled out of sight, the hero skips drawing until it comes back.
+  let visible = true;
+  const seen = new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+  });
+  seen.observe(canvas);
   const loop = (now) => {
     if (!canvas.isConnected) {
       listen.abort();
+      seen.disconnect();
       return;
     }
-    if (!document.hidden && now - last >= (busy(now) ? ACTIVE_MS : IDLE_MS)) {
+    if (visible && !document.hidden && now - last >= (busy(now) ? ACTIVE_MS : IDLE_MS)) {
       last = now;
       draw(now);
     }
@@ -159,6 +166,7 @@ export function mountHero(canvas, { boot = false } = {}) {
   });
   ro.observe(canvas);
   if (reduce.matches) {
+    seen.disconnect();
     draw(2000);
     return;
   }

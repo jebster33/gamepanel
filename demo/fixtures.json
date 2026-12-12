@@ -1,130 +1,182 @@
 {
  "capturedWith": "2.5.0",
- "capturedAt": 1797105176263,
+ "capturedAt": 1797107624193,
  "serverIds": [
-  "survival-smp-8vcu",
-  "valheim-ashlands-vavk",
-  "rust-monthly-9knp",
-  "cs2-retakes-jduk",
-  "factorio-megabase-36fq"
+  "survival-smp-i5kl",
+  "valheim-ashlands-nteq",
+  "rust-monthly-qxli",
+  "cs2-retakes-1fgc",
+  "factorio-megabase-8dya"
  ],
+ "themes": {
+  "theme-control-room/control-room": {
+   "id": "theme-control-room/control-room",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-control-room/control-room\"][data-theme]{--bg:#111210;--sidebar:#141513;--surface:#191a17;--raised:#20211e;--hover:#262723;--border:#2c2d29;--border-strong:#3a3b36;--inset:#0c0d0b;--text:#ecebe6;--muted:#a19f96;--faint:#6f6d66;--lime:#c6f432;--lime-ink:#111210;--lime-text:#c6f432;--lime-soft:rgba(198,244,50,0.12);--lime-glow:0 0 10px rgba(198,244,50,0.55);--amber:#ffb340;--amber-soft:rgba(255,179,64,0.12);--red:#ff5f57;--red-soft:rgba(255,95,87,0.12);--blue:#6cb6ff}"
+  },
+  "theme-dracula/dracula": {
+   "id": "theme-dracula/dracula",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-dracula/dracula\"][data-theme]{--bg:#282a36;--sidebar:#21222c;--surface:#2f3140;--raised:#343746;--hover:#3c3f52;--border:#44475a;--border-strong:#565a73;--inset:#191a21;--text:#f8f8f2;--muted:#b6b9d0;--faint:#7a7e9c;--lime:#bd93f9;--lime-ink:#21222c;--lime-text:#bd93f9;--lime-soft:rgba(189,147,249,0.12);--lime-glow:0 0 10px rgba(189,147,249,0.55);--amber:#ffb86c;--amber-soft:rgba(255,184,108,0.12);--red:#ff5555;--red-soft:rgba(255,85,85,0.12);--blue:#8be9fd}"
+  },
+  "theme-forest-green/forest-green": {
+   "id": "theme-forest-green/forest-green",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-forest-green/forest-green\"][data-theme]{--bg:#0d140f;--sidebar:#101a12;--surface:#15201a;--raised:#1b2a21;--hover:#223428;--border:#284033;--border-strong:#35523f;--inset:#080e0a;--text:#e6efe8;--muted:#9bb0a1;--faint:#667d6d;--lime:#4fc97a;--lime-ink:#07130b;--lime-text:#5fd38a;--lime-soft:rgba(79,201,122,0.12);--lime-glow:0 0 10px rgba(79,201,122,0.55);--amber:#ffb340;--amber-soft:rgba(255,179,64,0.12);--red:#ff6b5f;--red-soft:rgba(255,107,95,0.12);--blue:#6cb6ff}"
+  },
+  "theme-high-contrast/high-contrast": {
+   "id": "theme-high-contrast/high-contrast",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-high-contrast/high-contrast\"][data-theme]{--bg:#000000;--sidebar:#000000;--surface:#0a0a0a;--raised:#141414;--hover:#222222;--border:#8a8a8a;--border-strong:#ffffff;--inset:#000000;--text:#ffffff;--muted:#e0e0e0;--faint:#bdbdbd;--lime:#ffe600;--lime-ink:#000000;--lime-text:#ffe600;--lime-soft:rgba(255,230,0,0.12);--lime-glow:0 0 10px rgba(255,230,0,0.55);--amber:#ffcc00;--amber-soft:rgba(255,204,0,0.12);--red:#ff7b7b;--red-soft:rgba(255,123,123,0.12);--blue:#7ec8ff}"
+  },
+  "theme-midnight-blue/midnight-blue": {
+   "id": "theme-midnight-blue/midnight-blue",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-midnight-blue/midnight-blue\"][data-theme]{--bg:#0b1020;--sidebar:#0e1428;--surface:#121a30;--raised:#18223c;--hover:#1e2a48;--border:#243256;--border-strong:#2f4070;--inset:#070b16;--text:#e6ebf8;--muted:#9aa7c7;--faint:#66739a;--lime:#5aa9ff;--lime-ink:#06101f;--lime-text:#5aa9ff;--lime-soft:rgba(90,169,255,0.12);--lime-glow:0 0 10px rgba(90,169,255,0.55);--amber:#ffb340;--amber-soft:rgba(255,179,64,0.12);--red:#ff6b6b;--red-soft:rgba(255,107,107,0.12);--blue:#8ec5ff}"
+  },
+  "theme-nord/nord": {
+   "id": "theme-nord/nord",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-nord/nord\"][data-theme]{--bg:#2e3440;--sidebar:#2a303b;--surface:#3b4252;--raised:#434c5e;--hover:#4c566a;--border:#4a5367;--border-strong:#5b667d;--inset:#242933;--text:#eceff4;--muted:#aab3c5;--faint:#7b88a1;--lime:#88c0d0;--lime-ink:#2e3440;--lime-text:#88c0d0;--lime-soft:rgba(136,192,208,0.12);--lime-glow:0 0 10px rgba(136,192,208,0.55);--amber:#ebcb8b;--amber-soft:rgba(235,203,139,0.12);--red:#bf616a;--red-soft:rgba(191,97,106,0.12);--blue:#81a1c1}"
+  },
+  "theme-paper-light/paper-light": {
+   "id": "theme-paper-light/paper-light",
+   "mode": "light",
+   "css": ":root[data-ext-theme=\"theme-paper-light/paper-light\"][data-theme]{--bg:#f4efe4;--sidebar:#ebe4d3;--surface:#fffcf5;--raised:#f7f1e3;--hover:#eee5d0;--border:#ddd2b9;--border-strong:#c7b998;--inset:#2b2519;--text:#2b2519;--muted:#6a604b;--faint:#8f8468;--lime:#1f4e8c;--lime-ink:#ffffff;--lime-text:#1f4e8c;--lime-soft:rgba(31,78,140,0.12);--lime-glow:0 0 6px rgba(31,78,140,0.4);--amber:#9a6200;--amber-soft:rgba(154,98,0,0.12);--red:#c4372f;--red-soft:rgba(196,55,47,0.12);--blue:#1f6fbf;--shadow:0 20px 50px -24px rgba(30,30,20,0.3)}"
+  },
+  "theme-rust-orange/rust-orange": {
+   "id": "theme-rust-orange/rust-orange",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-rust-orange/rust-orange\"][data-theme]{--bg:#14100d;--sidebar:#181310;--surface:#1f1814;--raised:#271e18;--hover:#30251d;--border:#3a2c22;--border-strong:#4d3a2c;--inset:#0d0a08;--text:#f2e8de;--muted:#b3a393;--faint:#7d6c5d;--lime:#e8642a;--lime-ink:#140c07;--lime-text:#ff8a50;--lime-soft:rgba(232,100,42,0.12);--lime-glow:0 0 10px rgba(232,100,42,0.55);--amber:#ffb340;--amber-soft:rgba(255,179,64,0.12);--red:#ff5f57;--red-soft:rgba(255,95,87,0.12);--blue:#6cb6ff}"
+  },
+  "theme-solarized-dark/solarized-dark": {
+   "id": "theme-solarized-dark/solarized-dark",
+   "mode": "dark",
+   "css": ":root[data-ext-theme=\"theme-solarized-dark/solarized-dark\"][data-theme]{--bg:#002b36;--sidebar:#00252f;--surface:#073642;--raised:#0b3f4c;--hover:#12495a;--border:#1c4f5d;--border-strong:#2a6272;--inset:#001e26;--text:#eee8d5;--muted:#93a1a1;--faint:#657b83;--lime:#2aa198;--lime-ink:#002b36;--lime-text:#2aa198;--lime-soft:rgba(42,161,152,0.12);--lime-glow:0 0 10px rgba(42,161,152,0.55);--amber:#b58900;--amber-soft:rgba(181,137,0,0.12);--red:#dc322f;--red-soft:rgba(220,50,47,0.12);--blue:#268bd2}"
+  },
+  "theme-solarized-light/solarized-light": {
+   "id": "theme-solarized-light/solarized-light",
+   "mode": "light",
+   "css": ":root[data-ext-theme=\"theme-solarized-light/solarized-light\"][data-theme]{--bg:#fdf6e3;--sidebar:#eee8d5;--surface:#fffdf5;--raised:#f5efdc;--hover:#eee8d5;--border:#ddd6c1;--border-strong:#c9c2ab;--inset:#073642;--text:#073642;--muted:#586e75;--faint:#93a1a1;--lime:#2aa198;--lime-ink:#fdf6e3;--lime-text:#1d7a73;--lime-soft:rgba(42,161,152,0.12);--lime-glow:0 0 6px rgba(42,161,152,0.4);--amber:#9a7400;--amber-soft:rgba(154,116,0,0.12);--red:#dc322f;--red-soft:rgba(220,50,47,0.12);--blue:#268bd2;--shadow:0 20px 50px -24px rgba(30,30,20,0.3)}"
+  }
+ },
  "responses": {
   "/api/activity-feed": {
    "items": [
     {
-     "at": 1797105159260,
+     "at": 1797107607542,
+     "who": "demo",
+     "text": "create import",
+     "type": "audit",
+     "serverId": null
+    },
+    {
+     "at": 1797107607541,
      "who": null,
      "text": "Factorio Megabase imported from /srv/games/factorio",
      "type": "server.imported",
-     "serverId": "factorio-megabase-36fq"
+     "serverId": "factorio-megabase-8dya"
     },
     {
-     "at": 1797105159260,
-     "who": "demo",
-     "text": "create import",
-     "type": "audit",
-     "serverId": null
-    },
-    {
-     "at": 1797105159259,
+     "at": 1797107607541,
      "who": null,
      "text": "Factorio Megabase created from Factorio",
      "type": "server.created",
-     "serverId": "factorio-megabase-36fq"
+     "serverId": "factorio-megabase-8dya"
     },
     {
-     "at": 1797105159256,
+     "at": 1797107607538,
      "who": null,
      "text": "CS2 Retakes imported from /srv/games/cs2",
      "type": "server.imported",
-     "serverId": "cs2-retakes-jduk"
+     "serverId": "cs2-retakes-1fgc"
     },
     {
-     "at": 1797105159256,
+     "at": 1797107607538,
      "who": "demo",
      "text": "create import",
      "type": "audit",
      "serverId": null
     },
     {
-     "at": 1797105159254,
+     "at": 1797107607537,
      "who": null,
      "text": "CS2 Retakes created from Counter-Strike 2",
      "type": "server.created",
-     "serverId": "cs2-retakes-jduk"
+     "serverId": "cs2-retakes-1fgc"
     },
     {
-     "at": 1797105159251,
-     "who": "demo",
-     "text": "create import",
-     "type": "audit",
-     "serverId": null
-    },
-    {
-     "at": 1797105159250,
+     "at": 1797107607534,
      "who": null,
      "text": "Rust Monthly imported from /srv/games/rust",
      "type": "server.imported",
-     "serverId": "rust-monthly-9knp"
+     "serverId": "rust-monthly-qxli"
     },
     {
-     "at": 1797105159249,
+     "at": 1797107607534,
+     "who": "demo",
+     "text": "create import",
+     "type": "audit",
+     "serverId": null
+    },
+    {
+     "at": 1797107607533,
      "who": null,
      "text": "Rust Monthly created from Rust",
      "type": "server.created",
-     "serverId": "rust-monthly-9knp"
+     "serverId": "rust-monthly-qxli"
     },
     {
-     "at": 1797105159245,
+     "at": 1797107607530,
      "who": null,
      "text": "Valheim: Ashlands imported from /srv/games/valheim",
      "type": "server.imported",
-     "serverId": "valheim-ashlands-vavk"
+     "serverId": "valheim-ashlands-nteq"
     },
     {
-     "at": 1797105159245,
+     "at": 1797107607530,
+     "who": "demo",
+     "text": "create import",
+     "type": "audit",
+     "serverId": null
+    },
+    {
+     "at": 1797107607529,
      "who": null,
      "text": "Valheim: Ashlands created from Valheim",
      "type": "server.created",
-     "serverId": "valheim-ashlands-vavk"
+     "serverId": "valheim-ashlands-nteq"
     },
     {
-     "at": 1797105159245,
+     "at": 1797107607526,
      "who": "demo",
      "text": "create import",
      "type": "audit",
      "serverId": null
     },
     {
-     "at": 1797105159238,
-     "who": "demo",
-     "text": "create import",
-     "type": "audit",
-     "serverId": null
-    },
-    {
-     "at": 1797105159237,
+     "at": 1797107607525,
      "who": null,
      "text": "Survival SMP imported from /srv/games/minecraft-paper",
      "type": "server.imported",
-     "serverId": "survival-smp-8vcu"
+     "serverId": "survival-smp-i5kl"
     },
     {
-     "at": 1797105159234,
+     "at": 1797107607523,
      "who": null,
      "text": "Survival SMP created from Minecraft: Paper",
      "type": "server.created",
-     "serverId": "survival-smp-8vcu"
+     "serverId": "survival-smp-i5kl"
     },
     {
-     "at": 1797105159126,
+     "at": 1797107607436,
      "who": "demo",
      "text": "create setup",
      "type": "audit",
      "serverId": null
     },
     {
-     "at": 1797105159123,
+     "at": 1797107607432,
      "who": null,
      "text": "First administrator demo created",
      "type": "user.created",
@@ -135,7 +187,7 @@
   "/api/audit": {
    "entries": [
     {
-     "at": 1797105159260,
+     "at": 1797107607542,
      "user": "demo",
      "ip": "127.0.0.1",
      "action": "create import",
@@ -149,7 +201,7 @@
      "status": 200
     },
     {
-     "at": 1797105159256,
+     "at": 1797107607538,
      "user": "demo",
      "ip": "127.0.0.1",
      "action": "create import",
@@ -163,7 +215,7 @@
      "status": 200
     },
     {
-     "at": 1797105159251,
+     "at": 1797107607534,
      "user": "demo",
      "ip": "127.0.0.1",
      "action": "create import",
@@ -177,7 +229,7 @@
      "status": 200
     },
     {
-     "at": 1797105159245,
+     "at": 1797107607530,
      "user": "demo",
      "ip": "127.0.0.1",
      "action": "create import",
@@ -191,7 +243,7 @@
      "status": 200
     },
     {
-     "at": 1797105159238,
+     "at": 1797107607526,
      "user": "demo",
      "ip": "127.0.0.1",
      "action": "create import",
@@ -205,7 +257,7 @@
      "status": 200
     },
     {
-     "at": 1797105159228,
+     "at": 1797107607518,
      "user": "demo",
      "ip": "127.0.0.1",
      "action": "auth login",
@@ -216,7 +268,7 @@
      "status": 200
     },
     {
-     "at": 1797105159126,
+     "at": 1797107607436,
      "user": "demo",
      "ip": "127.0.0.1",
      "action": "create setup",
@@ -233,7 +285,7 @@
   },
   "/api/auth/me": {
    "user": {
-    "id": "idlcgiwk7t",
+    "id": "lkhc4coujg",
     "username": "demo",
     "role": "admin",
     "servers": [],
@@ -253,8 +305,8 @@
      "templates"
     ],
     "serverPerms": {},
-    "createdAt": 1797105159123,
-    "lastLogin": 1797105159227,
+    "createdAt": 1797107607431,
+    "lastLogin": 1797107607516,
     "twoFactor": false,
     "passkeys": [],
     "quota": null,
@@ -269,35 +321,35 @@
    "appeals": [],
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "method": "list",
      "enabled": true,
      "applied": 0
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "method": null,
      "enabled": false,
      "applied": 0
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "method": "command",
      "enabled": true,
      "applied": 0
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "method": null,
      "enabled": false,
      "applied": 0
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "method": "command",
      "enabled": true,
@@ -312,7 +364,7 @@
   "/api/bridge": {
    "enabled": false,
    "publicUrl": "",
-   "port": 37149,
+   "port": 37283,
    "clientVersion": "1.0.0",
    "platforms": [
     {
@@ -344,8 +396,8 @@
      "action": "forced"
     }
    ],
-   "from": 1797018759368,
-   "to": 1800042759368
+   "from": 1797021207615,
+   "to": 1800045207615
   },
   "/api/calendar/forced-wipes": {
    "wipes": [
@@ -462,27 +514,27 @@
    ],
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "files": null
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "files": null
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "files": null
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "files": null
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "files": null
     }
@@ -492,88 +544,88 @@
   "/api/events": {
    "events": [
     {
-     "id": "1797105159260-5le3c",
+     "id": "1797107607541-rptj9",
      "type": "server.imported",
      "message": "Factorio Megabase imported from /srv/games/factorio",
-     "serverId": "factorio-megabase-36fq",
-     "at": 1797105159260
+     "serverId": "factorio-megabase-8dya",
+     "at": 1797107607541
     },
     {
-     "id": "1797105159259-c9x7q",
+     "id": "1797107607541-er0vx",
      "type": "server.created",
      "message": "Factorio Megabase created from Factorio",
-     "serverId": "factorio-megabase-36fq",
-     "at": 1797105159259
+     "serverId": "factorio-megabase-8dya",
+     "at": 1797107607541
     },
     {
-     "id": "1797105159256-n9lz9",
+     "id": "1797107607538-24s91",
      "type": "server.imported",
      "message": "CS2 Retakes imported from /srv/games/cs2",
-     "serverId": "cs2-retakes-jduk",
-     "at": 1797105159256
+     "serverId": "cs2-retakes-1fgc",
+     "at": 1797107607538
     },
     {
-     "id": "1797105159254-58xzm",
+     "id": "1797107607537-rsa76",
      "type": "server.created",
      "message": "CS2 Retakes created from Counter-Strike 2",
-     "serverId": "cs2-retakes-jduk",
-     "at": 1797105159254
+     "serverId": "cs2-retakes-1fgc",
+     "at": 1797107607537
     },
     {
-     "id": "1797105159250-07qn1",
+     "id": "1797107607534-79w52",
      "type": "server.imported",
      "message": "Rust Monthly imported from /srv/games/rust",
-     "serverId": "rust-monthly-9knp",
-     "at": 1797105159250
+     "serverId": "rust-monthly-qxli",
+     "at": 1797107607534
     },
     {
-     "id": "1797105159249-e2fmz",
+     "id": "1797107607533-r62px",
      "type": "server.created",
      "message": "Rust Monthly created from Rust",
-     "serverId": "rust-monthly-9knp",
-     "at": 1797105159249
+     "serverId": "rust-monthly-qxli",
+     "at": 1797107607533
     },
     {
-     "id": "1797105159245-ztwmc",
+     "id": "1797107607530-stard",
      "type": "server.imported",
      "message": "Valheim: Ashlands imported from /srv/games/valheim",
-     "serverId": "valheim-ashlands-vavk",
-     "at": 1797105159245
+     "serverId": "valheim-ashlands-nteq",
+     "at": 1797107607530
     },
     {
-     "id": "1797105159245-1d8cg",
+     "id": "1797107607529-ab5w9",
      "type": "server.created",
      "message": "Valheim: Ashlands created from Valheim",
-     "serverId": "valheim-ashlands-vavk",
-     "at": 1797105159245
+     "serverId": "valheim-ashlands-nteq",
+     "at": 1797107607529
     },
     {
-     "id": "1797105159237-pxb61",
+     "id": "1797107607525-4fj19",
      "type": "server.imported",
      "message": "Survival SMP imported from /srv/games/minecraft-paper",
-     "serverId": "survival-smp-8vcu",
-     "at": 1797105159237
+     "serverId": "survival-smp-i5kl",
+     "at": 1797107607525
     },
     {
-     "id": "1797105159234-t04d5",
+     "id": "1797107607523-ukaiu",
      "type": "server.created",
      "message": "Survival SMP created from Minecraft: Paper",
-     "serverId": "survival-smp-8vcu",
-     "at": 1797105159234
+     "serverId": "survival-smp-i5kl",
+     "at": 1797107607523
     },
     {
-     "id": "1797105159227-k036l",
+     "id": "1797107607517-lgp6x",
      "type": "user.login",
      "message": "demo signed in",
      "ip": "127.0.0.1",
-     "at": 1797105159227,
+     "at": 1797107607517,
      "location": "This machine"
     },
     {
-     "id": "1797105159123-yw0v4",
+     "id": "1797107607432-wcx27",
      "type": "user.created",
      "message": "First administrator demo created",
-     "at": 1797105159123
+     "at": 1797107607432
     }
    ]
   },
@@ -906,7 +958,7 @@
    "seenAddresses": [],
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "ports": [
       {
@@ -924,7 +976,7 @@
      ]
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "ports": [
       {
@@ -942,7 +994,7 @@
      ]
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "ports": [
       {
@@ -972,7 +1024,7 @@
      ]
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "ports": [
       {
@@ -990,7 +1042,7 @@
      ]
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "ports": [
       {
@@ -1033,7 +1085,7 @@
    },
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "ports": [
       {
@@ -1045,7 +1097,7 @@
      ]
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "ports": [
       {
@@ -1063,7 +1115,7 @@
      ]
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "ports": [
       {
@@ -1087,7 +1139,7 @@
      ]
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "ports": [
       {
@@ -1105,7 +1157,7 @@
      ]
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "ports": [
       {
@@ -1122,7 +1174,7 @@
    "found": []
   },
   "/api/infra/export": {
-   "yaml": "# GamePanel servers. Edit, then use Settings -> Servers as a file -> Preview, or `gamepanel apply <file>`.\n# Secret variables (passwords, tokens) are left out on purpose: set them in the panel.\n# Fields you leave out are not changed. Set prune: true to remove servers that are not listed.\nversion: 1\nprune: false\nservers:\n  - name: Survival SMP\n    id: survival-smp-8vcu\n    template: minecraft-paper\n    memory: 4096\n    cpuLimit: 0\n    maxPlayers: 20\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 25565\n      rcon: 25575\n    vars:\n      MC_VERSION: latest\n      MAX_PLAYERS: 20\n      MOTD: A GamePanel server\n      DIFFICULTY: normal\n      GAMEMODE: survival\n      JAVA_ARGS: \"-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200\"\n  - name: \"Valheim: Ashlands\"\n    id: valheim-ashlands-vavk\n    template: valheim\n    memory: 4096\n    cpuLimit: 0\n    maxPlayers: 20\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 2456\n      query: 2457\n    vars:\n      WORLD_NAME: Dedicated\n      PUBLIC: \"1\"\n      CROSSPLAY: \"\"\n      PRESET: normal\n      SAVE_INTERVAL: 1800\n      BACKUPS: 4\n      WORLD_MODIFIERS: \"\"\n  - name: Rust Monthly\n    id: rust-monthly-9knp\n    template: rust\n    memory: 8192\n    cpuLimit: 0\n    maxPlayers: 50\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 28015\n      rcon: 28016\n      query: 28017\n      app: 28082\n    vars:\n      SERVER_HOSTNAME: A GamePanel Rust server\n      MAX_PLAYERS: 50\n      WORLD_SIZE: 3500\n      WORLD_SEED: 1337\n      SERVER_DESCRIPTION: Powered by GamePanel\n      INSTALL_OXIDE: \"true\"\n      GATHER_RATE: \"1\"\n      INSTANT_CRAFT: \"false\"\n      GAME_MODE: vanilla\n      SERVER_PVE: \"false\"\n      DECAY_SCALE: 1\n      DAY_LENGTH: \"\"\n      NIGHT_LENGTH: \"\"\n      RADIATION: \"true\"\n      MAX_TEAM: 8\n      TEAM_SIZE: custom\n      TEAM_TAG: \"false\"\n      SAVE_INTERVAL: 300\n      HELI_EVENT: \"0\"\n      CARGO_EVENT: \"0\"\n      CHINOOK_EVENT: \"0\"\n      BRADLEY_ENABLED: \"true\"\n      BRADLEY_RESPAWN: \"60\"\n      SERVER_TAGS: \"\"\n      SERVER_URL: \"\"\n      HEADER_IMAGE: \"\"\n  - name: CS2 Retakes\n    id: cs2-retakes-jduk\n    template: cs2\n    memory: 4096\n    cpuLimit: 0\n    maxPlayers: 12\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 27015\n      tv: 27020\n    vars:\n      MAP: de_dust2\n      GAME_MODE: \"1\"\n      GAME_TYPE: \"0\"\n      MAPGROUP: mg_active\n      MAX_PLAYERS: 12\n      FRIENDLY_FIRE: \"\"\n      ROUND_TIME: 0\n      FREEZE_TIME: 0\n      START_MONEY: 0\n      MAX_ROUNDS: 0\n      AUTO_TEAM_BALANCE: \"\"\n      ALLTALK: \"\"\n      BOT_QUOTA: 0\n  - name: Factorio Megabase\n    id: factorio-megabase-36fq\n    template: factorio\n    memory: 2048\n    cpuLimit: 0\n    maxPlayers: 10\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 34197\n    vars:\n      FACTORIO_CHANNEL: stable\n      SAVE_NAME: gamepanel\n      MAX_PLAYERS: 10\n      AUTOSAVE_INTERVAL: 10\n      AUTOSAVE_SLOTS: 5\n      AFK_KICK: 0\n      AUTO_PAUSE: \"true\"\n      ALLOW_COMMANDS: admins-only\n      ONLY_ADMINS_PAUSE: \"true\"\n"
+   "yaml": "# GamePanel servers. Edit, then use Settings -> Servers as a file -> Preview, or `gamepanel apply <file>`.\n# Secret variables (passwords, tokens) are left out on purpose: set them in the panel.\n# Fields you leave out are not changed. Set prune: true to remove servers that are not listed.\nversion: 1\nprune: false\nservers:\n  - name: Survival SMP\n    id: survival-smp-i5kl\n    template: minecraft-paper\n    memory: 4096\n    cpuLimit: 0\n    maxPlayers: 20\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 25565\n      rcon: 25575\n    vars:\n      MC_VERSION: latest\n      MAX_PLAYERS: 20\n      MOTD: A GamePanel server\n      DIFFICULTY: normal\n      GAMEMODE: survival\n      JAVA_ARGS: \"-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200\"\n  - name: \"Valheim: Ashlands\"\n    id: valheim-ashlands-nteq\n    template: valheim\n    memory: 4096\n    cpuLimit: 0\n    maxPlayers: 20\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 2456\n      query: 2457\n    vars:\n      WORLD_NAME: Dedicated\n      PUBLIC: \"1\"\n      CROSSPLAY: \"\"\n      PRESET: normal\n      SAVE_INTERVAL: 1800\n      BACKUPS: 4\n      WORLD_MODIFIERS: \"\"\n  - name: Rust Monthly\n    id: rust-monthly-qxli\n    template: rust\n    memory: 8192\n    cpuLimit: 0\n    maxPlayers: 50\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 28015\n      rcon: 28016\n      query: 28017\n      app: 28082\n    vars:\n      SERVER_HOSTNAME: A GamePanel Rust server\n      MAX_PLAYERS: 50\n      WORLD_SIZE: 3500\n      WORLD_SEED: 1337\n      SERVER_DESCRIPTION: Powered by GamePanel\n      INSTALL_OXIDE: \"true\"\n      GATHER_RATE: \"1\"\n      INSTANT_CRAFT: \"false\"\n      GAME_MODE: vanilla\n      SERVER_PVE: \"false\"\n      DECAY_SCALE: 1\n      DAY_LENGTH: \"\"\n      NIGHT_LENGTH: \"\"\n      RADIATION: \"true\"\n      MAX_TEAM: 8\n      TEAM_SIZE: custom\n      TEAM_TAG: \"false\"\n      SAVE_INTERVAL: 300\n      HELI_EVENT: \"0\"\n      CARGO_EVENT: \"0\"\n      CHINOOK_EVENT: \"0\"\n      BRADLEY_ENABLED: \"true\"\n      BRADLEY_RESPAWN: \"60\"\n      SERVER_TAGS: \"\"\n      SERVER_URL: \"\"\n      HEADER_IMAGE: \"\"\n  - name: CS2 Retakes\n    id: cs2-retakes-1fgc\n    template: cs2\n    memory: 4096\n    cpuLimit: 0\n    maxPlayers: 12\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 27015\n      tv: 27020\n    vars:\n      MAP: de_dust2\n      GAME_MODE: \"1\"\n      GAME_TYPE: \"0\"\n      MAPGROUP: mg_active\n      MAX_PLAYERS: 12\n      FRIENDLY_FIRE: \"\"\n      ROUND_TIME: 0\n      FREEZE_TIME: 0\n      START_MONEY: 0\n      MAX_ROUNDS: 0\n      AUTO_TEAM_BALANCE: \"\"\n      ALLTALK: \"\"\n      BOT_QUOTA: 0\n  - name: Factorio Megabase\n    id: factorio-megabase-8dya\n    template: factorio\n    memory: 2048\n    cpuLimit: 0\n    maxPlayers: 10\n    backupRetention: 10\n    autoStart: false\n    autoRestart: true\n    updateOnStart: false\n    ports:\n      game: 34197\n    vars:\n      FACTORIO_CHANNEL: stable\n      SAVE_NAME: gamepanel\n      MAX_PLAYERS: 10\n      AUTOSAVE_INTERVAL: 10\n      AUTOSAVE_SLOTS: 5\n      AFK_KICK: 0\n      AUTO_PAUSE: \"true\"\n      ALLOW_COMMANDS: admins-only\n      ONLY_ADMINS_PAUSE: \"true\"\n"
   },
   "/api/join-protection": {
    "mode": "off",
@@ -1217,19 +1269,19 @@
     "servers"
    ]
   },
-  "/api/move/survival-smp-8vcu": {
+  "/api/move/survival-smp-i5kl": {
    "state": "idle"
   },
-  "/api/move/valheim-ashlands-vavk": {
+  "/api/move/valheim-ashlands-nteq": {
    "state": "idle"
   },
-  "/api/move/rust-monthly-9knp": {
+  "/api/move/rust-monthly-qxli": {
    "state": "idle"
   },
-  "/api/move/cs2-retakes-jduk": {
+  "/api/move/cs2-retakes-1fgc": {
    "state": "idle"
   },
-  "/api/move/factorio-megabase-36fq": {
+  "/api/move/factorio-megabase-8dya": {
    "state": "idle"
   },
   "/api/networks": {
@@ -1237,7 +1289,7 @@
    "proxies": [],
    "backends": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "templateId": "minecraft-paper"
     }
@@ -1262,122 +1314,122 @@
   "/api/notifications": {
    "notifications": [
     {
-     "id": "1797105159260-5le3c",
+     "id": "1797107607541-rptj9",
      "type": "server.imported",
      "title": null,
      "message": "Factorio Megabase imported from /srv/games/factorio",
-     "serverId": "factorio-megabase-36fq",
-     "at": 1797105159260,
+     "serverId": "factorio-megabase-8dya",
+     "at": 1797107607541,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159259-c9x7q",
+     "id": "1797107607541-er0vx",
      "type": "server.created",
      "title": null,
      "message": "Factorio Megabase created from Factorio",
-     "serverId": "factorio-megabase-36fq",
-     "at": 1797105159259,
+     "serverId": "factorio-megabase-8dya",
+     "at": 1797107607541,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159256-n9lz9",
+     "id": "1797107607538-24s91",
      "type": "server.imported",
      "title": null,
      "message": "CS2 Retakes imported from /srv/games/cs2",
-     "serverId": "cs2-retakes-jduk",
-     "at": 1797105159256,
+     "serverId": "cs2-retakes-1fgc",
+     "at": 1797107607538,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159254-58xzm",
+     "id": "1797107607537-rsa76",
      "type": "server.created",
      "title": null,
      "message": "CS2 Retakes created from Counter-Strike 2",
-     "serverId": "cs2-retakes-jduk",
-     "at": 1797105159254,
+     "serverId": "cs2-retakes-1fgc",
+     "at": 1797107607537,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159250-07qn1",
+     "id": "1797107607534-79w52",
      "type": "server.imported",
      "title": null,
      "message": "Rust Monthly imported from /srv/games/rust",
-     "serverId": "rust-monthly-9knp",
-     "at": 1797105159250,
+     "serverId": "rust-monthly-qxli",
+     "at": 1797107607534,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159249-e2fmz",
+     "id": "1797107607533-r62px",
      "type": "server.created",
      "title": null,
      "message": "Rust Monthly created from Rust",
-     "serverId": "rust-monthly-9knp",
-     "at": 1797105159249,
+     "serverId": "rust-monthly-qxli",
+     "at": 1797107607533,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159245-ztwmc",
+     "id": "1797107607530-stard",
      "type": "server.imported",
      "title": null,
      "message": "Valheim: Ashlands imported from /srv/games/valheim",
-     "serverId": "valheim-ashlands-vavk",
-     "at": 1797105159245,
+     "serverId": "valheim-ashlands-nteq",
+     "at": 1797107607530,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159245-1d8cg",
+     "id": "1797107607529-ab5w9",
      "type": "server.created",
      "title": null,
      "message": "Valheim: Ashlands created from Valheim",
-     "serverId": "valheim-ashlands-vavk",
-     "at": 1797105159245,
+     "serverId": "valheim-ashlands-nteq",
+     "at": 1797107607529,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159237-pxb61",
+     "id": "1797107607525-4fj19",
      "type": "server.imported",
      "title": null,
      "message": "Survival SMP imported from /srv/games/minecraft-paper",
-     "serverId": "survival-smp-8vcu",
-     "at": 1797105159237,
+     "serverId": "survival-smp-i5kl",
+     "at": 1797107607525,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159234-t04d5",
+     "id": "1797107607523-ukaiu",
      "type": "server.created",
      "title": null,
      "message": "Survival SMP created from Minecraft: Paper",
-     "serverId": "survival-smp-8vcu",
-     "at": 1797105159234,
+     "serverId": "survival-smp-i5kl",
+     "at": 1797107607523,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159227-k036l",
+     "id": "1797107607517-lgp6x",
      "type": "user.login",
      "title": "Sign-in",
      "message": "demo signed in",
      "serverId": null,
-     "at": 1797105159227,
+     "at": 1797107607517,
      "level": "info",
      "loud": false
     },
     {
-     "id": "1797105159123-yw0v4",
+     "id": "1797107607432-wcx27",
      "type": "user.created",
      "title": null,
      "message": "First administrator demo created",
      "serverId": null,
-     "at": 1797105159123,
+     "at": 1797107607432,
      "level": "info",
      "loud": false
     }
@@ -1428,23 +1480,23 @@
    ],
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP"
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands"
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly"
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes"
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase"
     }
    ],
@@ -1591,9 +1643,9 @@
   "/api/ops/pressure": {
    "level": "ok",
    "why": [],
-   "total": 16868581376,
-   "available": 16385470464,
-   "availablePct": 97.1360311739827,
+   "total": 16868585472,
+   "available": 16456519680,
+   "availablePct": 97.55720008246107,
    "swapTotal": 0,
    "swapUsed": 0,
    "swapPct": 0,
@@ -1612,25 +1664,25 @@
    "origin": "http://127.0.0.1:8080",
    "script": "// GamePanel widget for Scriptable. Put the widget link's token in TOKEN.\nconst TOKEN = args.widgetParameter || \"PASTE_TOKEN_HERE\";\nconst data = await new Request(\"http://127.0.0.1:8080/api/public/widget/\" + TOKEN).loadJSON();\nconst w = new ListWidget();\nw.backgroundColor = new Color(\"#111210\");\nconst title = w.addText(data.name.toUpperCase());\ntitle.font = Font.boldSystemFont(11);\ntitle.textColor = new Color(\"#c6f432\");\nw.addSpacer(6);\nfor (const s of data.servers.slice(0, 5)) {\n  const row = w.addText((s.status === \"online\" ? \"● \" : \"○ \") + s.name + \"  \" + (s.status === \"online\" ? s.players + (s.maxPlayers ? \"/\" + s.maxPlayers : \"\") : s.status));\n  row.font = Font.systemFont(13);\n  row.textColor = s.status === \"online\" ? Color.white() : Color.gray();\n}\nw.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000);\nif (config.runsInWidget) Script.setWidget(w); else await w.presentSmall();\nScript.complete();\n"
   },
-  "/api/options/survival-smp-8vcu": {
+  "/api/options/survival-smp-i5kl": {
    "options": [],
-   "error": "Unknown option source: survival-smp-8vcu"
+   "error": "Unknown option source: survival-smp-i5kl"
   },
-  "/api/options/valheim-ashlands-vavk": {
+  "/api/options/valheim-ashlands-nteq": {
    "options": [],
-   "error": "Unknown option source: valheim-ashlands-vavk"
+   "error": "Unknown option source: valheim-ashlands-nteq"
   },
-  "/api/options/rust-monthly-9knp": {
+  "/api/options/rust-monthly-qxli": {
    "options": [],
-   "error": "Unknown option source: rust-monthly-9knp"
+   "error": "Unknown option source: rust-monthly-qxli"
   },
-  "/api/options/cs2-retakes-jduk": {
+  "/api/options/cs2-retakes-1fgc": {
    "options": [],
-   "error": "Unknown option source: cs2-retakes-jduk"
+   "error": "Unknown option source: cs2-retakes-1fgc"
   },
-  "/api/options/factorio-megabase-36fq": {
+  "/api/options/factorio-megabase-8dya": {
    "options": [],
-   "error": "Unknown option source: factorio-megabase-36fq"
+   "error": "Unknown option source: factorio-megabase-8dya"
   },
   "/api/player-insights/alts": {
    "clusters": [],
@@ -1645,28 +1697,28 @@
     "tell": true
    }
   },
-  "/api/player-records/survival-smp-8vcu": {
-   "name": "survival-smp-8vcu",
+  "/api/player-records/survival-smp-i5kl": {
+   "name": "survival-smp-i5kl",
    "points": 0,
    "records": []
   },
-  "/api/player-records/valheim-ashlands-vavk": {
-   "name": "valheim-ashlands-vavk",
+  "/api/player-records/valheim-ashlands-nteq": {
+   "name": "valheim-ashlands-nteq",
    "points": 0,
    "records": []
   },
-  "/api/player-records/rust-monthly-9knp": {
-   "name": "rust-monthly-9knp",
+  "/api/player-records/rust-monthly-qxli": {
+   "name": "rust-monthly-qxli",
    "points": 0,
    "records": []
   },
-  "/api/player-records/cs2-retakes-jduk": {
-   "name": "cs2-retakes-jduk",
+  "/api/player-records/cs2-retakes-1fgc": {
+   "name": "cs2-retakes-1fgc",
    "points": 0,
    "records": []
   },
-  "/api/player-records/factorio-megabase-36fq": {
-   "name": "factorio-megabase-36fq",
+  "/api/player-records/factorio-megabase-8dya": {
+   "name": "factorio-megabase-8dya",
    "points": 0,
    "records": []
   },
@@ -1724,23 +1776,23 @@
    "auto": false,
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP"
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands"
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly"
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes"
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase"
     }
    ]
@@ -1750,27 +1802,27 @@
    "results": [],
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "backups": 0
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "backups": 0
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "backups": 0
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "backups": 0
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "backups": 0
     }
@@ -1790,7 +1842,7 @@
    },
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "enabled": false,
      "ports": [
@@ -1798,7 +1850,7 @@
      ]
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "enabled": false,
      "ports": [
@@ -1807,7 +1859,7 @@
      ]
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "enabled": false,
      "ports": [
@@ -1817,7 +1869,7 @@
      ]
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "enabled": false,
      "ports": [
@@ -1826,7 +1878,7 @@
      ]
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "enabled": false,
      "ports": [
@@ -1839,7 +1891,7 @@
   "/api/servers": {
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "templateId": "minecraft-paper",
      "platform": "linux",
@@ -1867,16 +1919,16 @@
      "startCommand": null,
      "backupRetention": 10,
      "schedules": [],
-     "createdAt": 1797105159234,
+     "createdAt": 1797107607522,
      "createdBy": "demo",
-     "installedAt": 1797105159236,
+     "installedAt": 1797107607525,
      "crashCount": 0,
      "lastExit": null,
      "notes": "",
      "imported": {
       "from": "/srv/games/minecraft-paper",
       "inPlace": true,
-      "at": 1797105159236
+      "at": 1797107607524
      },
      "secretVars": {},
      "status": "offline",
@@ -1934,7 +1986,7 @@
      "diagnosis": null
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "templateId": "valheim",
      "platform": "linux",
@@ -1963,16 +2015,16 @@
      "startCommand": null,
      "backupRetention": 10,
      "schedules": [],
-     "createdAt": 1797105159245,
+     "createdAt": 1797107607529,
      "createdBy": "demo",
-     "installedAt": 1797105159245,
+     "installedAt": 1797107607529,
      "crashCount": 0,
      "lastExit": null,
      "notes": "",
      "imported": {
       "from": "/srv/games/valheim",
       "inPlace": true,
-      "at": 1797105159245
+      "at": 1797107607529
      },
      "secretVars": {},
      "status": "offline",
@@ -2019,7 +2071,7 @@
      "diagnosis": null
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "templateId": "rust",
      "platform": "linux",
@@ -2069,16 +2121,16 @@
      "startCommand": null,
      "backupRetention": 10,
      "schedules": [],
-     "createdAt": 1797105159249,
+     "createdAt": 1797107607533,
      "createdBy": "demo",
-     "installedAt": 1797105159250,
+     "installedAt": 1797107607534,
      "crashCount": 0,
      "lastExit": null,
      "notes": "",
      "imported": {
       "from": "/srv/games/rust",
       "inPlace": true,
-      "at": 1797105159250
+      "at": 1797107607534
      },
      "secretVars": {},
      "status": "offline",
@@ -2128,7 +2180,7 @@
      "diagnosis": null
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "templateId": "cs2",
      "platform": "linux",
@@ -2165,16 +2217,16 @@
      "startCommand": null,
      "backupRetention": 10,
      "schedules": [],
-     "createdAt": 1797105159254,
+     "createdAt": 1797107607537,
      "createdBy": "demo",
-     "installedAt": 1797105159255,
+     "installedAt": 1797107607537,
      "crashCount": 0,
      "lastExit": null,
      "notes": "",
      "imported": {
       "from": "/srv/games/cs2",
       "inPlace": true,
-      "at": 1797105159255
+      "at": 1797107607537
      },
      "secretVars": {},
      "status": "offline",
@@ -2221,7 +2273,7 @@
      "diagnosis": null
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "templateId": "factorio",
      "platform": "linux",
@@ -2251,16 +2303,16 @@
      "startCommand": null,
      "backupRetention": 10,
      "schedules": [],
-     "createdAt": 1797105159259,
+     "createdAt": 1797107607541,
      "createdBy": "demo",
-     "installedAt": 1797105159260,
+     "installedAt": 1797107607541,
      "crashCount": 0,
      "lastExit": null,
      "notes": "",
      "imported": {
       "from": "/srv/games/factorio",
       "inPlace": true,
-      "at": 1797105159260
+      "at": 1797107607541
      },
      "secretVars": {},
      "status": "offline",
@@ -2312,9 +2364,9 @@
     }
    ]
   },
-  "/api/servers/survival-smp-8vcu": {
+  "/api/servers/survival-smp-i5kl": {
    "server": {
-    "id": "survival-smp-8vcu",
+    "id": "survival-smp-i5kl",
     "name": "Survival SMP",
     "templateId": "minecraft-paper",
     "platform": "linux",
@@ -2342,16 +2394,16 @@
     "startCommand": null,
     "backupRetention": 10,
     "schedules": [],
-    "createdAt": 1797105159234,
+    "createdAt": 1797107607522,
     "createdBy": "demo",
-    "installedAt": 1797105159236,
+    "installedAt": 1797107607525,
     "crashCount": 0,
     "lastExit": null,
     "notes": "",
     "imported": {
      "from": "/srv/games/minecraft-paper",
      "inPlace": true,
-     "at": 1797105159236
+     "at": 1797107607524
     },
     "secretVars": {},
     "status": "offline",
@@ -2555,9 +2607,9 @@
     "platform": "linux"
    }
   },
-  "/api/servers/valheim-ashlands-vavk": {
+  "/api/servers/valheim-ashlands-nteq": {
    "server": {
-    "id": "valheim-ashlands-vavk",
+    "id": "valheim-ashlands-nteq",
     "name": "Valheim: Ashlands",
     "templateId": "valheim",
     "platform": "linux",
@@ -2586,16 +2638,16 @@
     "startCommand": null,
     "backupRetention": 10,
     "schedules": [],
-    "createdAt": 1797105159245,
+    "createdAt": 1797107607529,
     "createdBy": "demo",
-    "installedAt": 1797105159245,
+    "installedAt": 1797107607529,
     "crashCount": 0,
     "lastExit": null,
     "notes": "",
     "imported": {
      "from": "/srv/games/valheim",
      "inPlace": true,
-     "at": 1797105159245
+     "at": 1797107607529
     },
     "secretVars": {},
     "status": "offline",
@@ -2793,9 +2845,9 @@
     "platform": "linux"
    }
   },
-  "/api/servers/rust-monthly-9knp": {
+  "/api/servers/rust-monthly-qxli": {
    "server": {
-    "id": "rust-monthly-9knp",
+    "id": "rust-monthly-qxli",
     "name": "Rust Monthly",
     "templateId": "rust",
     "platform": "linux",
@@ -2845,16 +2897,16 @@
     "startCommand": null,
     "backupRetention": 10,
     "schedules": [],
-    "createdAt": 1797105159249,
+    "createdAt": 1797107607533,
     "createdBy": "demo",
-    "installedAt": 1797105159250,
+    "installedAt": 1797107607534,
     "crashCount": 0,
     "lastExit": null,
     "notes": "",
     "imported": {
      "from": "/srv/games/rust",
      "inPlace": true,
-     "at": 1797105159250
+     "at": 1797107607534
     },
     "secretVars": {},
     "status": "offline",
@@ -3593,9 +3645,9 @@
     "platform": "linux"
    }
   },
-  "/api/servers/cs2-retakes-jduk": {
+  "/api/servers/cs2-retakes-1fgc": {
    "server": {
-    "id": "cs2-retakes-jduk",
+    "id": "cs2-retakes-1fgc",
     "name": "CS2 Retakes",
     "templateId": "cs2",
     "platform": "linux",
@@ -3632,16 +3684,16 @@
     "startCommand": null,
     "backupRetention": 10,
     "schedules": [],
-    "createdAt": 1797105159254,
+    "createdAt": 1797107607537,
     "createdBy": "demo",
-    "installedAt": 1797105159255,
+    "installedAt": 1797107607537,
     "crashCount": 0,
     "lastExit": null,
     "notes": "",
     "imported": {
      "from": "/srv/games/cs2",
      "inPlace": true,
-     "at": 1797105159255
+     "at": 1797107607537
     },
     "secretVars": {},
     "status": "offline",
@@ -3942,9 +3994,9 @@
     "platform": "linux"
    }
   },
-  "/api/servers/factorio-megabase-36fq": {
+  "/api/servers/factorio-megabase-8dya": {
    "server": {
-    "id": "factorio-megabase-36fq",
+    "id": "factorio-megabase-8dya",
     "name": "Factorio Megabase",
     "templateId": "factorio",
     "platform": "linux",
@@ -3974,16 +4026,16 @@
     "startCommand": null,
     "backupRetention": 10,
     "schedules": [],
-    "createdAt": 1797105159259,
+    "createdAt": 1797107607541,
     "createdBy": "demo",
-    "installedAt": 1797105159260,
+    "installedAt": 1797107607541,
     "crashCount": 0,
     "lastExit": null,
     "notes": "",
     "imported": {
      "from": "/srv/games/factorio",
      "inPlace": true,
-     "at": 1797105159260
+     "at": 1797107607541
     },
     "secretVars": {},
     "status": "offline",
@@ -4197,10 +4249,10 @@
     "platform": "linux"
    }
   },
-  "/api/servers/survival-smp-8vcu/access": {
+  "/api/servers/survival-smp-i5kl/access": {
    "users": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "role": "admin",
      "access": true,
@@ -4319,10 +4371,10 @@
     }
    ]
   },
-  "/api/servers/valheim-ashlands-vavk/access": {
+  "/api/servers/valheim-ashlands-nteq/access": {
    "users": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "role": "admin",
      "access": true,
@@ -4441,10 +4493,10 @@
     }
    ]
   },
-  "/api/servers/rust-monthly-9knp/access": {
+  "/api/servers/rust-monthly-qxli/access": {
    "users": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "role": "admin",
      "access": true,
@@ -4563,10 +4615,10 @@
     }
    ]
   },
-  "/api/servers/cs2-retakes-jduk/access": {
+  "/api/servers/cs2-retakes-1fgc/access": {
    "users": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "role": "admin",
      "access": true,
@@ -4685,10 +4737,10 @@
     }
    ]
   },
-  "/api/servers/factorio-megabase-36fq/access": {
+  "/api/servers/factorio-megabase-8dya/access": {
    "users": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "role": "admin",
      "access": true,
@@ -4807,7 +4859,7 @@
     }
    ]
   },
-  "/api/servers/survival-smp-8vcu/access-grants": {
+  "/api/servers/survival-smp-i5kl/access-grants": {
    "grants": [],
    "roles": [
     {
@@ -4881,9 +4933,9 @@
      "modified": false
     }
    ],
-   "now": 1797105159687
+   "now": 1797107607785
   },
-  "/api/servers/valheim-ashlands-vavk/access-grants": {
+  "/api/servers/valheim-ashlands-nteq/access-grants": {
    "grants": [],
    "roles": [
     {
@@ -4957,9 +5009,9 @@
      "modified": false
     }
    ],
-   "now": 1797105159688
+   "now": 1797107607786
   },
-  "/api/servers/rust-monthly-9knp/access-grants": {
+  "/api/servers/rust-monthly-qxli/access-grants": {
    "grants": [],
    "roles": [
     {
@@ -5033,9 +5085,9 @@
      "modified": false
     }
    ],
-   "now": 1797105159690
+   "now": 1797107607787
   },
-  "/api/servers/cs2-retakes-jduk/access-grants": {
+  "/api/servers/cs2-retakes-1fgc/access-grants": {
    "grants": [],
    "roles": [
     {
@@ -5109,9 +5161,9 @@
      "modified": false
     }
    ],
-   "now": 1797105159691
+   "now": 1797107607788
   },
-  "/api/servers/factorio-megabase-36fq/access-grants": {
+  "/api/servers/factorio-megabase-8dya/access-grants": {
    "grants": [],
    "roles": [
     {
@@ -5185,29 +5237,29 @@
      "modified": false
     }
    ],
-   "now": 1797105159692
+   "now": 1797107607789
   },
-  "/api/servers/survival-smp-8vcu/activity": {
+  "/api/servers/survival-smp-i5kl/activity": {
    "entries": [],
    "more": false
   },
-  "/api/servers/valheim-ashlands-vavk/activity": {
+  "/api/servers/valheim-ashlands-nteq/activity": {
    "entries": [],
    "more": false
   },
-  "/api/servers/rust-monthly-9knp/activity": {
+  "/api/servers/rust-monthly-qxli/activity": {
    "entries": [],
    "more": false
   },
-  "/api/servers/cs2-retakes-jduk/activity": {
+  "/api/servers/cs2-retakes-1fgc/activity": {
    "entries": [],
    "more": false
   },
-  "/api/servers/factorio-megabase-36fq/activity": {
+  "/api/servers/factorio-megabase-8dya/activity": {
    "entries": [],
    "more": false
   },
-  "/api/servers/survival-smp-8vcu/advice": {
+  "/api/servers/survival-smp-i5kl/advice": {
    "advice": [
     {
      "id": "java-aikar",
@@ -5247,7 +5299,7 @@
     "need": 2560
    }
   },
-  "/api/servers/valheim-ashlands-vavk/advice": {
+  "/api/servers/valheim-ashlands-nteq/advice": {
    "advice": [
     {
      "id": "ok",
@@ -5281,7 +5333,7 @@
     "need": null
    }
   },
-  "/api/servers/rust-monthly-9knp/advice": {
+  "/api/servers/rust-monthly-qxli/advice": {
    "advice": [
     {
      "id": "ok",
@@ -5315,7 +5367,7 @@
     "need": null
    }
   },
-  "/api/servers/cs2-retakes-jduk/advice": {
+  "/api/servers/cs2-retakes-1fgc/advice": {
    "advice": [
     {
      "id": "ok",
@@ -5349,7 +5401,7 @@
     "need": null
    }
   },
-  "/api/servers/factorio-megabase-36fq/advice": {
+  "/api/servers/factorio-megabase-8dya/advice": {
    "advice": [
     {
      "id": "ok",
@@ -5383,7 +5435,7 @@
     "need": null
    }
   },
-  "/api/servers/survival-smp-8vcu/backups": {
+  "/api/servers/survival-smp-i5kl/backups": {
    "backups": [],
    "retention": 10,
    "autoCheck": false,
@@ -5392,7 +5444,7 @@
    "vault": null,
    "passphraseSet": false
   },
-  "/api/servers/valheim-ashlands-vavk/backups": {
+  "/api/servers/valheim-ashlands-nteq/backups": {
    "backups": [],
    "retention": 10,
    "autoCheck": false,
@@ -5401,7 +5453,7 @@
    "vault": null,
    "passphraseSet": false
   },
-  "/api/servers/rust-monthly-9knp/backups": {
+  "/api/servers/rust-monthly-qxli/backups": {
    "backups": [],
    "retention": 10,
    "autoCheck": false,
@@ -5410,7 +5462,7 @@
    "vault": null,
    "passphraseSet": false
   },
-  "/api/servers/cs2-retakes-jduk/backups": {
+  "/api/servers/cs2-retakes-1fgc/backups": {
    "backups": [],
    "retention": 10,
    "autoCheck": false,
@@ -5419,7 +5471,7 @@
    "vault": null,
    "passphraseSet": false
   },
-  "/api/servers/factorio-megabase-36fq/backups": {
+  "/api/servers/factorio-megabase-8dya/backups": {
    "backups": [],
    "retention": 10,
    "autoCheck": false,
@@ -5428,7 +5480,7 @@
    "vault": null,
    "passphraseSet": false
   },
-  "/api/servers/survival-smp-8vcu/commands": {
+  "/api/servers/survival-smp-i5kl/commands": {
    "quick": [
     {
      "id": "say",
@@ -5639,13 +5691,13 @@
    "macros": [],
    "canSay": true
   },
-  "/api/servers/valheim-ashlands-vavk/commands": {
+  "/api/servers/valheim-ashlands-nteq/commands": {
    "quick": [],
    "suggest": [],
    "macros": [],
    "canSay": false
   },
-  "/api/servers/rust-monthly-9knp/commands": {
+  "/api/servers/rust-monthly-qxli/commands": {
    "quick": [
     {
      "id": "say",
@@ -5774,7 +5826,7 @@
    "macros": [],
    "canSay": true
   },
-  "/api/servers/cs2-retakes-jduk/commands": {
+  "/api/servers/cs2-retakes-1fgc/commands": {
    "quick": [
     {
      "id": "say",
@@ -5858,7 +5910,7 @@
    "macros": [],
    "canSay": true
   },
-  "/api/servers/factorio-megabase-36fq/commands": {
+  "/api/servers/factorio-megabase-8dya/commands": {
    "quick": [
     {
      "id": "say",
@@ -5928,140 +5980,140 @@
    "macros": [],
    "canSay": true
   },
-  "/api/servers/survival-smp-8vcu/config-history": {
+  "/api/servers/survival-smp-i5kl/config-history": {
    "files": [],
    "settings": false
   },
-  "/api/servers/valheim-ashlands-vavk/config-history": {
+  "/api/servers/valheim-ashlands-nteq/config-history": {
    "files": [],
    "settings": false
   },
-  "/api/servers/rust-monthly-9knp/config-history": {
+  "/api/servers/rust-monthly-qxli/config-history": {
    "files": [],
    "settings": false
   },
-  "/api/servers/cs2-retakes-jduk/config-history": {
+  "/api/servers/cs2-retakes-1fgc/config-history": {
    "files": [],
    "settings": false
   },
-  "/api/servers/factorio-megabase-36fq/config-history": {
+  "/api/servers/factorio-megabase-8dya/config-history": {
    "files": [],
    "settings": false
   },
-  "/api/servers/survival-smp-8vcu/config-history/versions": {
+  "/api/servers/survival-smp-i5kl/config-history/versions": {
    "path": "",
    "versions": []
   },
-  "/api/servers/valheim-ashlands-vavk/config-history/versions": {
+  "/api/servers/valheim-ashlands-nteq/config-history/versions": {
    "path": "",
    "versions": []
   },
-  "/api/servers/rust-monthly-9knp/config-history/versions": {
+  "/api/servers/rust-monthly-qxli/config-history/versions": {
    "path": "",
    "versions": []
   },
-  "/api/servers/cs2-retakes-jduk/config-history/versions": {
+  "/api/servers/cs2-retakes-1fgc/config-history/versions": {
    "path": "",
    "versions": []
   },
-  "/api/servers/factorio-megabase-36fq/config-history/versions": {
+  "/api/servers/factorio-megabase-8dya/config-history/versions": {
    "path": "",
    "versions": []
   },
-  "/api/servers/survival-smp-8vcu/configs": {
+  "/api/servers/survival-smp-i5kl/configs": {
    "files": []
   },
-  "/api/servers/valheim-ashlands-vavk/configs": {
+  "/api/servers/valheim-ashlands-nteq/configs": {
    "files": []
   },
-  "/api/servers/rust-monthly-9knp/configs": {
+  "/api/servers/rust-monthly-qxli/configs": {
    "files": []
   },
-  "/api/servers/cs2-retakes-jduk/configs": {
+  "/api/servers/cs2-retakes-1fgc/configs": {
    "files": []
   },
-  "/api/servers/factorio-megabase-36fq/configs": {
+  "/api/servers/factorio-megabase-8dya/configs": {
    "files": []
   },
-  "/api/servers/survival-smp-8vcu/console": {
+  "/api/servers/survival-smp-i5kl/console": {
    "lines": [
     {
      "seq": 1,
-     "at": 1797105159237,
+     "at": 1797107607525,
      "stream": "system",
      "line": "Imported from /srv/games/minecraft-paper (files stay where they are). Starting it the Minecraft: Paper way; set a start command in Settings if it launches differently."
     }
    ]
   },
-  "/api/servers/valheim-ashlands-vavk/console": {
+  "/api/servers/valheim-ashlands-nteq/console": {
    "lines": [
     {
      "seq": 1,
-     "at": 1797105159245,
+     "at": 1797107607530,
      "stream": "system",
      "line": "Imported from /srv/games/valheim (files stay where they are). Starting it the Valheim way; set a start command in Settings if it launches differently."
     }
    ]
   },
-  "/api/servers/rust-monthly-9knp/console": {
+  "/api/servers/rust-monthly-qxli/console": {
    "lines": [
     {
      "seq": 1,
-     "at": 1797105159250,
+     "at": 1797107607534,
      "stream": "system",
      "line": "Imported from /srv/games/rust (files stay where they are). Starting it the Rust way; set a start command in Settings if it launches differently."
     }
    ]
   },
-  "/api/servers/cs2-retakes-jduk/console": {
+  "/api/servers/cs2-retakes-1fgc/console": {
    "lines": [
     {
      "seq": 1,
-     "at": 1797105159256,
+     "at": 1797107607538,
      "stream": "system",
      "line": "Imported from /srv/games/cs2 (files stay where they are). Starting it the Counter-Strike 2 way; set a start command in Settings if it launches differently."
     }
    ]
   },
-  "/api/servers/factorio-megabase-36fq/console": {
+  "/api/servers/factorio-megabase-8dya/console": {
    "lines": [
     {
      "seq": 1,
-     "at": 1797105159260,
+     "at": 1797107607541,
      "stream": "system",
      "line": "Imported from /srv/games/factorio (files stay where they are). Starting it the Factorio way; set a start command in Settings if it launches differently."
     }
    ]
   },
-  "/api/servers/survival-smp-8vcu/crossplay": {
+  "/api/servers/survival-smp-i5kl/crossplay": {
    "supported": true,
    "geyser": false,
    "floodgate": false,
    "port": null
   },
-  "/api/servers/valheim-ashlands-vavk/crossplay": {
+  "/api/servers/valheim-ashlands-nteq/crossplay": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/crossplay": {
+  "/api/servers/rust-monthly-qxli/crossplay": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/crossplay": {
+  "/api/servers/cs2-retakes-1fgc/crossplay": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/crossplay": {
+  "/api/servers/factorio-megabase-8dya/crossplay": {
    "supported": false
   },
-  "/api/servers/survival-smp-8vcu/datapacks": {
+  "/api/servers/survival-smp-i5kl/datapacks": {
    "world": "world",
    "gameVersion": null,
    "format": null,
    "running": false,
    "packs": []
   },
-  "/api/servers/survival-smp-8vcu/datapacks/updates": {
+  "/api/servers/survival-smp-i5kl/datapacks/updates": {
    "updates": []
   },
-  "/api/servers/survival-smp-8vcu/discord-whitelist": {
+  "/api/servers/survival-smp-i5kl/discord-whitelist": {
    "settings": {
     "enabled": false,
     "guildId": "",
@@ -6071,7 +6123,7 @@
    "managed": [],
    "sync": null
   },
-  "/api/servers/valheim-ashlands-vavk/discord-whitelist": {
+  "/api/servers/valheim-ashlands-nteq/discord-whitelist": {
    "settings": {
     "enabled": false,
     "guildId": "",
@@ -6081,7 +6133,7 @@
    "managed": [],
    "sync": null
   },
-  "/api/servers/rust-monthly-9knp/discord-whitelist": {
+  "/api/servers/rust-monthly-qxli/discord-whitelist": {
    "settings": {
     "enabled": false,
     "guildId": "",
@@ -6091,7 +6143,7 @@
    "managed": [],
    "sync": null
   },
-  "/api/servers/cs2-retakes-jduk/discord-whitelist": {
+  "/api/servers/cs2-retakes-1fgc/discord-whitelist": {
    "settings": {
     "enabled": false,
     "guildId": "",
@@ -6101,7 +6153,7 @@
    "managed": [],
    "sync": null
   },
-  "/api/servers/factorio-megabase-36fq/discord-whitelist": {
+  "/api/servers/factorio-megabase-8dya/discord-whitelist": {
    "settings": {
     "enabled": false,
     "guildId": "",
@@ -6111,27 +6163,27 @@
    "managed": [],
    "sync": null
   },
-  "/api/servers/survival-smp-8vcu/events": {
+  "/api/servers/survival-smp-i5kl/events": {
    "enabled": false,
    "events": []
   },
-  "/api/servers/valheim-ashlands-vavk/events": {
+  "/api/servers/valheim-ashlands-nteq/events": {
    "enabled": false,
    "events": []
   },
-  "/api/servers/rust-monthly-9knp/events": {
+  "/api/servers/rust-monthly-qxli/events": {
    "enabled": false,
    "events": []
   },
-  "/api/servers/cs2-retakes-jduk/events": {
+  "/api/servers/cs2-retakes-1fgc/events": {
    "enabled": false,
    "events": []
   },
-  "/api/servers/factorio-megabase-36fq/events": {
+  "/api/servers/factorio-megabase-8dya/events": {
    "enabled": false,
    "events": []
   },
-  "/api/servers/survival-smp-8vcu/files": {
+  "/api/servers/survival-smp-i5kl/files": {
    "path": "",
    "items": [
     {
@@ -6140,7 +6192,7 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159230.0886,
+     "modified": 1797107607519.416,
      "mode": "755",
      "editable": false
     },
@@ -6150,7 +6202,7 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159230.0886,
+     "modified": 1797107607519.416,
      "mode": "755",
      "editable": false
     },
@@ -6160,7 +6212,7 @@
      "directory": false,
      "symlink": false,
      "size": 10,
-     "modified": 1797105159230.0886,
+     "modified": 1797107607519.416,
      "mode": "644",
      "editable": true
     },
@@ -6170,13 +6222,13 @@
      "directory": false,
      "symlink": false,
      "size": 49,
-     "modified": 1797105159228.552,
+     "modified": 1797107607515.4524,
      "mode": "644",
      "editable": true
     }
    ]
   },
-  "/api/servers/valheim-ashlands-vavk/files": {
+  "/api/servers/valheim-ashlands-nteq/files": {
    "path": "",
    "items": [
     {
@@ -6185,7 +6237,7 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159236.552,
+     "modified": 1797107607523.4524,
      "mode": "755",
      "editable": false
     },
@@ -6195,13 +6247,13 @@
      "directory": false,
      "symlink": false,
      "size": 10,
-     "modified": 1797105159236.552,
+     "modified": 1797107607523.4524,
      "mode": "644",
      "editable": true
     }
    ]
   },
-  "/api/servers/rust-monthly-9knp/files": {
+  "/api/servers/rust-monthly-qxli/files": {
    "path": "",
    "items": [
     {
@@ -6210,7 +6262,7 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159244.552,
+     "modified": 1797107607527.4524,
      "mode": "755",
      "editable": false
     },
@@ -6220,13 +6272,13 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159244.552,
+     "modified": 1797107607527.4524,
      "mode": "755",
      "editable": false
     }
    ]
   },
-  "/api/servers/cs2-retakes-jduk/files": {
+  "/api/servers/cs2-retakes-1fgc/files": {
    "path": "",
    "items": [
     {
@@ -6235,13 +6287,13 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159248.552,
+     "modified": 1797107607531.4524,
      "mode": "755",
      "editable": false
     }
    ]
   },
-  "/api/servers/factorio-megabase-36fq/files": {
+  "/api/servers/factorio-megabase-8dya/files": {
    "path": "",
    "items": [
     {
@@ -6250,7 +6302,7 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159256.552,
+     "modified": 1797107607539.4524,
      "mode": "755",
      "editable": false
     },
@@ -6260,13 +6312,13 @@
      "directory": true,
      "symlink": false,
      "size": 4096,
-     "modified": 1797105159256.013,
+     "modified": 1797107607538.2625,
      "mode": "755",
      "editable": false
     }
    ]
   },
-  "/api/servers/survival-smp-8vcu/game-settings": {
+  "/api/servers/survival-smp-i5kl/game-settings": {
    "supported": true,
    "file": "server.properties",
    "format": "properties",
@@ -6313,16 +6365,16 @@
     }
    ]
   },
-  "/api/servers/valheim-ashlands-vavk/game-settings": {
+  "/api/servers/valheim-ashlands-nteq/game-settings": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/game-settings": {
+  "/api/servers/rust-monthly-qxli/game-settings": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/game-settings": {
+  "/api/servers/cs2-retakes-1fgc/game-settings": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/game-settings": {
+  "/api/servers/factorio-megabase-8dya/game-settings": {
    "supported": true,
    "file": "data/server-settings.json",
    "format": "json",
@@ -6438,39 +6490,39 @@
     }
    ]
   },
-  "/api/servers/survival-smp-8vcu/gamerules": {
+  "/api/servers/survival-smp-i5kl/gamerules": {
    "supported": true,
    "running": false,
    "rules": []
   },
-  "/api/servers/valheim-ashlands-vavk/gamerules": {
+  "/api/servers/valheim-ashlands-nteq/gamerules": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/gamerules": {
+  "/api/servers/rust-monthly-qxli/gamerules": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/gamerules": {
+  "/api/servers/cs2-retakes-1fgc/gamerules": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/gamerules": {
+  "/api/servers/factorio-megabase-8dya/gamerules": {
    "supported": false
   },
-  "/api/servers/survival-smp-8vcu/history": {
+  "/api/servers/survival-smp-i5kl/history": {
    "history": []
   },
-  "/api/servers/valheim-ashlands-vavk/history": {
+  "/api/servers/valheim-ashlands-nteq/history": {
    "history": []
   },
-  "/api/servers/rust-monthly-9knp/history": {
+  "/api/servers/rust-monthly-qxli/history": {
    "history": []
   },
-  "/api/servers/cs2-retakes-jduk/history": {
+  "/api/servers/cs2-retakes-1fgc/history": {
    "history": []
   },
-  "/api/servers/factorio-megabase-36fq/history": {
+  "/api/servers/factorio-megabase-8dya/history": {
    "history": []
   },
-  "/api/servers/survival-smp-8vcu/jvm": {
+  "/api/servers/survival-smp-i5kl/jvm": {
    "supported": true,
    "memory": 4096,
    "memoryFlags": "-Xms4096M -Xmx4096M",
@@ -6521,54 +6573,54 @@
     }
    ]
   },
-  "/api/servers/valheim-ashlands-vavk/jvm": {
+  "/api/servers/valheim-ashlands-nteq/jvm": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/jvm": {
+  "/api/servers/rust-monthly-qxli/jvm": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/jvm": {
+  "/api/servers/cs2-retakes-1fgc/jvm": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/jvm": {
+  "/api/servers/factorio-megabase-8dya/jvm": {
    "supported": false
   },
-  "/api/servers/survival-smp-8vcu/lag": {
+  "/api/servers/survival-smp-i5kl/lag": {
    "kind": "spark",
    "running": false,
    "sparkInstalled": false,
    "active": null,
    "reports": []
   },
-  "/api/servers/valheim-ashlands-vavk/lag": {
+  "/api/servers/valheim-ashlands-nteq/lag": {
    "kind": "snapshot",
    "running": false,
    "sparkInstalled": null,
    "active": null,
    "reports": []
   },
-  "/api/servers/rust-monthly-9knp/lag": {
+  "/api/servers/rust-monthly-qxli/lag": {
    "kind": "rust",
    "running": false,
    "sparkInstalled": null,
    "active": null,
    "reports": []
   },
-  "/api/servers/cs2-retakes-jduk/lag": {
+  "/api/servers/cs2-retakes-1fgc/lag": {
    "kind": "snapshot",
    "running": false,
    "sparkInstalled": null,
    "active": null,
    "reports": []
   },
-  "/api/servers/factorio-megabase-36fq/lag": {
+  "/api/servers/factorio-megabase-8dya/lag": {
    "kind": "snapshot",
    "running": false,
    "sparkInstalled": null,
    "active": null,
    "reports": []
   },
-  "/api/servers/rust-monthly-9knp/live-map": {
+  "/api/servers/rust-monthly-qxli/live-map": {
    "running": false,
    "plugin": "missing",
    "size": 3500,
@@ -6577,7 +6629,7 @@
    "oxide": true,
    "live": false
   },
-  "/api/servers/survival-smp-8vcu/log-rules": {
+  "/api/servers/survival-smp-i5kl/log-rules": {
    "rules": {
     "enabled": false,
     "deleteDays": 0,
@@ -6602,7 +6654,7 @@
    ],
    "last": null
   },
-  "/api/servers/valheim-ashlands-vavk/log-rules": {
+  "/api/servers/valheim-ashlands-nteq/log-rules": {
    "rules": {
     "enabled": false,
     "deleteDays": 0,
@@ -6627,7 +6679,7 @@
    ],
    "last": null
   },
-  "/api/servers/rust-monthly-9knp/log-rules": {
+  "/api/servers/rust-monthly-qxli/log-rules": {
    "rules": {
     "enabled": false,
     "deleteDays": 0,
@@ -6652,7 +6704,7 @@
    ],
    "last": null
   },
-  "/api/servers/cs2-retakes-jduk/log-rules": {
+  "/api/servers/cs2-retakes-1fgc/log-rules": {
    "rules": {
     "enabled": false,
     "deleteDays": 0,
@@ -6677,7 +6729,7 @@
    ],
    "last": null
   },
-  "/api/servers/factorio-megabase-36fq/log-rules": {
+  "/api/servers/factorio-megabase-8dya/log-rules": {
    "rules": {
     "enabled": false,
     "deleteDays": 0,
@@ -6702,53 +6754,53 @@
    ],
    "last": null
   },
-  "/api/servers/survival-smp-8vcu/logs": {
+  "/api/servers/survival-smp-i5kl/logs": {
    "files": [],
    "matches": [],
    "truncated": false
   },
-  "/api/servers/valheim-ashlands-vavk/logs": {
+  "/api/servers/valheim-ashlands-nteq/logs": {
    "files": [],
    "matches": [],
    "truncated": false
   },
-  "/api/servers/rust-monthly-9knp/logs": {
+  "/api/servers/rust-monthly-qxli/logs": {
    "files": [],
    "matches": [],
    "truncated": false
   },
-  "/api/servers/cs2-retakes-jduk/logs": {
+  "/api/servers/cs2-retakes-1fgc/logs": {
    "files": [],
    "matches": [],
    "truncated": false
   },
-  "/api/servers/factorio-megabase-36fq/logs": {
+  "/api/servers/factorio-megabase-8dya/logs": {
    "files": [],
    "matches": [],
    "truncated": false
   },
-  "/api/servers/survival-smp-8vcu/luckperms": {
+  "/api/servers/survival-smp-i5kl/luckperms": {
    "supported": true,
    "installed": false,
    "dataFolder": null
   },
-  "/api/servers/valheim-ashlands-vavk/luckperms": {
+  "/api/servers/valheim-ashlands-nteq/luckperms": {
    "supported": false,
    "installed": false
   },
-  "/api/servers/rust-monthly-9knp/luckperms": {
+  "/api/servers/rust-monthly-qxli/luckperms": {
    "supported": false,
    "installed": false
   },
-  "/api/servers/cs2-retakes-jduk/luckperms": {
+  "/api/servers/cs2-retakes-1fgc/luckperms": {
    "supported": false,
    "installed": false
   },
-  "/api/servers/factorio-megabase-36fq/luckperms": {
+  "/api/servers/factorio-megabase-8dya/luckperms": {
    "supported": false,
    "installed": false
   },
-  "/api/servers/rust-monthly-9knp/map": {
+  "/api/servers/rust-monthly-qxli/map": {
    "map": {
     "mode": "procedural"
    },
@@ -6777,7 +6829,7 @@
    "files": [],
    "dir": "custom-maps"
   },
-  "/api/servers/survival-smp-8vcu/moderation": {
+  "/api/servers/survival-smp-i5kl/moderation": {
    "supported": true,
    "settings": {
     "enabled": false,
@@ -6800,7 +6852,7 @@
    "canMute": false,
    "tempBans": []
   },
-  "/api/servers/valheim-ashlands-vavk/moderation": {
+  "/api/servers/valheim-ashlands-nteq/moderation": {
    "supported": false,
    "settings": {
     "enabled": false,
@@ -6823,7 +6875,7 @@
    "canMute": false,
    "tempBans": []
   },
-  "/api/servers/rust-monthly-9knp/moderation": {
+  "/api/servers/rust-monthly-qxli/moderation": {
    "supported": false,
    "settings": {
     "enabled": false,
@@ -6846,7 +6898,7 @@
    "canMute": false,
    "tempBans": []
   },
-  "/api/servers/cs2-retakes-jduk/moderation": {
+  "/api/servers/cs2-retakes-1fgc/moderation": {
    "supported": false,
    "settings": {
     "enabled": false,
@@ -6869,7 +6921,7 @@
    "canMute": false,
    "tempBans": []
   },
-  "/api/servers/factorio-megabase-36fq/moderation": {
+  "/api/servers/factorio-megabase-8dya/moderation": {
    "supported": false,
    "settings": {
     "enabled": false,
@@ -6892,42 +6944,42 @@
    "canMute": false,
    "tempBans": []
   },
-  "/api/servers/survival-smp-8vcu/modpacks": {
+  "/api/servers/survival-smp-i5kl/modpacks": {
    "supported": false
   },
-  "/api/servers/valheim-ashlands-vavk/modpacks": {
+  "/api/servers/valheim-ashlands-nteq/modpacks": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/modpacks": {
+  "/api/servers/rust-monthly-qxli/modpacks": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/modpacks": {
+  "/api/servers/cs2-retakes-1fgc/modpacks": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/modpacks": {
+  "/api/servers/factorio-megabase-8dya/modpacks": {
    "supported": false
   },
-  "/api/servers/survival-smp-8vcu/modpacks/diff": {
+  "/api/servers/survival-smp-i5kl/modpacks/diff": {
    "available": false,
    "reason": "A different pack: everything is replaced."
   },
-  "/api/servers/valheim-ashlands-vavk/modpacks/diff": {
+  "/api/servers/valheim-ashlands-nteq/modpacks/diff": {
    "available": false,
    "reason": "A different pack: everything is replaced."
   },
-  "/api/servers/rust-monthly-9knp/modpacks/diff": {
+  "/api/servers/rust-monthly-qxli/modpacks/diff": {
    "available": false,
    "reason": "A different pack: everything is replaced."
   },
-  "/api/servers/cs2-retakes-jduk/modpacks/diff": {
+  "/api/servers/cs2-retakes-1fgc/modpacks/diff": {
    "available": false,
    "reason": "A different pack: everything is replaced."
   },
-  "/api/servers/factorio-megabase-36fq/modpacks/diff": {
+  "/api/servers/factorio-megabase-8dya/modpacks/diff": {
    "available": false,
    "reason": "A different pack: everything is replaced."
   },
-  "/api/servers/survival-smp-8vcu/mods": {
+  "/api/servers/survival-smp-i5kl/mods": {
    "supported": true,
    "providers": [
     {
@@ -6981,7 +7033,7 @@
    },
    "running": false
   },
-  "/api/servers/valheim-ashlands-vavk/mods": {
+  "/api/servers/valheim-ashlands-nteq/mods": {
    "supported": true,
    "providers": [
     {
@@ -7013,7 +7065,7 @@
    },
    "running": false
   },
-  "/api/servers/rust-monthly-9knp/mods": {
+  "/api/servers/rust-monthly-qxli/mods": {
    "supported": true,
    "providers": [
     {
@@ -7045,11 +7097,11 @@
    },
    "running": false
   },
-  "/api/servers/cs2-retakes-jduk/mods": {
+  "/api/servers/cs2-retakes-1fgc/mods": {
    "supported": false,
    "providers": []
   },
-  "/api/servers/factorio-megabase-36fq/mods": {
+  "/api/servers/factorio-megabase-8dya/mods": {
    "supported": true,
    "providers": [
     {
@@ -7081,39 +7133,39 @@
    },
    "running": false
   },
-  "/api/servers/survival-smp-8vcu/mods/check": {
+  "/api/servers/survival-smp-i5kl/mods/check": {
    "loader": "Paper",
    "gameVersion": null,
-   "at": 1797105160243,
+   "at": 1797107608149,
    "supported": true,
    "checked": 0,
    "issues": []
   },
-  "/api/servers/valheim-ashlands-vavk/mods/check": {
+  "/api/servers/valheim-ashlands-nteq/mods/check": {
    "loader": null,
    "gameVersion": null,
-   "at": 1797105160245,
+   "at": 1797107608151,
    "supported": false,
    "checked": 0,
    "issues": []
   },
-  "/api/servers/rust-monthly-9knp/mods/check": {
+  "/api/servers/rust-monthly-qxli/mods/check": {
    "loader": null,
    "gameVersion": null,
-   "at": 1797105160246,
+   "at": 1797107608152,
    "supported": true,
    "checked": 0,
    "issues": []
   },
-  "/api/servers/factorio-megabase-36fq/mods/check": {
+  "/api/servers/factorio-megabase-8dya/mods/check": {
    "loader": null,
    "gameVersion": null,
-   "at": 1797105160249,
+   "at": 1797107608154,
    "supported": true,
    "checked": 0,
    "issues": []
   },
-  "/api/servers/survival-smp-8vcu/mods/share": {
+  "/api/servers/survival-smp-i5kl/mods/share": {
    "share": {
     "enabled": false,
     "slug": "",
@@ -7122,7 +7174,7 @@
     "collections": []
    }
   },
-  "/api/servers/valheim-ashlands-vavk/mods/share": {
+  "/api/servers/valheim-ashlands-nteq/mods/share": {
    "share": {
     "enabled": false,
     "slug": "",
@@ -7131,7 +7183,7 @@
     "collections": []
    }
   },
-  "/api/servers/rust-monthly-9knp/mods/share": {
+  "/api/servers/rust-monthly-qxli/mods/share": {
    "share": {
     "enabled": false,
     "slug": "",
@@ -7140,7 +7192,7 @@
     "collections": []
    }
   },
-  "/api/servers/factorio-megabase-36fq/mods/share": {
+  "/api/servers/factorio-megabase-8dya/mods/share": {
    "share": {
     "enabled": false,
     "slug": "",
@@ -7149,27 +7201,27 @@
     "collections": []
    }
   },
-  "/api/servers/survival-smp-8vcu/mods/updates": {
+  "/api/servers/survival-smp-i5kl/mods/updates": {
    "updates": [],
    "checked": 0,
    "filter": "Paper"
   },
-  "/api/servers/valheim-ashlands-vavk/mods/updates": {
+  "/api/servers/valheim-ashlands-nteq/mods/updates": {
    "updates": [],
    "checked": 0,
    "filter": ""
   },
-  "/api/servers/rust-monthly-9knp/mods/updates": {
+  "/api/servers/rust-monthly-qxli/mods/updates": {
    "updates": [],
    "checked": 0,
    "filter": ""
   },
-  "/api/servers/factorio-megabase-36fq/mods/updates": {
+  "/api/servers/factorio-megabase-8dya/mods/updates": {
    "updates": [],
    "checked": 0,
    "filter": ""
   },
-  "/api/servers/survival-smp-8vcu/network": {
+  "/api/servers/survival-smp-i5kl/network": {
    "ports": [
     {
      "name": "game",
@@ -7211,7 +7263,7 @@
     ]
    }
   },
-  "/api/servers/valheim-ashlands-vavk/network": {
+  "/api/servers/valheim-ashlands-nteq/network": {
    "ports": [
     {
      "name": "game",
@@ -7253,7 +7305,7 @@
     ]
    }
   },
-  "/api/servers/rust-monthly-9knp/network": {
+  "/api/servers/rust-monthly-qxli/network": {
    "ports": [
     {
      "name": "game",
@@ -7313,7 +7365,7 @@
     ]
    }
   },
-  "/api/servers/cs2-retakes-jduk/network": {
+  "/api/servers/cs2-retakes-1fgc/network": {
    "ports": [
     {
      "name": "game",
@@ -7355,7 +7407,7 @@
     ]
    }
   },
-  "/api/servers/factorio-megabase-36fq/network": {
+  "/api/servers/factorio-megabase-8dya/network": {
    "ports": [
     {
      "name": "game",
@@ -7388,7 +7440,7 @@
     ]
    }
   },
-  "/api/servers/survival-smp-8vcu/nexus": {
+  "/api/servers/survival-smp-i5kl/nexus": {
    "game": {
     "domain": "minecraft",
     "name": "Minecraft",
@@ -7397,7 +7449,7 @@
     "searchUrl": "https://www.nexusmods.com/minecraft/search/?gsearch=&gsearchtype=mods"
    }
   },
-  "/api/servers/valheim-ashlands-vavk/nexus": {
+  "/api/servers/valheim-ashlands-nteq/nexus": {
    "game": {
     "domain": "valheim",
     "name": "Valheim",
@@ -7406,7 +7458,7 @@
     "searchUrl": "https://www.nexusmods.com/valheim/search/?gsearch=&gsearchtype=mods"
    }
   },
-  "/api/servers/rust-monthly-9knp/nexus": {
+  "/api/servers/rust-monthly-qxli/nexus": {
    "game": {
     "domain": "rust",
     "name": "Rust",
@@ -7415,7 +7467,7 @@
     "searchUrl": "https://www.nexusmods.com/rust/search/?gsearch=&gsearchtype=mods"
    }
   },
-  "/api/servers/cs2-retakes-jduk/nexus": {
+  "/api/servers/cs2-retakes-1fgc/nexus": {
    "game": {
     "domain": "counterstrike2",
     "name": "Counter-Strike 2",
@@ -7424,7 +7476,7 @@
     "searchUrl": "https://www.nexusmods.com/counterstrike2/search/?gsearch=&gsearchtype=mods"
    }
   },
-  "/api/servers/factorio-megabase-36fq/nexus": {
+  "/api/servers/factorio-megabase-8dya/nexus": {
    "game": {
     "domain": "factorio",
     "name": "Factorio",
@@ -7433,41 +7485,41 @@
     "searchUrl": "https://www.nexusmods.com/factorio/search/?gsearch=&gsearchtype=mods"
    }
   },
-  "/api/servers/survival-smp-8vcu/notes": {
+  "/api/servers/survival-smp-i5kl/notes": {
    "text": "",
    "updatedAt": null,
    "updatedBy": null,
    "canEdit": true
   },
-  "/api/servers/valheim-ashlands-vavk/notes": {
+  "/api/servers/valheim-ashlands-nteq/notes": {
    "text": "",
    "updatedAt": null,
    "updatedBy": null,
    "canEdit": true
   },
-  "/api/servers/rust-monthly-9knp/notes": {
+  "/api/servers/rust-monthly-qxli/notes": {
    "text": "",
    "updatedAt": null,
    "updatedBy": null,
    "canEdit": true
   },
-  "/api/servers/cs2-retakes-jduk/notes": {
+  "/api/servers/cs2-retakes-1fgc/notes": {
    "text": "",
    "updatedAt": null,
    "updatedBy": null,
    "canEdit": true
   },
-  "/api/servers/factorio-megabase-36fq/notes": {
+  "/api/servers/factorio-megabase-8dya/notes": {
    "text": "",
    "updatedAt": null,
    "updatedBy": null,
    "canEdit": true
   },
-  "/api/servers/survival-smp-8vcu/player-history": {
+  "/api/servers/survival-smp-i5kl/player-history": {
    "players": [],
    "samples": [
     [
-     1797105160622,
+     1797107608991,
      null
     ]
    ],
@@ -7481,11 +7533,11 @@
     "hours": 0
    }
   },
-  "/api/servers/valheim-ashlands-vavk/player-history": {
+  "/api/servers/valheim-ashlands-nteq/player-history": {
    "players": [],
    "samples": [
     [
-     1797105160622,
+     1797107608991,
      null
     ]
    ],
@@ -7499,11 +7551,11 @@
     "hours": 0
    }
   },
-  "/api/servers/rust-monthly-9knp/player-history": {
+  "/api/servers/rust-monthly-qxli/player-history": {
    "players": [],
    "samples": [
     [
-     1797105160622,
+     1797107608991,
      null
     ]
    ],
@@ -7517,11 +7569,11 @@
     "hours": 0
    }
   },
-  "/api/servers/cs2-retakes-jduk/player-history": {
+  "/api/servers/cs2-retakes-1fgc/player-history": {
    "players": [],
    "samples": [
     [
-     1797105160622,
+     1797107608991,
      null
     ]
    ],
@@ -7535,11 +7587,11 @@
     "hours": 0
    }
   },
-  "/api/servers/factorio-megabase-36fq/player-history": {
+  "/api/servers/factorio-megabase-8dya/player-history": {
    "players": [],
    "samples": [
     [
-     1797105160622,
+     1797107608991,
      null
     ]
    ],
@@ -7553,7 +7605,7 @@
     "hours": 0
    }
   },
-  "/api/servers/survival-smp-8vcu/player-lists": {
+  "/api/servers/survival-smp-i5kl/player-lists": {
    "supported": true,
    "running": false,
    "maintenance": null,
@@ -7589,45 +7641,45 @@
     }
    ]
   },
-  "/api/servers/valheim-ashlands-vavk/player-lists": {
+  "/api/servers/valheim-ashlands-nteq/player-lists": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/player-lists": {
+  "/api/servers/rust-monthly-qxli/player-lists": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/player-lists": {
+  "/api/servers/cs2-retakes-1fgc/player-lists": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/player-lists": {
+  "/api/servers/factorio-megabase-8dya/player-lists": {
    "supported": false
   },
-  "/api/servers/survival-smp-8vcu/pregen": {
+  "/api/servers/survival-smp-i5kl/pregen": {
    "supported": true,
    "installed": false,
    "running": false,
    "needsRestart": false,
    "progress": null
   },
-  "/api/servers/valheim-ashlands-vavk/pregen": {
+  "/api/servers/valheim-ashlands-nteq/pregen": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/pregen": {
+  "/api/servers/rust-monthly-qxli/pregen": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/pregen": {
+  "/api/servers/cs2-retakes-1fgc/pregen": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/pregen": {
+  "/api/servers/factorio-megabase-8dya/pregen": {
    "supported": false
   },
-  "/api/servers/survival-smp-8vcu/resource-pack": {
+  "/api/servers/survival-smp-i5kl/resource-pack": {
    "running": false,
    "maxSize": 262144000,
    "baseUrl": "",
    "detectedBase": "http://127.0.0.1:8080",
    "pack": null
   },
-  "/api/servers/rust-monthly-9knp/rustmaps": {
+  "/api/servers/rust-monthly-qxli/rustmaps": {
    "keySet": false,
    "preview": {
     "size": 3500,
@@ -7636,47 +7688,47 @@
    },
    "job": null
   },
-  "/api/servers/survival-smp-8vcu/safe-update": {
+  "/api/servers/survival-smp-i5kl/safe-update": {
    "snapshot": null,
    "canUpdate": false,
    "lastRollback": null
   },
-  "/api/servers/valheim-ashlands-vavk/safe-update": {
+  "/api/servers/valheim-ashlands-nteq/safe-update": {
    "snapshot": null,
    "canUpdate": true,
    "lastRollback": null
   },
-  "/api/servers/rust-monthly-9knp/safe-update": {
+  "/api/servers/rust-monthly-qxli/safe-update": {
    "snapshot": null,
    "canUpdate": true,
    "lastRollback": null
   },
-  "/api/servers/cs2-retakes-jduk/safe-update": {
+  "/api/servers/cs2-retakes-1fgc/safe-update": {
    "snapshot": null,
    "canUpdate": true,
    "lastRollback": null
   },
-  "/api/servers/factorio-megabase-36fq/safe-update": {
+  "/api/servers/factorio-megabase-8dya/safe-update": {
    "snapshot": null,
    "canUpdate": false,
    "lastRollback": null
   },
-  "/api/servers/survival-smp-8vcu/schedules": {
+  "/api/servers/survival-smp-i5kl/schedules": {
    "schedules": []
   },
-  "/api/servers/valheim-ashlands-vavk/schedules": {
+  "/api/servers/valheim-ashlands-nteq/schedules": {
    "schedules": []
   },
-  "/api/servers/rust-monthly-9knp/schedules": {
+  "/api/servers/rust-monthly-qxli/schedules": {
    "schedules": []
   },
-  "/api/servers/cs2-retakes-jduk/schedules": {
+  "/api/servers/cs2-retakes-1fgc/schedules": {
    "schedules": []
   },
-  "/api/servers/factorio-megabase-36fq/schedules": {
+  "/api/servers/factorio-megabase-8dya/schedules": {
    "schedules": []
   },
-  "/api/servers/survival-smp-8vcu/server-list": {
+  "/api/servers/survival-smp-i5kl/server-list": {
    "supported": false,
    "enabled": false,
    "ip": "",
@@ -7688,7 +7740,7 @@
    "checkedAt": null,
    "error": null
   },
-  "/api/servers/valheim-ashlands-vavk/server-list": {
+  "/api/servers/valheim-ashlands-nteq/server-list": {
    "supported": true,
    "enabled": false,
    "ip": "",
@@ -7700,7 +7752,7 @@
    "checkedAt": null,
    "error": null
   },
-  "/api/servers/rust-monthly-9knp/server-list": {
+  "/api/servers/rust-monthly-qxli/server-list": {
    "supported": true,
    "enabled": false,
    "ip": "",
@@ -7712,7 +7764,7 @@
    "checkedAt": null,
    "error": null
   },
-  "/api/servers/cs2-retakes-jduk/server-list": {
+  "/api/servers/cs2-retakes-1fgc/server-list": {
    "supported": true,
    "enabled": false,
    "ip": "",
@@ -7724,7 +7776,7 @@
    "checkedAt": null,
    "error": null
   },
-  "/api/servers/factorio-megabase-36fq/server-list": {
+  "/api/servers/factorio-megabase-8dya/server-list": {
    "supported": false,
    "enabled": false,
    "ip": "",
@@ -7736,10 +7788,10 @@
    "checkedAt": null,
    "error": null
   },
-  "/api/servers/survival-smp-8vcu/steam-branch": {
+  "/api/servers/survival-smp-i5kl/steam-branch": {
    "supported": false
   },
-  "/api/servers/valheim-ashlands-vavk/steam-branch": {
+  "/api/servers/valheim-ashlands-nteq/steam-branch": {
    "supported": true,
    "appid": "896660",
    "branch": "public",
@@ -7747,7 +7799,7 @@
    "hasPassword": false,
    "templateBranch": "public"
   },
-  "/api/servers/rust-monthly-9knp/steam-branch": {
+  "/api/servers/rust-monthly-qxli/steam-branch": {
    "supported": true,
    "appid": "258550",
    "branch": "public",
@@ -7755,7 +7807,7 @@
    "hasPassword": false,
    "templateBranch": "public"
   },
-  "/api/servers/cs2-retakes-jduk/steam-branch": {
+  "/api/servers/cs2-retakes-1fgc/steam-branch": {
    "supported": true,
    "appid": "730",
    "branch": "public",
@@ -7763,12 +7815,12 @@
    "hasPassword": false,
    "templateBranch": "public"
   },
-  "/api/servers/factorio-megabase-36fq/steam-branch": {
+  "/api/servers/factorio-megabase-8dya/steam-branch": {
    "supported": false
   },
-  "/api/servers/survival-smp-8vcu/storage": {
+  "/api/servers/survival-smp-i5kl/storage": {
    "disk": {
-    "at": 1797105175521,
+    "at": 1797107623374,
     "total": 59,
     "truncated": false,
     "scanned": 6,
@@ -7796,22 +7848,22 @@
      {
       "path": "server.properties",
       "size": 49,
-      "mtime": 1797105159229
+      "mtime": 1797107607515
      },
      {
       "path": "eula.txt",
       "size": 10,
-      "mtime": 1797105159230
+      "mtime": 1797107607519
      },
      {
       "path": "world/level.dat",
       "size": 0,
-      "mtime": 1797105159230
+      "mtime": 1797107607519
      },
      {
       "path": "plugins/.keep",
       "size": 0,
-      "mtime": 1797105159230
+      "mtime": 1797107607519
      }
     ],
     "cached": false
@@ -7828,9 +7880,9 @@
     "months": []
    }
   },
-  "/api/servers/valheim-ashlands-vavk/storage": {
+  "/api/servers/valheim-ashlands-nteq/storage": {
    "disk": {
-    "at": 1797105175523,
+    "at": 1797107623376,
     "total": 10,
     "truncated": false,
     "scanned": 4,
@@ -7852,12 +7904,12 @@
      {
       "path": "start_server.sh",
       "size": 10,
-      "mtime": 1797105159237
+      "mtime": 1797107607523
      },
      {
       "path": "BepInEx/config/.keep",
       "size": 0,
-      "mtime": 1797105159237
+      "mtime": 1797107607523
      }
     ],
     "cached": false
@@ -7873,9 +7925,9 @@
     "months": []
    }
   },
-  "/api/servers/rust-monthly-9knp/storage": {
+  "/api/servers/rust-monthly-qxli/storage": {
    "disk": {
-    "at": 1797105175525,
+    "at": 1797107623378,
     "total": 31,
     "truncated": false,
     "scanned": 7,
@@ -7897,12 +7949,12 @@
      {
       "path": "server/rust/cfg/server.cfg",
       "size": 31,
-      "mtime": 1797105159245
+      "mtime": 1797107607527
      },
      {
       "path": "oxide/plugins/.keep",
       "size": 0,
-      "mtime": 1797105159245
+      "mtime": 1797107607527
      }
     ],
     "cached": false
@@ -7918,9 +7970,9 @@
     "months": []
    }
   },
-  "/api/servers/cs2-retakes-jduk/storage": {
+  "/api/servers/cs2-retakes-1fgc/storage": {
    "disk": {
-    "at": 1797105175527,
+    "at": 1797107623380,
     "total": 418,
     "truncated": false,
     "scanned": 7,
@@ -7936,22 +7988,22 @@
      {
       "path": "game/csgo/cfg/gamepanel-rules.cfg",
       "size": 216,
-      "mtime": 1797105159256
+      "mtime": 1797107607538
      },
      {
       "path": "game/csgo/cfg/gamepanel.cfg",
       "size": 92,
-      "mtime": 1797105159256
+      "mtime": 1797107607538
      },
      {
       "path": "game/csgo/cfg/gamepanel-preset.cfg",
       "size": 87,
-      "mtime": 1797105159253
+      "mtime": 1797107607535
      },
      {
       "path": "game/csgo/cfg/server.cfg",
       "size": 23,
-      "mtime": 1797105159249
+      "mtime": 1797107607531
      }
     ],
     "cached": false
@@ -7966,9 +8018,9 @@
     "months": []
    }
   },
-  "/api/servers/factorio-megabase-36fq/storage": {
+  "/api/servers/factorio-megabase-8dya/storage": {
    "disk": {
-    "at": 1797105175529,
+    "at": 1797107623381,
     "total": 324,
     "truncated": false,
     "scanned": 4,
@@ -7990,12 +8042,12 @@
      {
       "path": "data/server-settings.json",
       "size": 324,
-      "mtime": 1797105159257
+      "mtime": 1797107607539
      },
      {
       "path": "saves/megabase.zip",
       "size": 0,
-      "mtime": 1797105159256
+      "mtime": 1797107607538
      }
     ],
     "cached": false
@@ -8010,27 +8062,27 @@
     "months": []
    }
   },
-  "/api/servers/survival-smp-8vcu/trim": {
+  "/api/servers/survival-smp-i5kl/trim": {
    "supported": true,
    "job": null
   },
-  "/api/servers/valheim-ashlands-vavk/trim": {
+  "/api/servers/valheim-ashlands-nteq/trim": {
    "supported": false,
    "job": null
   },
-  "/api/servers/rust-monthly-9knp/trim": {
+  "/api/servers/rust-monthly-qxli/trim": {
    "supported": false,
    "job": null
   },
-  "/api/servers/cs2-retakes-jduk/trim": {
+  "/api/servers/cs2-retakes-1fgc/trim": {
    "supported": false,
    "job": null
   },
-  "/api/servers/factorio-megabase-36fq/trim": {
+  "/api/servers/factorio-megabase-8dya/trim": {
    "supported": false,
    "job": null
   },
-  "/api/servers/survival-smp-8vcu/version": {
+  "/api/servers/survival-smp-i5kl/version": {
    "supported": true,
    "templateId": "minecraft-paper",
    "current": {
@@ -8163,7 +8215,7 @@
    ],
    "history": []
   },
-  "/api/servers/valheim-ashlands-vavk/version": {
+  "/api/servers/valheim-ashlands-nteq/version": {
    "supported": false,
    "templateId": "valheim",
    "current": {},
@@ -8173,7 +8225,7 @@
    "types": [],
    "history": []
   },
-  "/api/servers/rust-monthly-9knp/version": {
+  "/api/servers/rust-monthly-qxli/version": {
    "supported": false,
    "templateId": "rust",
    "current": {},
@@ -8183,7 +8235,7 @@
    "types": [],
    "history": []
   },
-  "/api/servers/cs2-retakes-jduk/version": {
+  "/api/servers/cs2-retakes-1fgc/version": {
    "supported": false,
    "templateId": "cs2",
    "current": {},
@@ -8193,7 +8245,7 @@
    "types": [],
    "history": []
   },
-  "/api/servers/factorio-megabase-36fq/version": {
+  "/api/servers/factorio-megabase-8dya/version": {
    "supported": true,
    "templateId": "factorio",
    "current": {
@@ -8213,11 +8265,11 @@
    "types": [],
    "history": []
   },
-  "/api/servers/rust-monthly-9knp/wipe": {
+  "/api/servers/rust-monthly-qxli/wipe": {
    "files": [],
    "lastWipe": null
   },
-  "/api/servers/rust-monthly-9knp/wipe-announce": {
+  "/api/servers/rust-monthly-qxli/wipe-announce": {
    "wipeAnnounce": {
     "before": true,
     "after": true,
@@ -8230,36 +8282,36 @@
     "usesFeed": false
    }
   },
-  "/api/servers/survival-smp-8vcu/wipe-stats": {
+  "/api/servers/survival-smp-i5kl/wipe-stats": {
    "enabled": false,
    "wipes": []
   },
-  "/api/servers/valheim-ashlands-vavk/wipe-stats": {
+  "/api/servers/valheim-ashlands-nteq/wipe-stats": {
    "enabled": false,
    "wipes": []
   },
-  "/api/servers/rust-monthly-9knp/wipe-stats": {
+  "/api/servers/rust-monthly-qxli/wipe-stats": {
    "enabled": true,
    "wipes": []
   },
-  "/api/servers/cs2-retakes-jduk/wipe-stats": {
+  "/api/servers/cs2-retakes-1fgc/wipe-stats": {
    "enabled": false,
    "wipes": []
   },
-  "/api/servers/factorio-megabase-36fq/wipe-stats": {
+  "/api/servers/factorio-megabase-8dya/wipe-stats": {
    "enabled": false,
    "wipes": []
   },
-  "/api/servers/survival-smp-8vcu/world-map": {
+  "/api/servers/survival-smp-i5kl/world-map": {
    "map": null
   },
-  "/api/servers/valheim-ashlands-vavk/world-map": {
+  "/api/servers/valheim-ashlands-nteq/world-map": {
    "map": {
     "kind": "none",
     "note": "Start the server once so it creates the world; the map is drawn from its seed."
    }
   },
-  "/api/servers/rust-monthly-9knp/world-map": {
+  "/api/servers/rust-monthly-qxli/world-map": {
    "map": {
     "kind": "link",
     "url": "https://rustmaps.com/map/3500_1337",
@@ -8267,13 +8319,13 @@
     "note": "Procedural map, size 3500, seed 1337. It changes when the seed or size does (a wipe)."
    }
   },
-  "/api/servers/cs2-retakes-jduk/world-map": {
+  "/api/servers/cs2-retakes-1fgc/world-map": {
    "map": null
   },
-  "/api/servers/factorio-megabase-36fq/world-map": {
+  "/api/servers/factorio-megabase-8dya/world-map": {
    "map": null
   },
-  "/api/servers/survival-smp-8vcu/worlds": {
+  "/api/servers/survival-smp-i5kl/worlds": {
    "supported": true,
    "active": "world",
    "seed": "",
@@ -8283,22 +8335,22 @@
      "name": "world",
      "active": true,
      "size": 0,
-     "modified": 1797105159230.0886,
+     "modified": 1797107607519.416,
      "dimensions": 1
     }
    ],
    "activeExists": true
   },
-  "/api/servers/valheim-ashlands-vavk/worlds": {
+  "/api/servers/valheim-ashlands-nteq/worlds": {
    "supported": false
   },
-  "/api/servers/rust-monthly-9knp/worlds": {
+  "/api/servers/rust-monthly-qxli/worlds": {
    "supported": false
   },
-  "/api/servers/cs2-retakes-jduk/worlds": {
+  "/api/servers/cs2-retakes-1fgc/worlds": {
    "supported": false
   },
-  "/api/servers/factorio-megabase-36fq/worlds": {
+  "/api/servers/factorio-megabase-8dya/worlds": {
    "supported": false
   },
   "/api/settings": {
@@ -8465,7 +8517,7 @@
    "lastError": null,
    "lastAttempt": null,
    "log": [],
-   "httpPort": 37149
+   "httpPort": 37283
   },
   "/api/settings/ip-allowlist": {
    "enabled": false,
@@ -8481,7 +8533,7 @@
    "max": 100,
    "accounts": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "role": "admin",
      "allowedIps": []
@@ -8541,7 +8593,7 @@
    "ssoOnly": [],
    "accounts": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "linked": false,
      "linkedName": ""
@@ -8854,17 +8906,17 @@
   },
   "/api/system": {
    "host": {
-    "at": 1797105174617,
+    "at": 1797107622989,
     "cpu": {
-     "percent": 0.1,
+     "percent": 0.2,
      "cores": 4,
-     "model": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+     "model": "Intel(R) Xeon(R) Processor @ 2.30GHz"
     },
     "memory": {
-     "total": 16868581376,
-     "free": 16413437952,
-     "used": 455143424,
-     "cached": 264138752,
+     "total": 16868585472,
+     "free": 16456626176,
+     "used": 411959296,
+     "cached": 216506368,
      "swapTotal": 0,
      "swapUsed": 0
     },
@@ -8874,24 +8926,24 @@
     },
     "disk": {
      "total": 270553174016,
-     "free": 64289923072,
-     "used": 206263250944
+     "free": 64276557824,
+     "used": 206276616192
     },
     "network": {
-     "rxBytesPerSec": 81,
-     "txBytesPerSec": 83,
-     "rxTotal": 1179839,
-     "txTotal": 1548232
+     "rxBytesPerSec": 0,
+     "txBytesPerSec": 0,
+     "rxTotal": 429537,
+     "txTotal": 856929
     },
     "load": [
-     0.3,
-     0.16,
-     0.1
+     0.07,
+     0.02,
+     0
     ],
-    "uptime": 812.26,
+    "uptime": 120.35,
     "hostname": "rack-01",
     "platform": "Ubuntu 24.04.5 LTS",
-    "panelUptime": 16.20288571,
+    "panelUptime": 16.199814251,
     "os": "linux"
    },
    "overview": {
@@ -8930,20 +8982,20 @@
      "local": true,
      "online": true,
      "memory": {
-      "total": 16868581376,
-      "used": 455143424
+      "total": 16868585472,
+      "used": 411959296
      },
      "cpu": {
       "cores": 4,
-      "percent": 0.1
+      "percent": 0.2
      },
      "disk": {
       "total": 270553174016,
-      "used": 206263250944
+      "used": 206276616192
      },
      "servers": [
       {
-       "id": "survival-smp-8vcu",
+       "id": "survival-smp-i5kl",
        "name": "Survival SMP",
        "game": "Minecraft: Paper",
        "active": false,
@@ -8954,7 +9006,7 @@
        "disk": 0
       },
       {
-       "id": "valheim-ashlands-vavk",
+       "id": "valheim-ashlands-nteq",
        "name": "Valheim: Ashlands",
        "game": "Valheim",
        "active": false,
@@ -8965,7 +9017,7 @@
        "disk": 0
       },
       {
-       "id": "rust-monthly-9knp",
+       "id": "rust-monthly-qxli",
        "name": "Rust Monthly",
        "game": "Rust",
        "active": false,
@@ -8976,7 +9028,7 @@
        "disk": 0
       },
       {
-       "id": "cs2-retakes-jduk",
+       "id": "cs2-retakes-1fgc",
        "name": "CS2 Retakes",
        "game": "Counter-Strike 2",
        "active": false,
@@ -8987,7 +9039,7 @@
        "disk": 0
       },
       {
-       "id": "factorio-megabase-36fq",
+       "id": "factorio-megabase-8dya",
        "name": "Factorio Megabase",
        "game": "Factorio",
        "active": false,
@@ -9024,13 +9076,13 @@
      "id": "ports",
      "label": "Open its ports so friends can join",
      "done": false,
-     "link": "#/servers/survival-smp-8vcu/network"
+     "link": "#/servers/survival-smp-i5kl/network"
     },
     {
      "id": "backup",
      "label": "Schedule a backup",
      "done": false,
-     "link": "#/servers/survival-smp-8vcu/schedules"
+     "link": "#/servers/survival-smp-i5kl/schedules"
     },
     {
      "id": "alerts",
@@ -9042,12 +9094,12 @@
    "dismissed": false
   },
   "/api/system/host-health": {
-   "at": 1797105175734,
-   "uptime": 813.38,
+   "at": 1797107623574,
+   "uptime": 120.94,
    "host": "vm (linux/x64)",
    "disk": {
     "total": 270553174016,
-    "free": 64289918976,
+    "free": 64276553728,
     "forecast": {
      "days": null,
      "note": "Not enough history yet (needs about half a day of samples)."
@@ -9092,31 +9144,31 @@
    "containerize": true,
    "servers": [
     {
-     "id": "survival-smp-8vcu",
+     "id": "survival-smp-i5kl",
      "name": "Survival SMP",
      "platform": "linux",
      "runtime": "process"
     },
     {
-     "id": "valheim-ashlands-vavk",
+     "id": "valheim-ashlands-nteq",
      "name": "Valheim: Ashlands",
      "platform": "linux",
      "runtime": "process"
     },
     {
-     "id": "rust-monthly-9knp",
+     "id": "rust-monthly-qxli",
      "name": "Rust Monthly",
      "platform": "linux",
      "runtime": "process"
     },
     {
-     "id": "cs2-retakes-jduk",
+     "id": "cs2-retakes-1fgc",
      "name": "CS2 Retakes",
      "platform": "linux",
      "runtime": "process"
     },
     {
-     "id": "factorio-megabase-36fq",
+     "id": "factorio-megabase-8dya",
      "name": "Factorio Megabase",
      "platform": "linux",
      "runtime": "process"
@@ -9129,16 +9181,16 @@
    "channel": "beta",
    "version": "2.5.0",
    "current": {
-    "commit": "95bb769",
-    "date": "2026-12-11T23:30:00+01:00",
-    "subject": "Merge pull request #55 from jebster33/maintenance/game-updates",
-    "branch": "claude/dashboard-demo",
+    "commit": "cf453a9",
+    "date": "2026-12-12T20:56:18+01:00",
+    "subject": "Merge pull request #58 from jebster33/claude/dashboard-demo",
+    "branch": "claude/demo-fixes",
     "dirty": true
    },
    "behind": 0,
    "updateAvailable": false,
    "commits": [],
-   "latest": "95bb769"
+   "latest": "cf453a9"
   },
   "/api/system/update/history": {
    "history": [],
@@ -21852,7 +21904,7 @@
   "/api/users": {
    "users": [
     {
-     "id": "idlcgiwk7t",
+     "id": "lkhc4coujg",
      "username": "demo",
      "role": "admin",
      "servers": [],
@@ -21872,8 +21924,8 @@
       "templates"
      ],
      "serverPerms": {},
-     "createdAt": 1797105159123,
-     "lastLogin": 1797105159227,
+     "createdAt": 1797107607431,
+     "lastLogin": 1797107607516,
      "twoFactor": false,
      "passkeys": [],
      "quota": null,
