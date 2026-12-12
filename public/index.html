@@ -39,7 +39,6 @@
       <div class="auth-card">
         <div class="auth-brand">
           <img src="/img/wordmark-on-dark.png" alt="GamePanel" width="94" height="36" />
-          <span class="auth-status"><span class="led on"></span>Panel online</span>
           <h1 id="auth-title">Welcome back</h1>
           <p id="auth-subtitle">Sign in to continue</p>
         </div>
@@ -113,6 +112,8 @@
           </button>
         </div>
 
+        <!-- Pages and servers scroll together, so a long server list is never squeezed into a sliver. -->
+        <div class="sidebar-scroll">
         <nav class="nav" id="nav">
           <a class="nav-item" href="#/dashboard" data-page="dashboard">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
@@ -174,8 +175,9 @@
         <nav class="nav" id="nav-ext"></nav>
 
         <div class="sidebar-section">
-          <div class="sidebar-heading"><span>Servers</span></div>
+          <div class="sidebar-heading"><span>Servers</span><span class="sidebar-count" id="sidebar-server-count"></span></div>
           <div id="sidebar-server-list"></div>
+        </div>
         </div>
 
         <div class="sidebar-footer">
@@ -207,7 +209,7 @@
             <button class="icon-btn" id="palette-btn" title="Search and commands (Ctrl+K)" aria-label="Search and commands" aria-keyshortcuts="Control+K Meta+K">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>
             </button>
-            <span class="conn-dot" id="ws-status" title="Live connection"></span>
+            <span class="conn-dot" id="ws-status" role="status" title="Lost the live connection to the panel. Trying again."></span>
             <div class="bell-wrap">
               <button class="icon-btn" id="bell-btn" title="Notifications" aria-haspopup="true" aria-expanded="false">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>

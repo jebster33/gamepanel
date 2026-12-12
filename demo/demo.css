@@ -1,8 +1,11 @@
-/* The note that says this is the demo. Sits bottom left, out of the way of the console and buttons. */
+/* The note that says this is the demo. Bottom centre of the page area, clear of
+   the sidebar's server list and stats on the left and the pop-ups on the right. */
 .demo-note {
   position: fixed;
-  left: 12px;
+  left: 50%;
   bottom: 12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
   z-index: 9999;
   display: inline-flex;
   align-items: center;
@@ -25,16 +28,50 @@
 .demo-note:hover {
   color: var(--text, #e6e9ed);
 }
-.demo-dot {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--lime, #c6f432);
-  box-shadow: 0 0 8px var(--lime, #c6f432);
+body:has(#app:not(.hidden)) .demo-note {
+  left: calc(50% + var(--sidebar-width, 232px) / 2);
 }
-@media (max-width: 720px) {
+@media (max-width: 760px) {
+  body:has(#app:not(.hidden)) .demo-note {
+    left: 50%;
+  }
   .demo-note {
     bottom: 72px;
+    white-space: normal;
   }
+}
+
+/* Settings that stay locked in the demo. */
+.demo-lock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 14px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  color: var(--muted, #9aa3ad);
+  background: var(--inset, #0b0d10);
+  border: 1px dashed var(--border-strong, #3c444e);
+  border-radius: var(--radius-sm, 4px);
+}
+.demo-lock svg {
+  flex: none;
+  color: var(--amber, #ffb340);
+}
+.demo-locked-card a.btn {
+  pointer-events: none;
+  opacity: 0.45;
+}
+input.demo-locked,
+textarea.demo-locked {
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23ffb340' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 13px;
+}
+input[type="checkbox"].demo-locked,
+input[type="radio"].demo-locked {
+  padding-right: 0;
+  background-image: none;
 }

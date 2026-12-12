@@ -33,7 +33,7 @@ function walk(dir, list = []) {
 function pretendPanel(out) {
   const win = {
     location: { href: 'https://example.github.io/gamepanel/#/', origin: 'https://example.github.io' },
-    document: { baseURI: 'https://example.github.io/gamepanel/' },
+    document: { baseURI: 'https://example.github.io/gamepanel/', readyState: 'complete', getElementById: () => null },
     navigator: {},
     fetch: () => Promise.reject(new Error('the demo reached for the network')),
     WebSocket: function () {
@@ -93,6 +93,10 @@ test('demo: the pretend server answers the main screens', async () => {
     const { call } = pretendPanel(out);
     const status = await call('/api/status');
     assert.strictEqual(status.data.setupRequired, false);
+    // It opens on the sign-in page, and any name and password get in.
+    assert.strictEqual((await call('/api/auth/me')).status, 401);
+    const login = await call('/api/auth/login', { method: 'POST', body: '{"username":"x","password":"y"}' });
+    assert.strictEqual(login.data.user.role, 'admin');
     const me = await call('/api/auth/me');
     assert.strictEqual(me.data.user.role, 'admin');
 
@@ -140,6 +144,31 @@ test('demo: Start brings an offline server up, with its console', async () => {
     while (Date.now() < until && !seen.some((m) => m.topic === 'server:status' && m.status === 'running')) await new Promise((r) => setTimeout(r, 100));
     assert.ok(seen.some((m) => m.topic === 'server:status' && m.status === 'running'), 'it reports running');
     assert.ok(seen.some((m) => m.topic === `console:${off.id}` && m.lines.length), 'its console shows the boot');
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('demo: the getting started checklist and the theme picker answer like the panel', async () => {
+  const out = build();
+  try {
+    const { call } = pretendPanel(out);
+    const before = (await call('/api/onboarding')).data;
+    const item = before.items.find((i) => !i.auto && !i.done);
+    assert.ok(item, 'something is left to mark done');
+    const after = (await call('/api/onboarding', { method: 'PUT', body: JSON.stringify({ id: item.id, done: true }) })).data;
+    assert.ok(Array.isArray(after.items), 'Mark done gets the checklist back, as the dialog redraws from it');
+    assert.strictEqual(after.items.find((i) => i.id === item.id).done, true);
+    assert.strictEqual((await call('/api/onboarding')).data.items.find((i) => i.id === item.id).done, true);
+    const reset = (await call('/api/onboarding/reset', { method: 'POST', body: '{}' })).data;
+    assert.strictEqual(reset.items.find((i) => i.id === item.id).done, false);
+
+    const { themes } = (await call('/api/extensions/active')).data;
+    assert.ok(themes.length > 0);
+    const picked = (await call('/api/account/theme', { method: 'PUT', body: JSON.stringify({ theme: themes[0].id }) })).data;
+    assert.strictEqual(picked.theme, themes[0].id);
+    assert.ok(picked.current && picked.current.css, 'the picked theme comes with its CSS');
+    assert.strictEqual((await call('/api/extensions/active')).data.selected, themes[0].id);
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }

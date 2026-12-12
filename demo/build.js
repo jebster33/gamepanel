@@ -63,7 +63,7 @@ function main() {
   const repo = require('../package.json').repository?.url?.replace(/^git\+|\.git$/g, '') || 'https://github.com/jebster33/gamepanel';
   html = html.replace(
     '</body>',
-    `  <a class="demo-note" href="${repo}" target="_blank" rel="noopener"><span class="demo-dot"></span>Demo with made-up servers. Nothing here is real. <b>Get GamePanel</b></a>\n  </body>`
+    `  <a class="demo-note" href="${repo}" target="_blank" rel="noopener">Demo with made-up servers. Nothing here is real. <b>Get GamePanel</b></a>\n  </body>`
   );
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
   // GitHub Pages runs Jekyll unless told not to, and Jekyll skips some folders.
