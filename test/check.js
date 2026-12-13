@@ -136,6 +136,7 @@ const BUILTIN_VARS = new Set([
   'MAP_ARGS',
   'TEAM_LIMIT',
   'HOSTNAME_FULL',
+  'GAMEMODE_ARGS',
   // Supplied by resolvers
   'DOWNLOAD_URL',
   'RESOLVED_VERSION',
@@ -239,7 +240,7 @@ async function checkTemplate(file) {
       if (!STEP_TYPES[platform].includes(String(step.type).toLowerCase())) fail(`${tag}: install step type "${step.type}" does not run on ${platform}`);
       if (step.type === 'steamcmd' && !step.appid) fail(`${tag}: a steamcmd step has no appid`);
       if (step.type === 'vcredist' && step.runtimes !== undefined) {
-        const known = ['2010-x86', '2010-x64', '2013-x86', '2013-x64', '14-x86', '14-x64'];
+        const known = ['2010-x86', '2010-x64', '2012-x86', '2012-x64', '2013-x86', '2013-x64', '14-x86', '14-x64'];
         if (!Array.isArray(step.runtimes) || !step.runtimes.length || step.runtimes.some((r) => !known.includes(r))) {
           fail(`${tag}: a vcredist step's runtimes must be a list of ${known.join(', ')}`);
         }
@@ -252,6 +253,7 @@ async function checkTemplate(file) {
       fail(`${tag}: start command looks like bash, but Windows runs it with cmd.exe`);
     }
     if (t.readyOnPort && typeof t.readyOnPort === 'string' && !portNames.has(t.readyOnPort)) fail(`${tag}: readyOnPort names an unknown port`);
+    if (t.readyOnQuery && (!t.query || t.query.type === 'none')) fail(`${tag}: readyOnQuery needs a query to wait for`);
     pass(`${tag}: placeholders and install steps`);
   }
 

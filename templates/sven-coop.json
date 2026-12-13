@@ -79,7 +79,7 @@
     "port": "game"
   },
   "logPatterns": {
-    "ready": "Connection to Steam servers successful|VAC secure mode",
+    "ready": "Connection to Steam servers successful|VAC secure mode|RecvMsgClientLogOnResponse\\(\\) : \\[[^\\]]+\\] 'OK'",
     "join": "\"([^<]+)<[0-9]+><[^>]*><>\" entered the game",
     "leave": "\"([^<]+)<[0-9]+><[^>]*><[^>]*>\" disconnected"
   },
@@ -97,7 +97,9 @@
     ],
     "startCommand": "svends.exe -console -condebug -port {{PORT}} +maxplayers {{MAX_PLAYERS}} +hostname \"{{SERVER_NAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +map {{MAP}}",
     "tailFiles": [
-      "svencoop/qconsole.log"
+      "console-*.log",
+      "svencoop/qconsole.log",
+      "logs/connection_log_{{PORT}}.txt"
     ],
     "consoleInput": false,
     "stopCommand": null

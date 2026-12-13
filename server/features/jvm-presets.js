@@ -7,9 +7,10 @@
  * depend on the heap size (Aikar's regions, ZGC's soft limit) are computed
  * from it.
  *
- * None of them pre-touch the heap (-XX:+AlwaysPreTouch): in Docker the
- * container's memory limit equals -Xmx, and committing the whole heap at boot
- * leaves no room for the JVM's own memory, so the server is killed on start.
+ * None of them pre-touch the heap (-XX:+AlwaysPreTouch): committing the whole
+ * heap at boot leaves only the container's headroom over -Xmx (see
+ * servers/memory.js) for the JVM's own memory, which is a tighter fit than
+ * it needs to be.
  */
 
 const { fail } = require('../core/util');

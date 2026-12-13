@@ -20,9 +20,10 @@ const gb = (mb) => (mb >= 1024 ? `${+(mb / 1024).toFixed(1)} GB` : `${Math.round
 
 // Aikar's flags (mcflags.emc.gs), without the options newer Java versions no
 // longer accept, and without -XX:+AlwaysPreTouch: that touches the whole heap
-// at boot, and the panel's container limit equals -Xmx, so the JVM's own
-// memory on top of the heap puts it over the limit and it is killed. Aikar's
-// set assumes -Xmx sits 1000-1500 MB below the memory available.
+// at boot, which makes the server use its full heap from the first second and
+// leaves only the container's headroom (servers/memory.js) for the JVM's own
+// memory. Aikar's set assumes -Xmx sits 1000-1500 MB below the memory
+// available.
 function aikar(memoryMb) {
   const big = memoryMb >= 12288;
   return [
@@ -95,6 +96,8 @@ function facts(manager, server) {
     modded,
     paper: /^minecraft-(paper|purpur)$/.test(id),
     memory: Number(server.memory) || 0,
+    // What usage is capped at; above the setting for a Java server in Docker, whose setting is its heap.
+    memoryCap: (manager.memoryCapMb ? manager.memoryCapMb(server) : 0) || Number(server.memory) || 0,
     memPeak: Math.round(memPeak),
     days: +span.toFixed(1),
     playersPeak,
@@ -142,9 +145,9 @@ function advise(manager, server, { admin = true } = {}) {
       const to = roundUp(Math.max(need * 1.25, 4096));
       add({ id: 'mem-high', level: 'tip', title: 'More memory than it needs', detail: `About ${gb(need)} is plenty for ${why} and ${f.playersPeak} players; it has ${gb(f.memory)}. Java uses whatever it is given, and a very large heap means longer pauses. The rest could go to other servers.`, action: { kind: 'memory', value: to, label: `Use ${gb(to)}` } });
     }
-  } else if (f.days >= 1 && f.memPeak > f.memory * 0.9 && f.memory) {
+  } else if (f.days >= 1 && f.memPeak > f.memoryCap * 0.9 && f.memory) {
     const to = roundUp(f.memPeak * 1.3);
-    add({ id: 'mem-peak', level: 'warn', title: 'Memory is nearly full', detail: `It peaked at ${gb(f.memPeak)} of ${gb(f.memory)} this week. Close to the limit the game slows down or gets stopped.`, action: { kind: 'memory', value: to, label: `Use ${gb(to)}` } });
+    add({ id: 'mem-peak', level: 'warn', title: 'Memory is nearly full', detail: `It peaked at ${gb(f.memPeak)} of ${gb(f.memoryCap)} this week. Close to the limit the game slows down or gets stopped.`, action: { kind: 'memory', value: to, label: `Use ${gb(to)}` } });
   } else if (f.days >= 3 && f.memory >= 2048 && f.memPeak > 0 && f.memPeak < f.memory * 0.35) {
     const to = Math.max(1024, roundUp(f.memPeak * 1.6));
     add({ id: 'mem-spare', level: 'tip', title: 'Memory to spare', detail: `It never used more than ${gb(f.memPeak)} of its ${gb(f.memory)} in ${Math.floor(f.days)} days. ${gb(to)} would still leave room.`, action: { kind: 'memory', value: to, label: `Use ${gb(to)}` } });

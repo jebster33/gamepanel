@@ -59,7 +59,7 @@ function snapshot(manager) {
   if (availablePct < 6 || (swapPct > 80 && raw.swapTotal) || (raw.psi != null && raw.psi > 25)) level = 'critical';
   const top = manager.servers
     .filter((s) => !s.node && manager.isActive(s.id))
-    .map((s) => ({ id: s.id, name: s.name, memory: manager.rt(s.id).memory || 0, limit: (s.memory || 0) * 1048576 }))
+    .map((s) => ({ id: s.id, name: s.name, memory: manager.rt(s.id).memory || 0, limit: (manager.memoryCapMb ? manager.memoryCapMb(s) : s.memory || 0) * 1048576 }))
     .sort((a, b) => b.memory - a.memory)
     .slice(0, 5);
   return { level, why, total: raw.total, available: raw.available, availablePct, swapTotal: raw.swapTotal, swapUsed: raw.swapUsed, swapPct, psi: raw.psi, top };

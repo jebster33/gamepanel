@@ -50,6 +50,7 @@ const OVERRIDABLE = [
   'stopRconCommand',
   'tailFiles',
   'readyOnPort',
+  'readyOnQuery',
   'joinNote',
   'defaultMemory',
   'container',

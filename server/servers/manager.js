@@ -48,6 +48,7 @@ const seccomp = require('./runtimes/seccomp');
 const { checkPatch } = require('./untrusted');
 
 const { STATUS, CONTAINER_DIR } = require('./constants');
+const { containerMemoryMb } = require('./memory');
 const secrets = require('../core/secrets');
 
 /** Fields a PATCH may change. Anything else on a server is managed by the panel. */
@@ -279,6 +280,7 @@ class ServerManager extends EventEmitter {
       const rust = require('../features/rust-events');
       out.TEAM_LIMIT = rust.teamLimit(out);
       out.HOSTNAME_FULL = rust.hostname(out);
+      out.GAMEMODE_ARGS = rust.gamemodeArgs(out);
     }
     return out;
   }
@@ -286,6 +288,22 @@ class ServerManager extends EventEmitter {
   /** The directory the game sees as its home (differs inside a container). */
   workDir(server) {
     return this.runtimeFor(server) === 'docker' ? CONTAINER_DIR : server.dir;
+  }
+
+  /**
+   * The memory this server is actually capped at, in MB. In Docker a Java
+   * server gets headroom over its heap (see memory.js); a plain process has
+   * no cap of its own, so its setting stands in for one.
+   */
+  memoryCapMb(server) {
+    if (this.runtimeFor(server) !== 'docker') return Number(server.memory) || 0;
+    let template = null;
+    try {
+      template = this.template(server);
+    } catch {
+      /* a template that no longer loads: fall back to the setting */
+    }
+    return containerMemoryMb(template, server);
   }
 
   /** The version actually running: live query first, then what was installed. */
@@ -315,8 +333,8 @@ class ServerManager extends EventEmitter {
       uptime: rt.startedAt ? Date.now() - rt.startedAt : 0,
       cpu: Number(rt.cpu.toFixed(1)),
       memory: rt.memory, // live usage; the configured cap is memoryMb
-      memoryMb: server.memory,
-      memoryLimit: server.memory * 1024 * 1024,
+      memoryMb: server.memory, // the setting (a Java server's heap)
+      memoryLimit: this.memoryCapMb(server) * 1024 * 1024, // what usage is capped at
       connections: rt.connections,
       networkRx: rt.networkRx || 0,
       networkTx: rt.networkTx || 0,

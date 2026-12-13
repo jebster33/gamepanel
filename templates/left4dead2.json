@@ -206,6 +206,12 @@
         "label": "Install Left 4 Dead 2 dedicated server"
       },
       {
+        "type": "writefile",
+        "path": "steam_appid.txt",
+        "content": "222860",
+        "label": "Tell the Steam library which app this server is"
+      },
+      {
         "type": "vcredist",
         "label": "Install the Visual C++ runtime"
       }

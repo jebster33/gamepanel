@@ -121,6 +121,7 @@
     {
       "type": "steamcmd",
       "appid": "1829350",
+      "platform": "windows",
       "label": "Install V Rising dedicated server"
     },
     {
@@ -152,7 +153,7 @@
       }
     }
   ],
-  "startCommand": "WINEDEBUG=-all WINEDLLOVERRIDES=\"winhttp=n,b\" WINEPREFIX={{SERVER_DIR}}/.wine xvfb-run -a wine64 VRisingServer.exe -persistentDataPath ./save-data -serverName \"{{SERVER_NAME}}\" -saveName \"{{SAVE_NAME}}\" -logFile ./logs/VRisingServer.log",
+  "startCommand": "Xvfb :99 -screen 0 1024x768x16 -nolisten tcp >/dev/null 2>&1 & DISPLAY=:99 WINEDEBUG=fixme-all WINEDLLOVERRIDES=\"mscoree,mshtml=;winhttp=n,b\" WINEPREFIX={{SERVER_DIR}}/.wine wine VRisingServer.exe -persistentDataPath ./save-data -serverName \"{{SERVER_NAME}}\" -saveName \"{{SAVE_NAME}}\" -logFile ./logs/VRisingServer.log",
   "stopTimeout": 60,
   "query": {
     "type": "a2s",

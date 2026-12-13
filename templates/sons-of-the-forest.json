@@ -71,6 +71,16 @@
       "path": "userdata/dedicatedserver.cfg",
       "mode": "overwrite",
       "content": "{\n  \"IpAddress\": \"0.0.0.0\",\n  \"GamePort\": {{PORT}},\n  \"QueryPort\": {{PORT_QUERY}},\n  \"BlobSyncPort\": {{PORT_BLOBSYNC}},\n  \"ServerName\": \"{{SERVER_NAME}}\",\n  \"MaxPlayers\": {{MAX_PLAYERS}},\n  \"Password\": \"{{SERVER_PASSWORD}}\",\n  \"LanOnly\": false,\n  \"SaveSlot\": 1,\n  \"SaveMode\": \"Continue\",\n  \"GameMode\": \"{{GAME_MODE}}\",\n  \"SaveInterval\": 600,\n  \"IdleDayCycleSpeed\": 0.0,\n  \"IdleTargetFramerate\": 5,\n  \"ActiveTargetFramerate\": 60,\n  \"LogFilesEnabled\": true,\n  \"TimestampLogFilenames\": false,\n  \"TimestampLogEntries\": true,\n  \"SkipNetworkAccessibilityTest\": true,\n  \"GameSettings\": {},\n  \"CustomGameModeSettings\": {}\n}\n"
+    },
+    {
+      "path": "steam_appid.txt",
+      "mode": "create",
+      "content": "1326470"
+    },
+    {
+      "path": "userdata/ownerswhitelist.txt",
+      "mode": "create",
+      "content": ""
     }
   ],
   "startCommand": "SonsOfTheForestDS.exe -userdatapath \"{{SERVER_DIR}}\\userdata\" -batchmode -nographics",

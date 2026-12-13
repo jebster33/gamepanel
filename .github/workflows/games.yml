@@ -70,17 +70,22 @@ jobs:
       matrix:
         template: ${{ fromJson(needs.plan.outputs.windows) }}
     steps:
-      - name: Show free disk space
-        run: Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='FreeGB';e={[math]::Round($_.Free/1GB)}}
-      - run: New-Item -ItemType Directory -Force C:/gp-smoke | Out-Null
+      # Which drive is roomy changes between runner images (the current
+      # windows-latest has about 27 GB free on C: and over 200 GB on D:), and
+      # KF2 or Squad 44 need 30 GB or more. Install on whichever has the most.
+      - name: Pick the drive with the most free space
+        run: |
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='FreeGB';e={[math]::Round($_.Free/1GB)}}
+          $drive = Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free } | Sort-Object Free -Descending | Select-Object -First 1
+          $root = "$($drive.Name):/gp-smoke"
+          New-Item -ItemType Directory -Force $root | Out-Null
+          "GP_SMOKE_ROOT=$root" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Output "Installing games under $root ($([math]::Round($drive.Free/1GB)) GB free)"
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      # D: (runner.temp) is small on Windows runners; C: has room for big games.
       - name: Deploy, boot and stop ${{ matrix.template }}
-        env:
-          GP_SMOKE_ROOT: C:/gp-smoke
         run: node test/smoke.js --template=${{ matrix.template }}
       - uses: actions/upload-artifact@v6
         if: always()

@@ -10,6 +10,7 @@ const { query, queryA2SPlayers } = require('../games/query');
 const { setPlayers, playerDetails } = require('../games/players');
 const { sampleProcessTree, cpuPercent, countConnections, directorySize } = require('../features/metrics');
 const { STATUS } = require('./constants');
+const { queryTarget } = require('./watchers')._internal;
 
 module.exports = {
   collectMetrics() {
@@ -51,7 +52,7 @@ module.exports = {
         status: rt.status,
         cpu: Number(rt.cpu.toFixed(1)),
         memory: rt.memory,
-        memoryLimit: server.memory * 1024 * 1024,
+        memoryLimit: (this.memoryCapMb ? this.memoryCapMb(server) : Number(server.memory) || 0) * 1024 * 1024, // what usage is capped at
         players: rt.players,
         maxPlayers: rt.maxPlayers ?? server.maxPlayers,
         playerList: rt.playerList,
@@ -112,16 +113,10 @@ module.exports = {
       .filter((s) => this.rt(s.id).status === STATUS.RUNNING)
       .map(async (server) => {
         const template = this.template(server);
-        const q = template?.query;
         const rt = this.rt(server.id);
-        // The universal templates let the user pick the protocol per server.
-        const type = server.vars?.QUERY_TYPE || q?.type;
-        if (!type || type === 'none') return;
-
-        let port = server.ports[q?.port || 'query'] ?? server.ports.game;
-        if (q?.portOffset) port = Number(server.ports.game) + Number(q.portOffset);
-
-        const host = server.ip && server.ip !== '0.0.0.0' ? server.ip : '127.0.0.1';
+        const target = queryTarget(server, template);
+        if (!target) return;
+        const { type, host, port } = target;
         const result = await query({ type, host, port });
         if (result.online) {
           rt.queryOkAt = Date.now();

@@ -58,10 +58,13 @@ function compareVersions(a, b) {
 
 const isPrerelease = (version) => /-(rc|pre|snapshot|exp)/i.test(String(version));
 
+/** Terraria dedicated-server builds from 1.4.4.9 on, as listed on terraria.wiki.gg/wiki/Dedicated_Server. */
+const TERRARIA_PAST_BUILDS = ['1449', '1450', '1451', '1452', '1453', '1454', '1455', '1456', '1457', '1458', '146', '1461'];
+
 const PROVIDERS = {
   /** Mojang's own release list, newest first. */
   'minecraft-release': async () => {
-    const data = await getJson('https://launchermeta.mojang.com/mc/game/version_manifest_v2.json');
+    const data = await getJson('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json');
     const latest = data.latest?.release;
     const options = data.versions
       .filter((v) => v.type === 'release')
@@ -121,7 +124,12 @@ const PROVIDERS = {
   'purpur-version': async () => {
     const data = await getJson('https://api.purpurmc.org/v2/purpur');
     const stable = (data.versions || []).filter((v) => !isPrerelease(v)).sort(compareVersions);
-    return { options: stable.slice(0, 60).map((v, i) => ({ value: v, label: v, recommended: i === 0 })), recommended: stable[0] };
+    // Purpur names its current release; anything newer is a bleeding-edge build.
+    const current = stable.includes(data.metadata?.current) ? data.metadata.current : stable[0];
+    return {
+      options: stable.slice(0, 60).map((v) => ({ value: v, label: v, recommended: v === current, note: compareVersions(v, current) < 0 ? 'Bleeding-edge builds' : undefined })),
+      recommended: current,
+    };
   },
 
   /** Minecraft versions Forge has a promoted build for. */
@@ -177,23 +185,23 @@ const PROVIDERS = {
     return { options, recommended: stable || releases[0] };
   },
 
-  /** Terraria publishes the current dedicated-server zip name; derive builds. */
+  /**
+   * terraria.org only lists the current dedicated-server zip, so the builds
+   * since 1.4.4.9 are added from a fixed list (old zips stay up) so that a
+   * server can stay on the build its players or TShock are on.
+   */
   'terraria-build': async () => {
+    const { terrariaBuildsFromNames, terrariaVersion } = require('./resolvers');
     const names = await getJson('https://terraria.org/api/get/dedicated-servers-names');
-    const builds = [...new Set((Array.isArray(names) ? names : []).map((n) => String(n).match(/(\d+)\.zip$/)?.[1]).filter(Boolean))];
-    const newest = builds[0];
-    const pretty = (build) => {
-      // 1449 -> 1.4.4.9
-      const digits = String(build).split('');
-      return digits.length === 4 ? `${digits[0]}.${digits[1]}.${digits[2]}.${digits[3]}` : String(build);
-    };
+    const newest = terrariaBuildsFromNames(names)[0];
+    if (!newest) throw new Error('no builds listed');
+    const builds = terrariaBuildsFromNames([newest, ...TERRARIA_PAST_BUILDS].map((b) => `terraria-server-${b}.zip`));
     const options = builds.map((b) => ({
       value: b,
-      label: `${pretty(b)} (build ${b})`,
+      label: `${terrariaVersion(b)} (build ${b})`,
       recommended: b === newest,
       note: b === newest ? 'Current release' : undefined,
     }));
-    if (!options.length) throw new Error('no builds listed');
     return { options, recommended: newest };
   },
 

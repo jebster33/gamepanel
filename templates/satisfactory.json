@@ -57,6 +57,7 @@
     }
   ],
   "startCommand": "./FactoryServer.sh -Port={{PORT}} -ReliablePort={{PORT_RELIABLE}} -log -unattended",
+  "pty": true,
   "stopTimeout": 60,
   "query": {
     "type": "udp",

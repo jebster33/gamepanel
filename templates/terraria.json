@@ -185,6 +185,11 @@
         "path": "{{RESOLVED_BUILD}}"
       },
       {
+        "type": "remove",
+        "label": "Remove the sample serverconfig.txt so the panel writes its own",
+        "path": "serverconfig.txt"
+      },
+      {
         "type": "mkdir",
         "path": "worlds"
       },

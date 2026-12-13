@@ -105,6 +105,11 @@
       "deleteArchive": true
     },
     {
+      "type": "remove",
+      "label": "Remove the sample serverconfig.txt so the panel writes its own",
+      "path": "serverconfig.txt"
+    },
+    {
       "type": "chmod",
       "path": "start-tModLoaderServer.sh",
       "mode": "+x"
@@ -179,6 +184,11 @@
         "deleteArchive": true
       },
       {
+        "type": "remove",
+        "label": "Remove the sample serverconfig.txt so the panel writes its own",
+        "path": "serverconfig.txt"
+      },
+      {
         "type": "mkdir",
         "path": "saves/Worlds"
       },
@@ -187,6 +197,6 @@
         "path": "saves/Mods"
       }
     ],
-    "startCommand": "start-tModLoaderServer.bat -nosteam -config serverconfig.txt -tmlsavedirectory saves"
+    "startCommand": "LaunchUtils\\busybox64.exe bash ./start-tModLoaderServer.sh -nosteam -config serverconfig.txt -tmlsavedirectory saves"
   }
 }

@@ -51,3 +51,43 @@ test('port probe sees bound tcp and udp ports', async () => {
   assert.strictEqual(await portBound(sock.address().port, 'udp'), true);
   sock.close();
 });
+
+test('query target follows the template and the per-server protocol', () => {
+  const { queryTarget } = watchers._internal;
+  const server = { ports: { game: 7777, query: 27015 }, vars: {} };
+  assert.deepStrictEqual(queryTarget(server, { query: { type: 'a2s', port: 'query' } }), { type: 'a2s', host: '127.0.0.1', port: 27015 });
+  assert.deepStrictEqual(queryTarget({ ...server, ip: '10.0.0.5' }, { query: { type: 'a2s', portOffset: 1 } }), { type: 'a2s', host: '10.0.0.5', port: 7778 });
+  assert.strictEqual(queryTarget(server, { query: { type: 'none' } }), null);
+  assert.strictEqual(queryTarget(server, {}), null);
+  assert.strictEqual(queryTarget({ ...server, vars: { QUERY_TYPE: 'minecraft' } }, {}).type, 'minecraft');
+});
+
+test('readyOnQuery marks the server running once the query answers', async () => {
+  const rt = { status: 'starting' };
+  const events = [];
+  const fake = {
+    rt: () => rt,
+    setStatus: (_s, status) => (rt.status = status),
+    pushConsole: () => {},
+    store: { addEvent: (type) => events.push(type) },
+  };
+  const server = { id: 'a', name: 'ark', ports: { game: 7777, query: 27015 } };
+  let calls = 0;
+  const ask = async (target) => {
+    assert.deepStrictEqual(target, { type: 'a2s', host: '127.0.0.1', port: 27015 });
+    calls++;
+    return { online: calls >= 2 };
+  };
+  const stop = watchers.watchQuery.call(fake, server, { readyOnQuery: true, query: { type: 'a2s', port: 'query' } }, ask);
+  await new Promise((r) => setTimeout(r, 11_000));
+  stop();
+  assert.strictEqual(rt.status, 'running');
+  assert.deepStrictEqual(events, ['server.ready']);
+  assert.strictEqual(calls, 2);
+});
+
+test('readyOnQuery does nothing without a query', () => {
+  const stop = watchers.watchQuery.call({ rt: () => ({ status: 'starting' }) }, { id: 'a', ports: {} }, { readyOnQuery: true });
+  assert.strictEqual(typeof stop, 'function');
+  stop();
+});

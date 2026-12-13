@@ -213,7 +213,7 @@
     "port": "game"
   },
   "logPatterns": {
-    "ready": "VAC secure mode|gameserver Steam ID|Connection to Steam servers successful",
+    "ready": "VAC secure mode|gameserver Steam ID|Connection to Steam servers successful|RecvMsgClientLogOnResponse\\(\\) : \\[[^\\]]+\\] 'OK'",
     "join": "\"([^<]+)<[0-9]+><[^>]*><>\" entered the game",
     "leave": "\"([^<]+)<[0-9]+><[^>]*><[^>]*>\" disconnected"
   },
@@ -231,7 +231,8 @@
     ],
     "startCommand": "srcds.exe -console -nocrashdialog -condebug -game cstrike -port {{PORT}} +ip {{IP}} +maxplayers {{MAX_PLAYERS}} +tv_port {{PORT_TV}} +map {{MAP}} +sv_setsteamaccount \"{{GSLT}}\" +exec gamepanel-rules.cfg",
     "tailFiles": [
-      "cstrike/console.log"
+      "cstrike/console.log",
+      "logs/connection_log_{{PORT}}.txt"
     ],
     "consoleInput": false,
     "stopCommand": null,
