@@ -6,6 +6,8 @@
  *   tailFiles    follow the game's own log files into the console, so the
  *                ready line, player joins and errors still show up.
  *   readyOnPort  call the server "running" once it has bound its game port.
+ *   readyOnQuery call the server "running" once it answers its status query.
+ *                Works in Docker too, where the port probe cannot.
  *
  * Mixed into ServerManager (see manager.js).
  */
@@ -16,10 +18,12 @@ const dgram = require('dgram');
 const path = require('path');
 
 const { interpolate, safeJoin } = require('../core/util');
+const { query } = require('../games/query');
 const { STATUS } = require('./constants');
 
 const TAIL_EVERY_MS = 1000;
 const PORT_EVERY_MS = 3000;
+const QUERY_EVERY_MS = 5000;
 const MAX_READ = 256 * 1024;
 
 /** "Saved/Logs/*.log" → the newest matching file (one `*` in the file name only). */
@@ -62,6 +66,19 @@ function portBound(port, protocol) {
   });
 }
 
+/** Where and how to query a server: the same target the stats loop uses. */
+function queryTarget(server, template) {
+  const q = template?.query;
+  // The universal templates let the user pick the protocol per server.
+  const type = server.vars?.QUERY_TYPE || q?.type;
+  if (!type || type === 'none') return null;
+  let port = server.ports?.[q?.port || 'query'] ?? server.ports?.game;
+  if (q?.portOffset) port = Number(server.ports?.game) + Number(q.portOffset);
+  if (!port) return null;
+  const host = server.ip && server.ip !== '0.0.0.0' ? server.ip : '127.0.0.1';
+  return { type, host, port };
+}
+
 module.exports = {
   /** Start whatever watchers the template asks for. `onOutput` is the runtime's output handler. */
   startWatchers(server, template, onOutput) {
@@ -70,6 +87,7 @@ module.exports = {
     rt.watchers = [];
     if (template.tailFiles?.length) rt.watchers.push(this.tailLogs(server, template, onOutput));
     if (template.readyOnPort) rt.watchers.push(this.watchPort(server, template));
+    if (template.readyOnQuery) rt.watchers.push(this.watchQuery(server, template));
   },
 
   stopWatchers(id) {
@@ -157,7 +175,41 @@ module.exports = {
       clearInterval(timer);
     };
   },
+
+  /**
+   * Mark the server running once it answers its status query. Some games
+   * (ARK: Survival Evolved on Linux) print nothing at all once they are up,
+   * and inside Docker the port probe above cannot tell either, but a query
+   * only gets an answer from the game itself.
+   */
+  watchQuery(server, template, ask = query) {
+    const target = queryTarget(server, template);
+    if (!target) return () => {};
+    let stopped = false;
+    let busy = false;
+    const check = async () => {
+      if (stopped || busy || this.rt(server.id).status !== STATUS.STARTING) return;
+      busy = true;
+      try {
+        const result = await ask(target);
+        if (!result?.online || stopped || this.rt(server.id).status !== STATUS.STARTING) return;
+        this.setStatus(server, STATUS.RUNNING);
+        this.pushConsole(server, 'The server answers status queries, so players can join.', 'system');
+        this.store.addEvent('server.ready', `${server.name} is ready`, { serverId: server.id });
+      } catch {
+        /* not up yet */
+      } finally {
+        busy = false;
+      }
+    };
+    const timer = setInterval(check, QUERY_EVERY_MS);
+    timer.unref?.();
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+  },
 };
 
 // For tests; non-enumerable so it is not mixed into the manager.
-Object.defineProperty(module.exports, '_internal', { value: { newestMatch, portBound } });
+Object.defineProperty(module.exports, '_internal', { value: { newestMatch, portBound, queryTarget } });

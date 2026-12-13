@@ -148,7 +148,7 @@ function check(input, registry) {
     }
     if (!Object.keys(t.logPatterns).length) delete t.logPatterns;
   }
-  if (!t.logPatterns?.ready && !t.readyOnPort && !t.query) warnings.push('The panel cannot tell when the server is ready: add the line it prints when it has started, or a status check');
+  if (!t.logPatterns?.ready && !t.readyOnPort && !t.readyOnQuery && !t.query) warnings.push('The panel cannot tell when the server is ready: add the line it prints when it has started, or a status check');
 
   // Every {{NAME}} must have a value.
   const known = new Set([...BUILT_IN, ...varNames, ...[...portNames].map((p) => `PORT_${p.toUpperCase()}`), 'RESOLVED_BUILD', 'DOWNLOAD_URL', 'WORKSHOP_MODS']);
