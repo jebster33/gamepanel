@@ -200,7 +200,7 @@
     out.memory = Math.round(r.memory);
     out.players = r.status === 'running' ? r.players : null;
     out.playerList = r.playerList.slice();
-    out.playerDetails = [];
+    out.playerDetails = r.status === 'running' ? details(r) : [];
     out.ping = r.status === 'running' ? Math.round(r.ping) : null;
     out.tps = r.status === 'running' ? r.tps : null;
     out.connections = r.status === 'running' ? r.players : 0;
@@ -211,10 +211,19 @@
     return out;
   }
 
+  // Who is on and since when, so the Players tab can list names and count up.
+  function details(r) {
+    r.since = r.since || {};
+    return r.playerList.map(function (n, i) {
+      if (!r.since[n]) r.since[n] = Date.now() - (12 + ((i * 37) % 170)) * 60e3;
+      return { name: n, since: r.since[n] };
+    });
+  }
+
   function statsSummary() {
     return servers.map(function (s) {
       var p = publicServer(s);
-      return { id: s.id, status: p.status, cpu: p.cpu, memory: p.memory, memoryLimit: p.memoryLimit, players: p.players, maxPlayers: p.maxPlayers, playerList: p.playerList, playerDetails: [], ping: p.ping, tps: p.tps, connections: p.connections, networkRx: p.networkRx, networkTx: p.networkTx, uptime: p.uptime };
+      return { id: s.id, status: p.status, cpu: p.cpu, memory: p.memory, memoryLimit: p.memoryLimit, players: p.players, maxPlayers: p.maxPlayers, playerList: p.playerList, playerDetails: p.playerDetails, ping: p.ping, tps: p.tps, connections: p.connections, networkRx: p.networkRx, networkTx: p.networkTx, uptime: p.uptime };
     });
   }
 
@@ -289,6 +298,8 @@
             var name = pick(NAMES.filter(function (n) { return r.playerList.indexOf(n) < 0; }));
             if (name) {
               r.playerList.push(name);
+              r.since = r.since || {};
+              r.since[name] = Date.now();
               r.players++;
             }
           } else if (r.players > 1) {
@@ -488,7 +499,7 @@
       var samples = r.history.filter(function (_, i) { return i % 5 === 0; }).map(function (h) { return [h.t, h.players]; });
       var peak = Math.max.apply(null, samples.map(function (x) { return x[1] || 0; }).concat([0]));
       return Object.assign({}, FIX[path], {
-        players: r.playerList.map(function (n, i) { return { name: n, online: true, firstSeen: Date.now() - (i + 2) * 86400e3, lastSeen: Date.now(), sessions: 3 + i, seconds: (20 + i * 3) * 3600 }; }),
+        players: r.playerList.map(function (n, i) { return { name: n, online: true, first: Date.now() - (i + 2) * 86400e3, last: Date.now(), sessions: 3 + i, seconds: (20 + i * 3) * 3600 }; }),
         samples: samples,
         summary: { unique: r.playerList.length + 37, online: r.players, new24h: 4, active7d: r.playerList.length + 12, peak24h: peak, peak7d: peak + 5, hours: 812 },
       });
@@ -696,6 +707,18 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchLocks);
   else watchLocks();
+
+  // Passkey autofill would ask the pretend server on page load and show its
+  // "not in the demo" note before anyone pressed anything. The button still works.
+  if (window.PublicKeyCredential) {
+    try {
+      window.PublicKeyCredential.isConditionalMediationAvailable = function () {
+        return Promise.resolve(false);
+      };
+    } catch (e) {
+      /* read-only in some browsers */
+    }
+  }
 
   // No service worker or push in the demo: there is nothing behind it to push from.
   if (navigator.serviceWorker) {
