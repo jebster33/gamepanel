@@ -1,6 +1,6 @@
 # iOS Simulator screenshots
 
-From 95bb769a0ece6cd0bf4259bb0c39a88932b496ab, run 48889531918.
+From ae3f972abdda802fdfa67952f366ba9d1d0e46ae, run 49283699832.
 
 ### 01-sign-in.png
 ![01-sign-in.png](01-sign-in.png)
